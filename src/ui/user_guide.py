@@ -1,218 +1,294 @@
-import streamlit as st
 
-from src.ui.page_help import PAGE_HELP
+import streamlit as st
 
 
 st.title("User Guide")
 
 st.caption(
-    "AI Digital Twin – Intelligent Supply Chain System"
+    "En steg-för-steg-guide för att använda AI Digital Twin."
 )
 
 
-st.subheader("Om systemet")
+st.markdown("""
+Du behöver inga förkunskaper inom programmering,
+simulering eller dataanalys för att använda applikationen.
 
-st.write(
-    """
-    AI Digital Twin är ett industriellt beslutsstödsystem
-    som kombinerar diskret händelsesimulering, Business
-    Intelligence, Data Engineering, Machine Learning
-    och verksamhetsnära optimering.
+Guiden visar hur du kan gå från att förstå fabrikens nuläge
+till att identifiera problem och utvärdera olika lösningar.
 
-    Användaren kan konfigurera en egen fabrik, simulera
-    verksamheten och undersöka vilka konsekvenser olika
-    beslut och störningar får för produktion, logistik
-    och ekonomi.
-    """
+Alla exempel bygger på fabrikens standardkonfiguration.
+""")
+
+st.divider()
+
+
+# STEG 1
+
+st.header("Steg 1 – Förstå fabriken")
+
+st.markdown("""
+Börja med att undersöka hur fabriken fungerar under normala
+produktionsförhållanden.
+
+1. Öppna **Executive Dashboard** i sidomenyn.
+2. Välj scenariot `reference`.
+3. Undersök följande nyckeltal:
+
+| Nyckeltal | Förväntat resultat | Betydelse |
+|---|---:|---|
+| Finished products | 1 800 | Antal färdiga bilar |
+| Completed transports | 1 092 | Genomförda interna transporter |
+| Fill rate | 100 % | Andel av kundernas efterfrågan som levererats |
+
+Öppna därefter **Factory Overview** för att se hur
+produktionslinjer, lager, truckar och materialflöden är
+sammankopplade.
+""")
+
+st.divider()
+
+
+# STEG 2
+
+st.header("Steg 2 – Ändra produktionskapaciteten")
+
+st.markdown("""
+Undersök vad som händer om slutmonteringen arbetar långsammare.
+
+1. Öppna **Factory Builder** med fabriken i standardkonfiguration.
+2. Scrolla till **Production Lines**.
+3. Leta upp raden `ASSEMBLY_01`.
+4. Ändra **Cycle time (seconds)** från `240` till `270`.
+5. Klicka på **Apply production configuration**.
+6. Scrolla till **Simulation preview**.
+7. Klicka på **Run factory simulation**.
+""")
+
+col1, col2 = st.columns(2)
+
+col1.metric(
+    "Finished products",
+    "1 600",
+    "-200"
 )
 
+col2.metric(
+    "Fill rate",
+    "90 %",
+    "-10 procentenheter"
+)
+
+st.markdown("""
+Ovan visas det förväntade resultatet när övriga
+fabriksparametrar är oförändrade.
+
+Öppna **Factory Results** för att undersöka resultatet
+mer detaljerat, inklusive produktion, transporter, lager
+och ekonomiska nyckeltal.
+""")
 
 st.info(
-    """
-    Samtliga verksamhetsdata är syntetiska.
-
-    Projektet använder inte konfidentiell företagsdata
-    eller en validerad modell av en specifik verklig fabrik.
-    """
+    "När varje bil tar 30 sekunder längre att montera "
+    "minskar fabrikens slutproduktion med 200 bilar "
+    "i detta scenario."
 )
 
+st.markdown("""
+Innan du går vidare, återställ monteringslinjens cykeltid
+till `240` sekunder och klicka på
+**Apply production configuration**.
+""")
 
 st.divider()
 
-st.subheader("Kom igång")
+
+# STEG 3
+
+st.header("Steg 3 – Undersök en produktionsstörning")
+
+st.markdown("""
+Jämför en normal produktionsvecka med en vecka där
+fabriken drabbas av ett produktionsstopp.
+
+1. Öppna **Factory History**.
+2. Välj `reference` som referensscenario.
+3. Välj `disruption_test` som alternativt scenario.
+4. Undersök skillnaderna i produktion och leveranser.
+
+| Nyckeltal | Referens | Störning |
+|---|---:|---:|
+| Färdiga produkter | 1 800 | 1 724 |
+| Fill rate | 100 % | 96,89 % |
+| Ej levererade enheter | 0 | 56 |
+
+För att undersöka orsaken:
+
+1. Öppna **Root Cause Analysis**.
+2. Välj samma två scenarier.
+3. Klicka på **Run root cause analysis**.
+4. Undersök vilka resurser och störningar som påverkar
+   produktionsresultatet.
+""")
+
+st.info(
+    "I detta scenario har ett produktionsstopp på "
+    "480 minuter i LINE_02 bidragit till att "
+    "slutproduktionen minskat med 76 bilar."
+)
+
+st.divider()
 
 
-steps = [
+# STEG 4
 
-    (
-        "1. Factory Builder",
+st.header("Steg 4 – Hitta en lösning på problemet")
 
-        "Konfigurera fabriken och genomför en simulering."
-    ),
+st.markdown("""
+Använd optimeringsmodulen för att undersöka hur fabriken
+kan återställa produktionsmålet genom övertid.
 
-    (
-        "2. Factory Overview",
+1. Öppna **Optimization**.
+2. Välj scenariot `disruption_test`.
+3. Ange följande inställningar:
 
-        "Undersök fabrikens struktur och materialflöden."
-    ),
+| Inställning | Värde |
+|---|---|
+| Affected production line | LINE_02 |
+| Production target | 1800 |
+| Maximum Saturday overtime (hours) | 8 |
+| Require minimum fill rate | Kryssa i |
+| Minimum fill rate (%) | 95 |
 
-    (
-        "3. Factory Results",
+4. Klicka på **Optimize overtime**.
+5. Vänta tills optimeringen är färdig.
+""")
 
-        "Analysera produktion, transporter, lager och ekonomi."
-    ),
+col1, col2, col3 = st.columns(3)
 
-    (
-        "4. Factory History",
+col1.metric(
+    "Rekommenderad övertid",
+    "6 timmar"
+)
 
-        "Spara simuleringar och uppdatera Data Warehouse."
-    ),
+col2.metric(
+    "Finished products",
+    "1 814"
+)
 
-    (
-        "5. Root Cause Analysis",
+col3.metric(
+    "Fill rate",
+    "96,89 %"
+)
 
-        "Undersök avvikelser och möjliga orsaker."
-    ),
+st.markdown("""
+Det förväntade resultatet är sex timmars övertid enligt
+strategin för hela fabriken.
 
-    (
-        "6. Optimization",
+Produktionsmålet uppnås med ett överskott på 14 bilar.
+Redan missade kundleveranser innebär däremot att fill rate
+inte återställs till 100 procent.
 
-        "Utvärdera alternativa återhämtningsstrategier."
-    )
+Testa därefter att höja **Minimum fill rate (%)** till `100`
+och kör optimeringen igen.
+
+Systemet ska då visa att ingen av de undersökta strategierna
+uppfyller samtliga krav.
+""")
+
+st.divider()
+
+
+# STEG 5
+
+st.header("Steg 5 – Använd AI Business Agent")
+
+st.markdown("""
+AI-assistenten gör det möjligt att analysera fabriken
+genom att ställa frågor på vanligt språk.
+
+1. Öppna **AI Business Agent**.
+2. Välj en fråga under **Example question**, eller skriv
+   en egen fråga.
+3. Klicka på **Run analysis**.
+4. Läs resultatet och undersök vilka analysverktyg
+   assistenten har använt.
+""")
+
+st.subheader("Exempel på frågor")
+
+questions = [
+
+    "Vilka sparade fabrikssimuleringar finns tillgängliga?",
+
+    "Jämför antalet färdiga produkter och fill rate "
+    "mellan den senaste reference och disruption_test.",
+
+    "Vilket produktionsstopp finns konfigurerat i den "
+    "senaste körningen med scenario_id disruption_test? "
+    "Ange produktionslinje och stoppets varaktighet i minuter.",
+
+    "Hur många färdiga produkter uppnås med sex timmars "
+    "full lördagsövertid i senaste disruption_test?",
+
+    "Optimera senaste disruption_test för LINE_02 med "
+    "produktionsmål 1800, maximalt 8 timmars lördagsövertid "
+    "och minst 95 % fill rate. Ange bästa strategi."
 ]
 
+for index, question in enumerate(questions, start=1):
 
-for title, description in steps:
+    st.markdown(f"**Fråga {index}**")
 
-    with st.container(border=True):
-
-        st.markdown(
-            f"**{title}**"
-        )
-
-        st.write(description)
+    st.code(question, language=None, wrap_lines=True)
 
 
-st.divider()
+st.markdown("""
+Under **Analysis trace** kan du undersöka vilka
+analysverktyg assistenten har använt och vilka data
+som hämtats från systemet.
 
-st.subheader("Applikationens funktioner")
+AI-genererade svar kan innehålla fel och bör kontrolleras
+mot de underliggande analysresultaten.
+""")
 
-
-for page, information in PAGE_HELP.items():
-
-    if page == "User Guide":
-
-        continue
-
-    with st.expander(page):
-
-        st.markdown("**Syfte**")
-
-        st.write(
-            information["purpose"]
-        )
-
-        st.markdown("**Så använder du funktionen**")
-
-        st.write(
-            information["action"]
-        )
-
+st.info(
+    "Den offentliga demon tillåter fem AI-analyser "
+    "per användarsession och timme."
+)
 
 st.divider()
 
-st.subheader("Centrala begrepp")
+
+# YTTERLIGARE FUNKTIONER
+
+st.header("Utforska fler funktioner")
+
+st.markdown("""
+När du genomfört de fem stegen kan du även undersöka:
+
+- **Production Analytics:** analysera enskilda
+  produktionslinjer och produktionsdagar.
+- **Scenario Simulator:** testa andra produktionsstopp,
+  förändrade cykeltider och övertidslösningar.
+- **Predictive Analytics:** undersök hur
+  maskininlärningsmodeller kan förutse produktionsresultat.
+- **AI Evaluation:** se hur AI-assistenten har testats
+  och utvärderats.
+- **System Information:** läs mer om systemarkitekturen,
+  beräkningsmetoderna och projektets avgränsningar.
+""")
 
 
-glossary = {
-
-    "Fill rate": (
-
-        "Andelen beställda enheter som faktiskt "
-        "levererats till kunden."
-    ),
-
-    "Production gap": (
-
-        "Antalet produkter som saknas för "
-        "att uppnå produktionsmålet."
-    ),
-
-    "Capacity utilization": (
-
-        "Utnyttjandet av tillgänglig produktionskapacitet "
-        "enligt den aktuella KPI-definitionen."
-    ),
-
-    "Material shortage": (
-
-        "En registrerad situation där produktionen "
-        "inte kan fortsätta på grund av materialbrist."
-    ),
-
-    "Output blocked": (
-
-        "En registrerad situation där produktionen "
-        "måste vänta på ledig utgående lagerkapacitet."
-    ),
-
-    "Cross-area support": (
-
-        "Transportuppdrag där en truck hjälper till "
-        "utanför sitt ordinarie hemområde."
-    ),
-
-    "Activity cost": (
-
-        "Beräknade kostnader för materialförbrukning, "
-        "produktion, transporter och övertid. "
-        "Måttet är inte samma sak som fullständig COGS."
-    ),
-
-    "Model risk score": (
-
-        "Maskininlärningsmodellens predikterade "
-        "sannolikhet för att produktionsmålet missas "
-        "i ett syntetiskt scenario."
-    ),
-
-    "Counterfactual analysis": (
-
-        "En kontrollerad alternativ simulering där en "
-        "störning elimineras medan övriga förutsättningar "
-        "behålls."
-    )
-}
-
-
-for term, explanation in glossary.items():
-
-    with st.expander(term):
-
-        st.write(explanation)
-
-
-st.divider()
-
-st.subheader("Begränsningar")
-
-st.markdown(
-    """
-    - Resultaten bygger på syntetiska simuleringar.
-    - Machine Learning-modellerna är tränade på
-      referensfabriken och inte godtyckliga fabrikstopologier.
-    - Modellernas risksannolikheter är inte kalibrerade
-      realvärldssannolikheter.
-    - Optimeringen rekommenderar det bästa genomförbara
-      alternativet bland de undersökta strategierna.
-    - Störningsanalyser visar effekter inom simuleringsmodellen,
-      inte bevisade samband i en verklig fabrik.
-    """
+st.success(
+    "Du har nu genomfört en hel analysprocess, från "
+    "förståelse av fabrikens nuläge till identifiering "
+    "av problem och utvärdering av möjliga lösningar."
 )
 
 
-st.divider()
-
 st.caption(
-    "Developed by Max B Liljenberg"
+    "All fabriksdata är syntetisk. "
+    "Förväntade resultat bygger på de angivna "
+    "simuleringsförutsättningarna och utgör inte "
+    "verifierade resultat från en verklig fabrik."
 )
