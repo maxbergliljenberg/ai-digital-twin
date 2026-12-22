@@ -177,19 +177,19 @@ EXAMPLE_QUESTIONS = [
 
     "Vilka sparade fabrikssimuleringar finns tillgängliga?",
 
-    "Jämför den senaste referenssimuleringen "
-    "med den senaste störningssimuleringen.",
+    "Jämför antalet färdiga produkter och fill rate "
+    "mellan den senaste reference och disruption_test.",
 
-    "Varför har slutproduktionen minskat "
-    "i den senaste störningssimuleringen?",
+    "Vilket produktionsstopp finns konfigurerat i den "
+    "senaste körningen med scenario_id disruption_test? "
+    "Ange produktionslinje och stoppets varaktighet i minuter.",
 
-    "Hur påverkas slutproduktionen om hela "
-    "fabriken arbetar sex timmar på lördagen "
-    "i den senaste störningssimuleringen?",
+    "Hur många färdiga produkter uppnås med sex timmars "
+    "full lördagsövertid i senaste disruption_test?",
 
-    "Vilken övertidsstrategi är mest kostnadseffektiv "
-    "för att nå 1800 färdiga produkter efter "
-    "störningen på LINE_02?"
+    "Optimera senaste disruption_test för LINE_02 med "
+    "produktionsmål 1800, maximalt 8 timmars lördagsövertid "
+    "och minst 95 % fill rate. Ange bästa strategi."
 ]
 
 
