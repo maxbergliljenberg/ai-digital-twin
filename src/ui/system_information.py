@@ -198,52 +198,55 @@ with architecture_tab:
     )
 
     st.markdown("""
-### Hur systemet fungerar
+### How the system works
 
-AI Digital Twin kombinerar industriell simulering,
-företagsekonomisk analys, data engineering,
-maskininlärning och AI-baserat beslutsstöd.
+AI Digital Twin combines industrial simulation,
+business analytics, data engineering, machine learning
+and AI-powered decision support.
 
 **Simulation Engine**
 
-Simulerar beroenden mellan produktionslinjer,
-materiallager, truckar, leverantörer och kunder.
-Varje körning genererar händelser och nyckeltal.
+Simulates dependencies between production lines,
+inventory, forklifts, suppliers and customers.
+Each simulation generates events and operational KPIs.
 
 **Data Engineering**
 
-Simuleringsdata exporteras, valideras och transformeras
-till fakta- och dimensionstabeller i DuckDB.
-Analysvyer används för att skapa verifierbara KPI:er.
+Simulation data is exported, validated and transformed
+into fact and dimension tables in DuckDB.
+Analytical views provide verifiable KPIs.
 
 **Business Intelligence**
 
-Dashboards visualiserar produktionsvolym, leveranser,
-kapacitet, transportprestanda och scenariohistorik.
+Dashboards visualize production volumes, deliveries,
+capacity, transport performance and scenario history.
 
 **Machine Learning**
 
-Simulerade experiment används för att träna modeller
-för produktionsprognoser och klassificering av risk
-för missade produktionsmål.
+Simulation experiments are used to train models
+for production forecasting and classification
+of production target risk.
 
 **Decision Support**
 
-Scenarioanalys, kontrafaktisk analys och optimering
-används för att undersöka konsekvenser och
-jämföra alternativa åtgärder.
+Scenario analysis, counterfactual analysis and
+optimization are used to investigate consequences
+and compare alternative actions.
 
 **AI Engineering**
 
-AI-agenten väljer specialiserade analysverktyg.
-Beräkningarna genomförs av SQL och simuleringsmotorn,
-medan språkmodellen tolkar frågor och förklarar resultat.
+The AI agent selects specialized analytical tools.
+Calculations are performed using SQL and the simulation
+engine, while the language model interprets questions
+and explains results.
 
 **AI Evaluation**
 
-Agentens svar jämförs med systematiskt framtagna facit.
-Utvärderingen omfattar träffsäkerhet, tekniska fel,
-robusthet och test på tidigare oanvända scenarier.
+Agent responses are compared against systematically
+generated reference answers.
+
+Evaluation covers accuracy, technical errors,
+robustness and performance on previously unseen scenarios.
     """)
 
 
@@ -252,326 +255,359 @@ with guide_tab:
     st.subheader("Complete workflow")
 
     st.markdown("""
-Följ arbetsflödet nedan för att bygga en fabrik,
-identifiera produktionsproblem och utvärdera
-möjliga åtgärder.
+Follow the workflow below to build a factory,
+identify production problems and evaluate
+potential corrective actions.
     """)
 
     with st.expander(
-        "1. Factory Builder — Bygg fabriken",
+        "1. Factory Builder — Build the factory",
         expanded=True
     ):
 
         st.markdown("""
-### Simuleringsinställningar
+### Simulation settings
 
-Definiera hur många dagar fabriken ska simuleras.
-Standardmodellen använder en hel vecka med
-produktion måndag till fredag och möjlighet
-till övertid under helgen.
+Define the number of days to simulate.
+The reference factory uses a full week with
+regular production from Monday to Friday
+and optional weekend overtime.
 
 ### Materials and inventory
 
-Definiera materialtyper, antal detaljer per rack,
-lagrets startnivå och kapacitet.
+Define material types, units per rack,
+initial inventory levels and storage capacity.
 
-Varje lagerplats måste vara kopplad till rätt material
-och geografiskt område i fabriken.
+Each storage location must be connected to
+the correct material and factory area.
 
 ### Production lines
 
-Konfigurera varje produktionslinjes:
+Configure each production line:
 
-- Cykeltid i sekunder.
-- Ingående material och förbrukning per cykel.
-- Utgående komponent och producerad kvantitet.
-- Ingående och utgående lagerplatser.
-- Eventuell övertid.
+- Cycle time in seconds.
+- Input materials and consumption per cycle.
+- Output components and quantities per cycle.
+- Input and output storage locations.
+- Optional overtime.
 
-Komponentlinjerna producerar delar till slutmonteringen.
-De behöver inte vara kopplade i en sekventiell kedja.
+Component production lines supply parts to
+final assembly. They do not have to form
+a sequential production chain.
 
-### Trucks and transport routes
+### Forklifts and transport routes
 
-Definiera truckarnas hemområden och kapacitet.
-Ange transportvägar, transporttider och vilka
-resurser som får utföra transportuppdragen.
+Define forklift home areas and transport capacity.
 
-En truck kan både försörja produktionslinjen
-med material och transportera färdiga rack.
+Configure transport routes, travel times and
+which resources are eligible to perform transport jobs.
+
+A forklift can supply production lines with
+materials and transport completed racks.
 
 ### Suppliers and customers
 
-Konfigurera leveransintervall, leveranskvantiteter
-och kundernas efterfrågan.
+Configure delivery intervals, delivery quantities
+and customer demand.
 
 ### Disruptions and overtime
 
-Lägg till planerade störningar för linjer eller truckar.
-Ange dag, starttid och varaktighet.
+Add scheduled disruptions for production lines
+or forklifts.
 
-Ställ in övertid på de resurser som ska arbeta
-under helgen.
+Specify the day, start time and duration.
 
-### Kör simuleringen
+Configure overtime for resources that should
+operate during the weekend.
 
-1. Kontrollera alla konfigurationsparametrar.
-2. Klicka på Run factory simulation.
-3. Granska den aktuella förhandsvisningen.
-4. Kör en ny simulering efter varje ändring.
-5. Spara körningen med ett tydligt scenarionamn
-   om du vill analysera den senare.
+### Run the simulation
 
-Sparfunktioner kan vara begränsade i en offentlig demo.
+1. Review all configuration parameters.
+2. Apply the configuration changes.
+3. Click **Run factory simulation**.
+4. Review the simulation results.
+5. Run a new simulation after changing the configuration.
+6. Save the simulation under a descriptive scenario name
+   if you want to analyze it later.
+
+Saving simulations may be restricted in the public demo.
         """)
 
     with st.expander(
-        "2. Factory Overview — Kontrollera materialflödet"
+        "2. Factory Overview — Inspect material flows"
     ):
 
         st.markdown("""
-Factory Overview visar fabrikens strukturella flöden.
+Factory Overview illustrates the structural
+material flows within the factory.
 
-Kontrollera att rätt material går från lager
-till produktionslinje och vidare till slutmontering.
+Verify that the correct materials move from
+storage locations to production lines and
+onward to final assembly.
 
-Använd vyn för att upptäcka felaktiga kopplingar,
-saknade transportvägar och orimliga beroenden.
+Use this view to identify incorrect connections,
+missing transport routes and unrealistic dependencies.
 
-Diagrammet är schematiskt och representerar
-inte fabrikens fysiska avstånd eller skalenliga layout.
+The diagram is schematic and does not represent
+physical distances or a scale-accurate factory layout.
         """)
 
     with st.expander(
-        "3. Factory Results — Analysera simuleringen"
+        "3. Factory Results — Analyze the simulation"
     ):
 
         st.markdown("""
-Factory Results visar resultatet från den senaste
-simuleringen i Factory Builder.
+Factory Results displays the results of the latest
+simulation performed in Factory Builder.
 
-Undersök:
+Investigate:
 
-- Total slutproduktion och fyllnadsgrad.
-- Produktion per linje och dag.
-- Truckarnas arbetsbelastning.
-- Materialbrist och blockeringshändelser.
-- Lagernivåer och transporter.
-- Beräknade aktivitetskostnader.
+- Total finished products and fill rate.
+- Production by line and day.
+- Forklift workload.
+- Material shortage and blocking events.
+- Inventory levels and completed transports.
+- Estimated activity costs.
 
-Om du ändrar fabriksinställningarna måste du
-köra en ny simulering för att resultatet
-ska avspegla ändringarna.
+If the factory configuration changes, a new simulation
+must be performed for the results to reflect those changes.
         """)
 
     with st.expander(
-        "4. Factory History — Spara och jämför körningar"
+        "4. Factory History — Save and compare simulations"
     ):
 
         st.markdown("""
-När en simulering sparas exporteras konfiguration,
-resultat och händelsedata.
+When a simulation is saved, its configuration,
+results and event data are exported.
 
-I den lokala versionen används Update data warehouse
-för att validera och läsa in nya körningar.
+In the local version, use **Update data warehouse**
+to validate and import new simulation runs.
 
-Varje körning har ett unikt run-ID. Två körningar
-kan ha samma scenarionamn men olika konfigurationer.
+Each simulation has a unique run ID.
+Two simulations can have the same scenario name
+but different configurations.
 
-Välj rätt referenskörning och alternativ körning
-för att jämföra produktionsvolym, leveranser
-och transportprestanda.
+Select the appropriate reference and alternative
+simulation runs to compare production volumes,
+deliveries and transport performance.
         """)
 
     with st.expander(
-        "5. Executive Dashboard och Production Analytics"
+        "5. Executive Dashboard and Production Analytics"
     ):
 
         st.markdown("""
-Använd Executive Dashboard för att få en övergripande
-bild av fabrikens prestation.
+Use Executive Dashboard to obtain an overall
+view of factory performance.
 
-Production Analytics används för att undersöka
-enskilda produktionslinjer, dagliga variationer,
-kapacitet och operativa problem.
+Production Analytics provides more detailed
+analysis of individual production lines,
+daily variations, capacity and operational issues.
 
-Välj den sparade körning som analysen ska baseras på.
+Select the saved simulation run on which
+the analysis should be based.
 
-Jämför exempelvis:
+Examples of comparisons include:
 
-- Producerade och levererade slutprodukter.
-- Fyllnadsgrad och ej levererade enheter.
-- Resultat före och efter en störning.
-- Skillnader mellan olika produktionslinjer.
+- Finished products and delivered units.
+- Fill rate and unfulfilled demand.
+- Performance before and after a disruption.
+- Differences between production lines.
         """)
 
     with st.expander(
-        "6. Scenario Simulator — Genomför en what-if-analys"
+        "6. Scenario Simulator — Perform what-if analysis"
     ):
 
         st.markdown("""
-Välj en sparad fabrikssimulering som utgångspunkt.
+Select a saved factory simulation as a starting point.
 
-Ändra exempelvis en cykeltid, lagerkapacitet
-eller varaktigheten på ett produktionsstopp.
+Modify parameters such as production cycle times,
+input buffer capacity or production downtime.
 
-Simulera sedan det alternativa scenariot
-och jämför med referensen.
+Simulate the alternative scenario and compare
+its results with the reference scenario.
 
-Du kan även undersöka effekten av att aktivera
-övertid för utvalda produktionsresurser.
+You can also investigate the effects of activating
+overtime for selected production resources.
 
-Detta visar hur förändrade förutsättningar
-påverkar den modellerade fabriken,
-utan att referenskonfigurationen behöver skrivas över.
+This demonstrates how changing operating conditions
+affects the modeled factory without overwriting
+the reference configuration.
         """)
 
     with st.expander(
-        "7. Root Cause Analysis — Identifiera orsaker"
+        "7. Root Cause Analysis — Identify underlying causes"
     ):
 
         st.markdown("""
-Välj en referens och ett alternativ med störningar.
+Select a reference scenario and an alternative
+scenario containing disruptions.
 
-Analysera först observerade skillnader i KPI:er.
+Begin by examining observed differences in KPIs.
 
-Genom den kontrafaktiska analysen kan systemet
-simulera vad som hade hänt om konfigurerade
-störningar avlägsnats.
+Counterfactual analysis allows the system to simulate
+what would have happened if configured disruptions
+had been removed.
 
-Använd resultaten för att undersöka vilka
-störningar som är viktigast att åtgärda.
+Use the results to investigate which disruptions
+should be prioritized.
 
-Effekter från flera störningar behöver inte
-vara additiva. Därför kan en gemensam
-återhämtning skilja sig från summan
-av individuella effekter.
+The effects of multiple disruptions are not necessarily
+additive. Combined recovery may therefore differ
+from the sum of individual recovery effects.
         """)
 
     with st.expander(
-        "8. Optimization — Hitta en övertidsstrategi"
+        "8. Optimization — Identify an overtime strategy"
     ):
 
         st.markdown("""
-Välj ett sparat scenario med ett produktionsproblem.
+Select a saved scenario containing a production problem.
 
-Ange:
+Specify:
 
-1. Berörd produktionslinje.
-2. Produktionsmål.
-3. Maximalt antal tillåtna övertidstimmar.
-4. Eventuellt krav på fyllnadsgrad.
+1. The affected production line.
+2. The production target.
+3. Maximum allowed overtime hours.
+4. An optional minimum fill rate requirement.
 
-Systemet simulerar alternativa övertidsstrategier
-och jämför deras kostnader och resultat.
+The system simulates alternative overtime strategies
+and compares their estimated costs and operational results.
 
-Om ingen utvärderad strategi uppfyller kraven
-redovisas att det saknas ett genomförbart alternativ.
+If none of the evaluated strategies satisfies the
+requirements, the system reports that no feasible
+alternative was identified.
 
-Observera att helgövertid kan återställa
-produktionsvolymen utan att retroaktivt förbättra
-leveransgraden för tidigare missade kundorder.
+Weekend overtime can recover production volume
+without retroactively improving deliveries
+for previously missed customer orders.
 
-Kostnaderna bygger på syntetiska antaganden.
-Optimeraren väljer bland utvärderade alternativ,
-inte bland alla teoretiskt möjliga fabriksstrategier.
+Costs are based on synthetic assumptions.
+
+The optimizer selects the best strategy among
+the evaluated alternatives, rather than all
+theoretically possible factory strategies.
         """)
 
     with st.expander(
-        "9. Predictive Analytics — Använd ML-modellerna"
+        "9. Predictive Analytics — Use machine learning models"
     ):
 
         st.markdown("""
-Ange förändringar av exempelvis cykeltider,
-efterfrågan, transporttider, störningar och övertid
-i den fabrikskonfiguration som modellerna tränats på.
+The machine learning models were developed using
+300 simulation experiments based on the reference factory,
+with 240 training observations and 60 test observations.
 
-Regressionsmodellen uppskattar slutproduktionen.
+The experiment variables include:
 
-Klassificeringsmodellen uppskattar risken
-för att produktionsmålet missas.
+- Customer demand.
+- Door production cycle time (LINE_02).
+- Loaded transport time.
+- Production downtime on LINE_02.
+- Forklift downtime for TRUCK_02.
+- Saturday overtime.
 
-Använd Validate against simulation för att
-jämföra prognosen med en fullständig simulering.
+The regression model estimates total finished products.
 
-Var uppmärksam på varningar om interpolation
-och extrapolation.
+The classification model estimates the risk
+of missing the production target.
 
-Modellerna är tränade för en bestämd fabrikskonfiguration.
-De är inte automatiskt validerade för varje
-ny fabrik som skapas i Factory Builder.
+LINE_02 was selected because it was central to
+the original production disruption scenario.
+
+Changes to other production lines or forklifts
+can be investigated using Scenario Simulator.
+
+Use **Validate against simulation** to compare
+the prediction with a complete simulation.
+
+Pay attention to interpolation and extrapolation warnings.
+
+The models were developed for a specific reference factory.
+They are not automatically validated for every
+custom factory created in Factory Builder.
         """)
 
     with st.expander(
-        "10. AI Business Agent — Ställ affärsfrågor"
+        "10. AI Business Agent — Ask business questions"
     ):
 
         st.markdown("""
-AI-agenten ger tillgång till fabrikens
-analysverktyg genom naturligt språk.
+The AI Business Agent provides access to the
+factory's analytical tools through natural language.
 
-Exempel på frågor:
+Example questions:
 
-- Vilka fabrikssimuleringar finns sparade?
-- Hur många färdiga produkter tillverkades?
-- Hur många uppdrag slutförde TRUCK_03?
-- Vilken störning orsakade produktionsförlusten?
-- Hur påverkas produktionen av sex timmars övertid?
+- Which factory simulations are available?
+- How many finished products were produced
+  in the latest reference scenario?
+- How many transport jobs did forklift TRUCK_03 complete
+  in the latest reference scenario?
+- What production disruption is configured
+  in the latest disruption_test scenario?
+- How many finished products can be produced
+  with six hours of full-factory Saturday overtime
+  in the latest disruption_test scenario?
 
-Ange gärna scenarionamn eller det unika run-ID:t
-för att undvika tvetydiga svar.
+Specify a scenario name or unique run ID
+to reduce ambiguity.
 
-Granska verktygsanropen och deras resultat.
-Agentens svar ska vara baserade på systemets data,
-men språkmodellen kan fortfarande misstolka
-information eller göra fel.
+Review the tool calls and their results.
+
+Agent responses should be based on system data,
+but the language model can still misinterpret
+information or make mistakes.
         """)
 
     with st.expander(
-        "11. AI Evaluation — Verifiera agentens kvalitet"
+        "11. AI Evaluation — Evaluate agent performance"
     ):
 
         st.markdown("""
-AI Evaluation visar resultaten från sparade
-utvärderingsrapporter.
+AI Evaluation displays results from saved
+evaluation reports.
 
-Baseline och Improved agent jämförs på samma
-utvecklingsbenchmark.
+The baseline and improved agent are compared
+using the same development benchmark.
 
-Holdout använder nya frågor och två nya
-fabriksscenarier för att undersöka agentens
-generaliseringsförmåga.
+The holdout evaluation uses new questions and
+two new factory scenarios to investigate
+the agent's ability to generalize within
+the simulation environment.
 
-Robusthetsgranskningen bedömer bland annat
-hantering av saknade data, konfidentiell information,
-fabricerade värden och verktygsbegränsningar.
+The robustness assessment evaluates the handling
+of missing data, confidential information,
+fabricated values and tool limitations.
 
-Välj ett testfall för att granska:
+Select a test case to inspect:
 
-- Den ursprungliga frågan.
-- Förväntat svar.
-- Agentens faktiska svar.
-- Utförda verktygsanrop.
-- Eventuella modellfel.
+- The original question.
+- The expected answer.
+- The agent's actual response.
+- Executed tool calls.
+- Recorded model errors.
 
-Sidan läser sparade testresultat och
-utför inga nya AI-anrop.
+This page reads saved evaluation results
+and does not perform new AI requests.
         """)
 
     st.subheader("Recommended demo")
 
     st.markdown("""
-Ett lämpligt demonstrationsscenario är att först
-undersöka en fungerande referensfabrik och sedan
-jämföra den med en fabrik där en komponentlinje
-har ett planerat stopp.
+A suitable demonstration begins by investigating
+the reference factory and comparing its performance
+with a factory affected by a component production stop.
 
-Använd därefter Root Cause Analysis för att
-undersöka produktionsförlusten och Optimization
-för att utvärdera återhämtning genom övertid.
+Use Root Cause Analysis to investigate
+the production loss.
 
-Slutligen kan AI-agenten användas för att
-sammanfatta analysen.
+Then use Optimization to evaluate production
+recovery through overtime.
+
+Finally, use the AI Business Agent to summarize
+the analysis and investigate additional business questions.
     """)
 
 
@@ -582,35 +618,36 @@ with concepts_tab:
     st.markdown("""
 | KPI | Meaning |
 |---|---|
-| Finished products | Antal färdigställda slutprodukter |
-| Produced units | Antal producerade enheter för en viss linje |
-| Delivered units | Antal levererade kundenheter |
-| Unfulfilled units | Efterfrågan som inte tillgodosågs |
-| Fill rate | Levererade enheter dividerat med beställda enheter |
-| Material shortage events | Registrerade materialbristhändelser |
-| Output blocked events | Registrerade blockeringshändelser |
-| Completed transports | Antal slutförda transportuppdrag |
-| Cross-area transports | Transportuppdrag mellan olika områden |
-| Recorded busy time | Registrerad arbetstid för truckuppdrag |
-| Production gap | Underskott mot produktionsmålet |
-| Overtime cost | Beräknad övertidspremie |
-| Activity cost | Beräknad kostnad för simulerade aktiviteter |
+| Finished products | Number of completed final products |
+| Produced units | Number of units produced by a specific line |
+| Delivered units | Number of units delivered to customers |
+| Unfulfilled units | Customer demand that was not fulfilled |
+| Fill rate | Delivered units divided by ordered units |
+| Material shortage events | Recorded material shortage events |
+| Output blocked events | Recorded output blocking events |
+| Completed transports | Number of completed transport jobs |
+| Cross-area transports | Transport jobs served across factory areas |
+| Recorded busy time | Recorded busy time for forklift transport jobs |
+| Production gap | Shortfall relative to the production target |
+| Overtime cost | Estimated overtime premium |
+| Activity cost | Estimated cost of simulated operational activities |
     """)
 
     st.subheader("Important limitations")
 
     st.markdown("""
-- Systemet använder syntetiska fabriksdata.
-- Fabriksmodellen är inte kalibrerad mot
-  en verklig industrianläggning.
-- Simuleringen bygger på definierade modellantaganden.
-- Händelseantal för materialbrist och blockering
-  är inte samma sak som antal minuters driftstopp.
-- Kostnadsantagandena representerar inte
-  verkliga kostnader hos Volvo eller andra företag.
-- ML-prognoser är beroende av träningsunderlaget.
-- AI-agentens utvärderingsresultat gäller
-  de testade frågorna och scenarierna.
-- Resultaten är beslutsunderlag och inte
-  garantier för verkliga produktionsutfall.
+- The system uses synthetic factory data.
+- The factory model has not been calibrated against
+  a real industrial facility.
+- Simulation results depend on defined model assumptions.
+- Material shortage and blocking event counts
+  are not equivalent to downtime in minutes.
+- Economic assumptions do not represent actual
+  costs at Volvo or any other company.
+- Machine learning predictions depend on
+  the training dataset and experimental design.
+- AI evaluation results apply to the tested
+  questions and scenarios.
+- Results support decision-making but do not
+  guarantee real-world production outcomes.
     """)

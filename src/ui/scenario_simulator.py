@@ -294,13 +294,13 @@ st.subheader("Transport disruption")
 if truck_ids:
 
     selected_truck = st.selectbox(
-        "Truck",
+        "Forklift",
         options=truck_ids,
         key=f"scenario_truck_{selected_run}"
     )
 
     truck_stop_start = st.number_input(
-        "Truck stop start (minutes)",
+        "Forklift stop start (minutes)",
         min_value=0,
         max_value=duration - 1,
         value=min(2880, duration - 1),
@@ -331,7 +331,7 @@ if truck_ids:
 
 else:
 
-    st.info("No trucks configured.")
+    st.info("No Forklift configured.")
 
 
 st.divider()
@@ -352,7 +352,7 @@ if change_overtime:
     )
 
     overtime_trucks = st.multiselect(
-        "Trucks working overtime",
+        "Forklift working overtime",
         options=truck_ids,
         default=truck_ids
     )

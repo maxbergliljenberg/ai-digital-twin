@@ -90,6 +90,42 @@ st.info(
     "generalize to custom Factory Builder configurations."
 )
 
+with st.expander("Why the door line and forklift TRUCK_02?"):
+
+    st.markdown("""
+    The machine learning models were developed using
+    300 unique simulation experiments based on the
+    reference factory.
+
+    The dataset was divided into 240 training observations
+    and 60 test observations.
+
+    The experiments varied six parameters:
+
+    - Customer demand.
+    - Door production cycle time (LINE_02).
+    - Loaded transport time.
+    - Production downtime on LINE_02.
+    - Forklift downtime for TRUCK_02.
+    - Saturday overtime.
+
+    LINE_02 was selected because it was central to
+    the project's original disruption scenario.
+
+    Although the experiments focus on specific resources,
+    the models predict total factory production and
+    the risk of missing the production target.
+
+    Changes to other production lines or forklifts
+    are outside the models' training scope.
+
+    Use Scenario Simulator to investigate changes
+    that are not supported by these models.
+
+    Extending the prediction capabilities would require
+    additional simulation experiments, model training
+    and validation.
+    """)
 
 required_files = [
 
@@ -189,7 +225,7 @@ with st.form("ml_prediction_form"):
 
         truck_stop = st.number_input(
 
-            "TRUCK_02 downtime (minutes)",
+            "Forklift downtime — TRUCK_02 (minutes)",
 
             min_value=0,
 

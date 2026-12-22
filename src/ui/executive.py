@@ -259,7 +259,7 @@ with left:
 
 with right:
 
-    st.subheader("Truck performance")
+    st.subheader("Forklift performance")
 
     figure = px.bar(
         trucks,
@@ -268,7 +268,7 @@ with right:
         color="truck_id",
         color_discrete_sequence=CHART_COLORS,
         labels={
-            "truck_id": "Truck",
+            "truck_id": "Forklift",
             "completed_jobs": "Completed transports"
         }
     )

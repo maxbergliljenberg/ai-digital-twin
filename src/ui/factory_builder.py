@@ -694,6 +694,12 @@ st.divider()
 
 st.subheader("Transport Resources")
 
+st.caption(
+    "Forklifts are identified by technical resource IDs "
+    "such as TRUCK_01, TRUCK_02 and TRUCK_03. "
+    "These identifiers are retained throughout the system."
+)
+
 truck_dataframe = pd.DataFrame(
     trucks_to_rows(draft)
 )
@@ -1331,6 +1337,12 @@ overtime_dataframe = pd.DataFrame(
     resource_overtime_to_rows(draft)
 )
 
+overtime_dataframe["resource_type"] = (
+    overtime_dataframe["resource_type"].replace(
+        {"truck": "forklift"}
+    )
+)
+
 for column in (
     "saturday_hours",
     "sunday_hours"
@@ -1471,7 +1483,9 @@ with st.form("simulation_schedule_form"):
 
                 sunday_hours=sunday_hours,
 
-                resource_rows=edited_overtime.to_dict(
+                resource_rows=edited_overtime.replace(
+                    {"resource_type": {"forklift": "truck"}}
+                ).to_dict(
                     orient="records"
                 )
             )
@@ -1515,6 +1529,12 @@ st.divider()
 
 st.subheader("Operational Disruptions")
 
+st.caption(
+    "Forklifts are identified by technical resource IDs "
+    "such as TRUCK_01, TRUCK_02 and TRUCK_03. "
+    "These identifiers are retained throughout the system."
+)
+
 revision = st.session_state[
     "factory_builder_revision"
 ]
@@ -1545,6 +1565,12 @@ disruption_dataframe = pd.DataFrame(
         "start_minute",
         "duration_minutes"
     ]
+)
+
+disruption_dataframe["resource_type"] = (
+    disruption_dataframe["resource_type"].replace(
+        {"truck": "forklift"}
+    )
 )
 
 for column in (
@@ -1582,7 +1608,7 @@ cancellation_dataframe["delivery_number"] = (
 
 with st.form("disruption_configuration_form"):
 
-    st.markdown("**Production and Truck Stops**")
+    st.markdown("**Production and Forklift Stops**")
 
     st.caption(
         "Day 1 represents Monday. Define the starting "
@@ -1610,7 +1636,7 @@ with st.form("disruption_configuration_form"):
 
             "resource_type": st.column_config.SelectboxColumn(
                 "Resource type",
-                options=["line", "truck"],
+                options=["line", "forklift"],
                 required=True
             ),
 
@@ -1706,16 +1732,20 @@ with st.form("disruption_configuration_form"):
 
             updated = update_disruptions(
 
-                draft,
+    draft,
 
-                edited_disruptions.to_dict(
-                    orient="records"
-                ),
+    edited_disruptions.assign(
+        resource_type=edited_disruptions[
+            "resource_type"
+        ].replace("forklift", "truck")
+    ).to_dict(
+        orient="records"
+    ),
 
-                edited_cancellations.to_dict(
-                    orient="records"
-                )
-            )
+    edited_cancellations.to_dict(
+        orient="records"
+    )
+)
 
             st.session_state[
                 "factory_builder_draft"

@@ -1,192 +1,200 @@
 PAGE_HELP = {
 
     "Executive Dashboard": {
-    "purpose": (
-        "Ger en övergripande bild av fabrikens "
-        "produktion, transporter och leveransförmåga."
-    ),
-    "action": (
-        "Välj en sparad fabrikssimulering för att "
-        "undersöka nyckeltal, daglig produktion, "
-        "truckprestationer och produktionslinjer."
-    )
+
+        "purpose": (
+            "Provides an overview of factory production, "
+            "transport operations and delivery performance."
+        ),
+
+        "action": (
+            "Select a saved factory simulation to explore "
+            "key performance indicators, daily production, "
+            "forklift performance and production lines."
+        )
     },
 
     "Factory Builder": {
 
         "purpose": (
-            "Bygg och konfigurera en egen fabrik med "
-            "produktionslinjer, material, lagerplatser, "
-            "truckar, transporter och ekonomiska antaganden."
+            "Build and configure a custom factory with "
+            "production lines, materials, storage locations, "
+            "forklifts, transport routes and economic assumptions."
         ),
 
         "action": (
-            "Ändra fabrikens parametrar, kör simuleringen "
-            "och spara resultatet."
+            "Modify the factory parameters, apply the "
+            "configuration changes and run the simulation."
         )
     },
 
     "Factory Overview": {
 
         "purpose": (
-            "Visualiserar fabrikens struktur, materialflöden, "
-            "produktionslinjer och transportresurser."
+            "Visualizes the factory structure, material flows, "
+            "production lines and transport resources."
         ),
 
         "action": (
-            "Välj ett fabriksområde för att undersöka "
-            "dess kopplingar till resten av verksamheten."
+            "Select a factory area to investigate its "
+            "connections to the rest of the factory."
         )
     },
 
     "Factory Results": {
 
         "purpose": (
-            "Visar detaljerade resultat från den senaste "
-            "simuleringen i Factory Builder."
+            "Displays detailed results from the latest "
+            "simulation in Factory Builder."
         ),
 
         "action": (
-            "Undersök produktion, truckprestanda, "
-            "lagernivåer och ekonomiska resultat."
+            "Explore production, forklift performance, "
+            "inventory levels and economic results."
         )
     },
 
     "Production Analytics": {
-    "purpose": (
-        "Analyserar varje produktionslinjes prestation, "
-        "produktionsvolym, materialbrister och "
-        "blockeringar i utgående materialbuffertar."
-    ),
-    "action": (
-        "Välj en sparad fabrikssimulering och därefter "
-        "en produktionslinje. Undersök daglig produktion "
-        "och vilka begränsningar som har påverkat linjen."
-    )
+
+        "purpose": (
+            "Analyzes individual production line performance, "
+            "production volumes, material shortages "
+            "and output buffer blocking events."
+        ),
+
+        "action": (
+            "Select a saved factory simulation and a "
+            "production line. Investigate daily production "
+            "and the constraints affecting the line."
+        )
     },
 
     "Factory History": {
 
         "purpose": (
-            "Visar sparade fabrikssimuleringar från "
-            "det nya Data Warehouse."
+            "Displays saved factory simulations "
+            "from the data warehouse."
         ),
 
         "action": (
-            "Uppdatera databasen och jämför historiska scenarier."
+            "Explore historical simulation runs and compare "
+            "alternative factory scenarios."
         )
     },
 
     "Predictive Analytics": {
 
         "purpose": (
-            "Använder maskininlärning för att uppskatta "
-            "produktionsutfall och risken för att "
-            "produktionsmålet missas."
+            "Uses machine learning to estimate production "
+            "outcomes and the risk of missing "
+            "the production target."
         ),
 
         "action": (
-            "Ändra parametrarna för referensfabriken, "
-            "generera en prognos och verifiera den "
-            "mot en fullständig simulering."
+            "Modify the supported reference factory parameters, "
+            "generate a prediction and validate it "
+            "against a complete simulation."
         )
     },
 
     "Scenario Simulator": {
-    "purpose": (
-        "Jämför den valda fabriken med alternativa "
-        "produktions- och logistikförutsättningar."
-    ),
-    "action": (
-        "Välj en sparad fabrik och förändra cykeltider, "
-        "materialbuffertar, driftstopp eller övertid. "
-        "Kör därefter en scenariojämförelse för att "
-        "undersöka konsekvenserna."
-    )
+
+        "purpose": (
+            "Compares the selected factory with alternative "
+            "production and logistics conditions."
+        ),
+
+        "action": (
+            "Select a saved factory simulation and modify "
+            "cycle times, material buffers, downtime or overtime. "
+            "Run a scenario comparison to investigate "
+            "the operational consequences."
+        )
     },
 
     "Root Cause Analysis": {
 
         "purpose": (
-            "Undersöker verksamhetsavvikelser och möjliga "
-            "bakomliggande orsaker genom diagnostik "
-            "och kontrafaktiska simuleringar."
+            "Investigates operational deviations and potential "
+            "underlying causes through diagnostics "
+            "and counterfactual simulations."
         ),
 
         "action": (
-            "Välj ett referensscenario och ett "
-            "alternativt scenario för att analysera skillnaderna."
+            "Select a reference scenario and an alternative "
+            "scenario to investigate performance differences "
+            "and potential production recovery."
         )
     },
 
     "Optimization": {
 
         "purpose": (
-            "Utvärderar alternativa övertidsstrategier "
-            "med hänsyn till produktionsmål, "
-            "leveransgrad och ekonomiska konsekvenser."
+            "Evaluates alternative overtime strategies "
+            "based on production targets, fill rate "
+            "and economic consequences."
         ),
 
         "action": (
-            "Ange verksamhetens krav och låt systemet "
-            "identifiera det billigaste genomförbara "
-            "alternativet bland testade strategier."
+            "Specify the operational requirements and let "
+            "the system identify the lowest-cost feasible "
+            "alternative among the evaluated strategies."
         )
     },
 
     "User Guide": {
 
         "purpose": (
-            "Förklarar applikationens funktioner, "
-            "analysmetoder och centrala begrepp."
+            "Introduces the application, its analytical "
+            "capabilities and key concepts."
         ),
 
         "action": (
-            "Använd guiden för att lära dig hur "
-            "de olika delarna av systemet hänger ihop."
+            "Follow the step-by-step guide to learn how "
+            "to use the system through practical examples."
         )
     },
 
     "AI Business Agent": {
-    "purpose": (
-        "En AI-driven verksamhetsanalytiker som "
-        "använder fabrikens analysverktyg för att "
-        "undersöka företagsekonomiska och "
-        "operativa frågeställningar."
-    ),
-    "action": (
-        "Skriv en affärsfråga eller välj en "
-        "exempelfråga. Kör analysen och undersök "
-        "svaret, underliggande verktygsresultat "
-        "och agentens prestanda."
-    )
+
+        "purpose": (
+            "An AI-powered business analyst that uses "
+            "factory analysis tools to investigate "
+            "economic and operational business questions."
+        ),
+
+        "action": (
+            "Enter a business question or select an example. "
+            "Run the analysis and review the response, "
+            "underlying tool results and agent performance."
+        )
     },
 
     "AI Evaluation": {
 
         "purpose": (
-            "Visar AI-agentens träffsäkerhet, "
-            "robusthet och förbättring mellan versioner."
+            "Displays AI agent accuracy, robustness "
+            "and improvements between versions."
         ),
 
         "action": (
-            "Jämför benchmarkresultaten och undersök "
-            "enskilda frågor, facit, AI-svar och verktygsanrop."
+            "Compare benchmark results and investigate "
+            "individual questions, expected answers, "
+            "AI responses and tool calls."
         )
     },
 
     "System Information": {
 
         "purpose": (
-            "Beskriver systemarkitekturen och ger "
-            "en detaljerad vägledning i systemets funktioner."
+            "Describes the system architecture and provides "
+            "detailed guidance on its functionality."
         ),
 
         "action": (
-            "Utforska arkitekturen, följ användarguiden "
-            "och läs om KPI:er och modellbegränsningar."
+            "Explore the architecture, follow the detailed "
+            "user guide and learn about operational KPIs "
+            "and model limitations."
         )
     }
 }
-
-    

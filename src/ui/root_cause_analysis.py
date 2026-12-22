@@ -490,7 +490,7 @@ with diagnostic_tab:
             st.markdown(
 
                 f"#### "
-                f"{name.replace('_', ' ').title()}"
+                f"{name.replace('truck', 'forklift').replace('_', ' ').title()}"
             )
 
             frame = pd.json_normalize(
@@ -517,13 +517,14 @@ with diagnostic_tab:
                 )
 
             st.dataframe(
-
-                frame,
-
-                hide_index=True,
-
-                width="stretch"
-            )
+            frame.rename(
+             columns=lambda column: column.replace(
+            "truck", "forklift"
+             )
+            ),
+            hide_index=True,
+            width="stretch"
+)
 
             structured_sections += 1
 
@@ -549,6 +550,15 @@ with cause_tab:
         causes = pd.DataFrame(
             candidates
         )
+
+        causes["resource_type"] = (
+            causes["resource_type"].replace(
+            {
+                 "truck": "forklift",
+                    "truck_stop": "forklift_stop"
+            }
+        )
+    )                    
 
         display_columns = [
 

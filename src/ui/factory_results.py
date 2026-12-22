@@ -212,7 +212,7 @@ with tabs[1]:
 
 with tabs[2]:
 
-    st.subheader("Truck Utilization")
+    st.subheader("Forklift Utilization")
 
     figure = px.bar(
 
@@ -225,7 +225,7 @@ with tabs[2]:
         color="truck_id",
 
         labels={
-            "truck_id": "Truck",
+            "truck_id": "Forklift",
             "utilization_pct": "Utilization (%)"
         },
 
@@ -246,14 +246,18 @@ with tabs[2]:
     st.subheader("Transport Performance")
 
     st.dataframe(
-        trucks,
-        hide_index=True,
-        width="stretch"
-    )
+    trucks.rename(
+        columns=lambda column: column.replace(
+            "truck", "forklift"
+        )
+    ),
+    hide_index=True,
+    width="stretch"
+)
 
     st.caption(
         "Utilization is measured against available "
-        "working hours after truck disruptions."
+        "working hours after forklift disruptions."
     )
 
 
@@ -406,7 +410,7 @@ with tabs[4]:
                 },
 
                 {
-                    "category": "Truck overtime",
+                    "category": "Forklift overtime",
                     "cost": economics["truck_overtime_cost"]
                 }
             ])
@@ -443,7 +447,7 @@ with tabs[4]:
                 pd.DataFrame([
 
                     {
-                        "Metric": key,
+                        "Metric": key.replace("truck", "forklift"),
                         "Value": value
                     }
 

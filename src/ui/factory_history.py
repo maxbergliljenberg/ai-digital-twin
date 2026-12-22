@@ -424,7 +424,7 @@ st.plotly_chart(
 production_tab, truck_tab, job_tab = st.tabs(
     [
         "Production lines",
-        "Truck performance",
+        "Forklift performance",
         "Transport jobs"
     ]
 )
@@ -459,7 +459,7 @@ with truck_tab:
         color="truck_id",
 
         labels={
-            "truck_id": "Truck",
+            "truck_id": "Forklift",
             "completed_jobs": "Completed jobs"
         }
     )
@@ -474,11 +474,12 @@ with truck_tab:
     )
 
     st.dataframe(
-
-        trucks.drop(columns=["run_id"]),
-
+        trucks.drop(columns=["run_id"]).rename(
+            columns=lambda column: column.replace(
+                "truck", "forklift"
+            )
+        ),
         hide_index=True,
-
         width="stretch"
     )
 
@@ -487,7 +488,11 @@ with job_tab:
 
     st.dataframe(
 
-        reference_details["jobs"],
+        reference_details["jobs"].rename(
+    columns=lambda column: column.replace(
+        "truck", "forklift"
+    )
+),
 
         hide_index=True,
 

@@ -175,21 +175,23 @@ if not os.getenv("OPENROUTER_API_KEY"):
 
 EXAMPLE_QUESTIONS = [
 
-    "Vilka sparade fabrikssimuleringar finns tillgängliga?",
+    "Which saved factory simulations are available?",
 
-    "Jämför antalet färdiga produkter och fill rate "
-    "mellan den senaste reference och disruption_test.",
+    "Compare finished products and fill rate between "
+    "the latest reference and disruption_test scenarios.",
 
-    "Vilket produktionsstopp finns konfigurerat i den "
-    "senaste körningen med scenario_id disruption_test? "
-    "Ange produktionslinje och stoppets varaktighet i minuter.",
+    "Which production disruption is configured in "
+    "the latest disruption_test scenario? Specify the "
+    "production line and downtime in minutes.",
 
-    "Hur många färdiga produkter uppnås med sex timmars "
-    "full lördagsövertid i senaste disruption_test?",
+    "How many finished products can be produced with "
+    "six hours of full-factory Saturday overtime "
+    "in the latest disruption_test scenario?",
 
-    "Optimera senaste disruption_test för LINE_02 med "
-    "produktionsmål 1800, maximalt 8 timmars lördagsövertid "
-    "och minst 95 % fill rate. Ange bästa strategi."
+    "Optimize the latest disruption_test scenario "
+    "for LINE_02 with a production target of 1800, "
+    "a maximum of 8 Saturday overtime hours and "
+    "a minimum fill rate of 95%. Identify the best strategy."
 ]
 
 
@@ -292,6 +294,14 @@ if saved_analysis is not None:
     if result["status"] == "error":
 
         st.error(result["answer"])
+
+        if "HTTP: 400" in result["answer"]:
+
+            st.info(
+            "The AI model was unable to complete the request. "
+            "Please try running the same question once more. "
+            "If the issue persists, try a more specific question."
+            )   
 
     elif result["status"] == "limited":
 

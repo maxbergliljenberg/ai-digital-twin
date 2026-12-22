@@ -469,7 +469,13 @@ if (
 
 result = stored["optimization"]
 
-comparison = result["comparison"]
+comparison = result["comparison"].copy()
+
+comparison["strategy_id"] = (
+    comparison["strategy_id"].str.replace(
+        "truck", "forklift", regex=False
+    )
+)
 
 best = result["best_candidate"]
 
@@ -501,7 +507,7 @@ else:
 
         f"Best feasible evaluated strategy: "
 
-        f"{best['strategy_id']}"
+        f"{best['strategy_id'].replace('truck', 'forklift')}"
     )
 
     col1, col2, col3, col4 = st.columns(4)
@@ -526,6 +532,15 @@ else:
 
         f"{best['production_surplus']:,.0f}"
     )
+
+    if best["production_surplus"] > 0:
+
+        st.caption(
+        "The production target is a minimum requirement, "
+        "not a production limit. Overtime is evaluated "
+        "in one-hour increments, which means the lowest-cost "
+        "feasible strategy may produce more units than required."
+        )
 
     best_fill_rate = best["fill_rate_pct"]
 
@@ -668,17 +683,15 @@ st.subheader("All evaluated strategies")
 
 
 st.dataframe(
-
     comparison.sort_values(
-
         ["feasible", "total_activity_cost"],
-
         ascending=[False, True]
-
-    ).round(2),
-
+    ).round(2).rename(
+        columns=lambda column: column.replace(
+            "truck", "forklift"
+        )
+    ),
     hide_index=True,
-
     width="stretch"
 )
 

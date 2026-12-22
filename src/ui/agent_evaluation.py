@@ -83,7 +83,7 @@ def category_summary(records):
 
         rows.append({
 
-            "Category": category,
+            "Category": category.replace("truck", "forklift"),
 
             "Questions": len(selected),
 
@@ -453,7 +453,11 @@ if selected_name == "Improved agent":
 
 st.divider()
 
-st.subheader("Inspect individual test cases")
+st.caption(
+    "The original benchmark questions and AI responses "
+    "are preserved in their original language to "
+    "maintain evaluation transparency."
+)
 
 selected_status = st.selectbox(
 
@@ -463,15 +467,14 @@ selected_status = st.selectbox(
 )
 
 selected_category = st.selectbox(
-
     "Filter by category",
-
     options=["All"] + sorted({
-
         record["category"]
-
         for record in records
-    })
+    }),
+    format_func=lambda value: value.replace(
+        "truck", "forklift"
+    )
 )
 
 filtered = [
@@ -512,7 +515,7 @@ else:
 
         format_func=lambda value: (
             f"{value} — "
-            f"{case_map[value]['category']} — "
+            f"{case_map[value]['category'].replace('truck', 'forklift')} — "
             f"{case_map[value]['status']}"
         )
     )

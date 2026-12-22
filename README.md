@@ -1,46 +1,48 @@
-
 # AI Digital Twin
 ### Intelligent Supply Chain System
 
-En simuleringsbaserad digital tvilling för industriella
-produktions- och materialflöden. Projektet kombinerar Business
-Intelligence, Data Engineering, maskininlärning, optimering
-och agentbaserad AI i ett gemensamt beslutsstödsystem.
+A simulation-based digital twin for industrial production
+and material flows. The project combines Business Intelligence,
+Data Engineering, Machine Learning, Optimization and
+agent-based AI within an integrated decision support system.
 
-Utvecklat av Max B Liljenberg.
+Developed by Max B Liljenberg.
 
-## Syfte
+**[Explore the live demo](https://ai-digital-twin-max.streamlit.app/)**
 
-Systemet är utvecklat för att undersöka hur förändringar
-i produktion, materialförsörjning och internlogistik påverkar
-en fabriks operativa och ekonomiska resultat.
+## Project Objective
 
-Användaren kan modellera en fabrik, analysera störningar,
-jämföra scenarier och identifiera kostnadseffektiva åtgärder
-för att uppnå produktionsmål.
+The system is designed to investigate how changes in
+production, material supply and internal logistics affect
+a factory's operational and financial performance.
 
-All fabriksdata är syntetisk.
+Users can configure a factory, analyze disruptions,
+compare scenarios and identify cost-effective actions
+to achieve production targets.
 
-## Funktionalitet
+All factory data is synthetic.
 
-| Modul | Funktion |
+## Features
+
+| Module | Functionality |
 |---|---|
-| Executive Dashboard | Övergripande produktions- och leverans-KPI:er |
-| Factory Builder | Konfigurering av produktionslinjer, lager, truckar och materialflöden |
-| Factory Overview | Visualisering av fabrikens struktur och materialflöden |
-| Factory Results | Detaljerade simuleringsresultat och ekonomiska nyckeltal |
-| Production Analytics | Analys av produktion, materialbrist och blockerade flöden |
-| Factory History | Historiska simuleringar och scenariojämförelser |
-| Scenario Simulator | Simulering av förändringar och produktionsstörningar |
-| Root Cause Analysis | Diagnostisk och kontrafaktisk analys av avvikelser |
-| Optimization | Utvärdering av övertidsstrategier och produktionsmål |
-| Predictive Analytics | ML-baserad produktionsprognos och riskklassificering |
-| AI Business Agent | Naturligt språk, verktygsanrop och verksamhetsanalys |
-| AI Evaluation | Dokumenterad utvärdering av AI-agentens prestanda |
-| System Information | Systemarkitektur och detaljerad användarguide |
-| User Guide | Introduktion till applikationens funktioner |
+| Home | Introduction, business case and system capabilities |
+| Executive Dashboard | Overall production and delivery KPIs |
+| Factory Builder | Configuration of production lines, inventory, forklifts and material flows |
+| Factory Overview | Visualization of factory structure and material flows |
+| Factory Results | Detailed simulation results and financial KPIs |
+| Production Analytics | Analysis of production, material shortages and blocked flows |
+| Factory History | Historical simulations and scenario comparisons |
+| Scenario Simulator | What-if analysis and production disruption simulation |
+| Root Cause Analysis | Diagnostic and counterfactual analysis of operational deviations |
+| Optimization | Evaluation of overtime strategies and production targets |
+| Predictive Analytics | ML-based production forecasting and risk classification |
+| AI Business Agent | Natural language analysis and analytical tool calling |
+| AI Evaluation | Documented evaluation of AI agent performance |
+| System Information | System architecture and detailed user guidance |
+| User Guide | Step-by-step introduction to the application |
 
-## Systemarkitektur
+## System Architecture
 
 ```mermaid
 flowchart TD
@@ -60,156 +62,185 @@ flowchart TD
     K --> G
 ```
 
-## Teknisk stack
+## Technology Stack
 
-- **Python** – systemlogik och databearbetning
-- **SimPy** – diskret händelsesimulering
-- **DuckDB och SQL** – datalager och analytiska datamodeller
-- **Pandas och NumPy** – databearbetning
-- **Scikit-learn** – regression och klassificering
-- **Streamlit och Plotly** – interaktivt beslutsstöd
-- **Graphviz** – visualisering av systemstruktur
-- **GPT-OSS 120B** – AI-agent med verktygsanrop
-- **OpenRouter och Groq** – modellåtkomst och inferens
-- **Pytest** – automatiserad testning
+- **Python** – application logic and data processing
+- **SimPy** – discrete-event simulation
+- **DuckDB and SQL** – data warehouse and analytical data models
+- **Pandas and NumPy** – data processing
+- **Scikit-learn** – regression and classification
+- **Streamlit and Plotly** – interactive decision support
+- **Graphviz** – system architecture visualization
+- **GPT-OSS 120B** – AI agent with analytical tool calling
+- **OpenRouter and Groq** – model access and inference
+- **Pytest** – automated testing
 
-## Exempel på affärsanalys
+## Business Analysis Example
 
-En produktionsstörning på LINE_02 skapar ett underskott
-mot fabrikens produktionsmål.
+A component production disruption on LINE_02 causes
+the factory to fall short of its weekly production target.
 
-| KPI | Referens | Störning | Optimerad övertid |
+| KPI | Reference | Disruption | Optimized Overtime |
 |---|---:|---:|---:|
-| Färdiga produkter | 1800 | 1724 | 1814 |
-| Fill rate | 100 % | 96,89 % | 96,89 % |
-| Produktionsunderskott | 0 | 76 | 0 |
-| Lördagsövertid | 0 h | 0 h | 6 h |
+| Finished products | 1,800 | 1,724 | 1,814 |
+| Fill rate | 100% | 96.89% | 96.89% |
+| Production shortfall | 0 | 76 | 0 |
+| Saturday overtime | 0 h | 0 h | 6 h |
 
-Optimeringen identifierar sex timmars övertid för den fulla
-fabriksstrategin som det mest kostnadseffektiva genomförbara
-alternativet bland de undersökta strategierna, givet ett
-produktionsmål på 1800 enheter och minst 95 % fill rate.
+The optimizer identifies six hours of full-factory
+Saturday overtime as the lowest-cost feasible option
+among the evaluated strategies, given a production
+target of 1,800 units and a minimum fill rate of 95%.
 
-Övertiden återställer produktionsmålet men kompenserar inte
-för redan missade kundleveranser.
+Overtime is evaluated in one-hour increments.
+
+Five hours of full-factory overtime result in
+1,799 finished products, which is one unit below
+the production target.
+
+Six hours result in 1,814 finished products,
+exceeding the production target by 14 units.
+
+Overtime restores production volume but does not
+retroactively compensate for missed customer deliveries.
 
 ## Data Engineering
 
-Systemet innehåller en flerstegspipeline:
+The system includes a multi-stage data pipeline:
 
-1. Export av råa simuleringshändelser.
-2. Datakvalitetskontroller och validering.
-3. Inläsning i datalagret.
-4. Transformering till staging.
-5. Konstruktion av fakta- och dimensionstabeller.
-6. Beräkning och avstämning av KPI:er.
-7. Framställning av operativa analysmodeller.
+1. Export of raw simulation events.
+2. Data quality checks and validation.
+3. Loading into the data warehouse.
+4. Transformation into staging tables and views.
+5. Construction of fact and dimension tables.
+6. KPI calculation and reconciliation.
+7. Creation of operational analytical models.
 
-Den senaste validerade datamängden omfattar åtta
-simuleringskörningar och 150 514 händelser.
+The latest validated dataset contains eight
+simulation runs and 150,514 events.
 
-## Maskininlärning
+## Machine Learning
 
-Produktionsmodellerna baseras på 300 unika syntetiska
-simuleringsexperiment, uppdelade i tränings- och testdata.
+The production models are based on 300 unique
+synthetic simulation experiments, divided into
+240 training observations and 60 test observations.
 
-Random Forest valdes som regressionsmodell efter
-jämförelse med alternativa modeller.
+The experimental design includes six variables:
 
-| Utvärdering | MAE, färdiga produkter |
+- Customer demand.
+- Door production cycle time.
+- Loaded transport time.
+- Production downtime on LINE_02.
+- Forklift downtime for TRUCK_02.
+- Saturday overtime.
+
+Random Forest was selected as the regression model
+after comparison with alternative models.
+
+| Evaluation | MAE, Finished Products |
 |---|---:|
-| Ordinarie testdata | 0,12 |
-| Nya kombinationer inom experimentdesignen | 0,12 |
-| Interpolation | 12,56 |
-| Extrapolation | 16,58 |
+| Standard test dataset | 0.12 |
+| New combinations within the experimental design | 0.12 |
+| Interpolation | 12.56 |
+| Extrapolation | 16.58 |
 
-Stressutvärderingen visar att prognosernas precision
-försämras utanför de ursprungliga parameternivåerna.
+The stress evaluation demonstrates that prediction
+accuracy decreases outside the original parameter levels.
 
-Fullständig simulering används därför för att verifiera
-prognoser vid behov.
+Full simulation can therefore be used to validate
+predictions when required.
 
-## AI-agent och utvärdering
+The models are specific to the reference factory
+and do not automatically generalize to custom
+factory configurations.
 
-AI Business Agent använder GPT-OSS 120B med
-fabriksanpassade analysverktyg.
+## AI Agent and Evaluation
 
-Agenten kan hämta KPI:er, jämföra simuleringar, genomföra
-diagnostik och utvärdera alternativa övertidsstrategier.
+AI Business Agent uses GPT-OSS 120B with
+specialized factory analysis tools.
 
-| Utvärdering | Resultat |
+The agent can retrieve KPIs, compare simulation runs,
+perform diagnostics and evaluate alternative
+overtime strategies.
+
+| Evaluation | Result |
 |---|---:|
-| Ursprunglig agent, strukturerade frågor | 46/90 (51,11 %) |
-| Förbättrad agent, strukturerade frågor | 85/90 (94,44 %) |
-| Holdout-test | 30/30 (100 %) |
-| Robusthetsbedömning | 9/10 (90 %) |
+| Baseline agent, structured questions | 46/90 (51.11%) |
+| Improved agent, structured questions | 85/90 (94.44%) |
+| Holdout evaluation | 30/30 (100%) |
+| Robustness assessment | 9/10 (90%) |
 
-Förbättringen motsvarar 43,33 procentenheter på det
-strukturerade benchmarktestet.
+The improved agent achieved an increase of
+43.33 percentage points on the structured
+development benchmark.
 
-Den förbättrade utvärderingen omfattade totalt 100
-frågor, varav 90 bedömdes automatiskt och 10 genom
-AI-assisterad, manuellt godkänd bedömning.
+The improved evaluation included 100 questions,
+of which 90 were assessed automatically and
+10 through an AI-assisted assessment approved
+by the project owner.
 
-Holdout-testet omfattar tidigare oanvända frågor och
-nya syntetiska simuleringar inom samma fabriksmodell.
+The holdout evaluation includes previously unused
+questions and new synthetic simulation runs
+within the same factory model.
 
-## Testning
+Original benchmark questions and agent responses
+are preserved to maintain evaluation transparency.
 
-Projektet omfattar 489 godkända automatiserade tester
-vid den senaste fullständiga testkörningen.
+## Testing
 
-Testområden inkluderar:
+The project achieved 489 passing automated tests
+in the latest completed full test run.
 
-- Simuleringslogik
-- Produktions- och transportflöden
-- Lager- och materialhantering
-- Datakvalitet och ETL
-- KPI-beräkningar
-- Maskininlärning
-- Optimering
-- AI-verktyg och agentlogik
-- Begränsningar för offentligt demoläge
+Test coverage includes:
 
-## Lokal installation
+- Simulation logic
+- Production and transport flows
+- Inventory and material management
+- Data quality and ETL
+- KPI calculations
+- Machine learning
+- Optimization
+- AI tools and agent logic
+- Public demo restrictions
 
-Python 3.12 rekommenderas.
+## Local Installation
 
-Installera projektets beroenden från projektets huvudmapp:
+Python 3.12 is recommended.
+
+Install the project dependencies from the root directory:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-För att använda AI Business Agent, skapa en lokal
-`.env`-fil:
+To use AI Business Agent, create a local `.env` file:
 
 ```dotenv
 OPENROUTER_API_KEY=your_api_key
 ```
 
-API-nyckeln får inte publiceras i versionshanteringen.
+API keys must never be committed to version control.
 
-Starta applikationen:
+Start the application:
 
 ```bash
 python -m streamlit run app.py
 ```
 
-Kör testsviten:
+Run the automated test suite:
 
 ```bash
 python -m pytest -q
 ```
 
-Datalagret finns på:
+The data warehouse is located at:
 
 ```text
 data/factory/factory_twin.duckdb
 ```
 
-Om exporterade simuleringskörningar finns tillgängliga
-kan datalagret byggas med:
+If exported simulation runs are available,
+the data warehouse can be rebuilt using:
 
 ```bash
 python -m src.pipeline.run_factory_pipeline
@@ -217,33 +248,50 @@ python -m src.pipeline.run_factory_pipeline
 
 ## Public Demo Mode
 
-Applikationen har ett separat offentligt demoläge
-som aktiveras med miljövariabeln `PUBLIC_DEMO=1`.
+The application includes a separate public demonstration
+mode activated through the environment variable:
 
-Demoläget begränsar skrivning till det gemensamma
-datalagret, fabriksstorlek, övertidsoptimering och
-AI-användning.
+```dotenv
+PUBLIC_DEMO=1
+```
 
-Den lokala utvecklingsmiljön behåller full funktionalitet.
+Public demo mode restricts:
 
-## Avgränsningar
+- Writing to the shared data warehouse.
+- Factory size and simulation parameters.
+- Overtime optimization.
+- AI request usage.
 
-Projektet använder en syntetisk fabriksmodell och är
-inte anslutet till en verklig fabrik.
+The local development environment retains
+full functionality when public demo mode is disabled.
 
-Ekonomiska antaganden, produktionsvolymer och
-transportparametrar är konstruerade för analysändamål.
+## Limitations
 
-Utvärderingsresultaten visar systemets prestanda inom
-de undersökta simuleringsscenarierna. De ska inte
-tolkas som verifierad precision eller riskbedömning
-i verklig industriell drift.
+The project uses a synthetic factory model and
+is not connected to a real industrial facility.
 
-## Utvecklare
+Economic assumptions, production volumes and
+transport parameters are constructed for analytical
+and demonstration purposes.
+
+Machine learning and AI evaluation results demonstrate
+performance within the investigated simulation scenarios.
+
+They should not be interpreted as verified prediction
+accuracy, risk assessment or production readiness
+in real industrial operations.
+
+## Developer
 
 **Max B Liljenberg**
 
-Företagsekonomi med inriktning Business Intelligence.
+Business Administration with a specialization in
+Business Intelligence.
 
-Intresseområden: Business Intelligence, Data Analytics,
-Artificial Intelligence och Supply Chain Management.
+Areas of interest:
+
+- Business Intelligence
+- Data Analytics
+- Artificial Intelligence
+- Supply Chain Management
+- Business Decision Support

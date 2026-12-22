@@ -17,7 +17,7 @@ NODE_STYLES = {
 
     "assembly": ("#22C55E", "diamond", "Assembly"),
 
-    "truck": ("#F59E0B", "triangle-up", "Truck"),
+    "truck": ("#F59E0B", "triangle-up", "Forklift"),
 
     "customer": ("#14B8A6", "square", "Customer")
 }
@@ -188,7 +188,7 @@ def build_factory_graph(config):
 
             "details": [
 
-                f"Truck: {truck['truck_id']}",
+                f"Forklift: {truck['truck_id']}",
 
                 f"Home zone: {truck['home_zone']}",
 

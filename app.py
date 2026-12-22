@@ -14,13 +14,19 @@ pages = {
 
     "Overview": [
 
-        st.Page(
-            "src/ui/executive.py",
-            title="Executive Dashboard",
-            icon=":material/dashboard:",
-            default=True
-        )
-    ],
+    st.Page(
+        "src/ui/home.py",
+        title="Home",
+        icon=":material/home:",
+        default=True
+    ),
+
+    st.Page(
+        "src/ui/executive.py",
+        title="Executive Dashboard",
+        icon=":material/dashboard:"
+    )
+],
 
     "Factory": [
 

@@ -64,7 +64,7 @@ col2.metric(
 )
 
 col3.metric(
-    "Trucks",
+    "Forklifts",
     len(config["trucks"])
 )
 
@@ -116,6 +116,6 @@ st.plotly_chart(
 
 st.caption(
     "The overview represents configured material flows "
-    "and truck home zones, not physical coordinates "
-    "or real-time truck positions."
+    "and forklift home zones, not physical coordinates "
+    "or real-time forklift positions."
 )
