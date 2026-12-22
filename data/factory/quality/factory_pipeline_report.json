@@ -1,0 +1,170 @@
+{
+  "completed_at_utc": "2026-12-22T08:57:48.497061+00:00",
+  "duration_seconds": 2.4446,
+  "raw_events": 150514,
+  "stages": {
+    "analytics": {
+      "kpi_checks": 128,
+      "runs_validated": 8,
+      "status": "success"
+    },
+    "dimensions": {
+      "dim_day": 56,
+      "dim_line": 32,
+      "dim_location": 120,
+      "dim_material": 64,
+      "dim_run": 8,
+      "dim_truck": 24,
+      "status": "success"
+    },
+    "facts": {
+      "fact_tables": {
+        "fact_customer_orders": 120,
+        "fact_disruption_events": 12,
+        "fact_other_events": 0,
+        "fact_production_events": 107838,
+        "fact_supplier_deliveries": 480,
+        "fact_transport_events": 42064
+      },
+      "staging_events": 150514,
+      "status": "success",
+      "warehouse_events": 150514
+    },
+    "operational_analytics": {
+      "daily_line_production": 224,
+      "status": "success",
+      "transport_jobs": 8432,
+      "truck_performance": 24
+    },
+    "raw_loading": {
+      "loaded_runs": 2,
+      "skipped_runs": 6,
+      "status": "success",
+      "total_events": 150514,
+      "total_runs": 8
+    },
+    "raw_validation": {
+      "invalid_runs": 0,
+      "runs": [
+        {
+          "event_count": 19524,
+          "reconciled_metrics": {
+            "completed_transports": 1092,
+            "customer_orders": 15,
+            "finished_products": 1800,
+            "transport_jobs_created": 1096
+          },
+          "run_id": "1aceceaced594bd68b878e6fc698dd1c",
+          "scenario_id": "reference",
+          "status": "valid"
+        },
+        {
+          "event_count": 19494,
+          "reconciled_metrics": {
+            "completed_transports": 1092,
+            "customer_orders": 15,
+            "finished_products": 1800,
+            "transport_jobs_created": 1096
+          },
+          "run_id": "2833d249188d4c12a61e69a7c22a0ff2",
+          "scenario_id": "holdout_disruption",
+          "status": "valid"
+        },
+        {
+          "event_count": 17560,
+          "reconciled_metrics": {
+            "completed_transports": 972,
+            "customer_orders": 15,
+            "finished_products": 1600,
+            "transport_jobs_created": 976
+          },
+          "run_id": "58b0450506fd452aa5532efb5385e03b",
+          "scenario_id": "holdout_reference",
+          "status": "valid"
+        },
+        {
+          "event_count": 18673,
+          "reconciled_metrics": {
+            "completed_transports": 1048,
+            "customer_orders": 15,
+            "finished_products": 1724,
+            "transport_jobs_created": 1048
+          },
+          "run_id": "846724cf85d54a768ef93e6b34db7ad1",
+          "scenario_id": "disruption_test",
+          "status": "valid"
+        },
+        {
+          "event_count": 19524,
+          "reconciled_metrics": {
+            "completed_transports": 1092,
+            "customer_orders": 15,
+            "finished_products": 1800,
+            "transport_jobs_created": 1096
+          },
+          "run_id": "971d6fc73ef04bb3b58dbf30466cb2f7",
+          "scenario_id": "holdout_reference",
+          "status": "valid"
+        },
+        {
+          "event_count": 18673,
+          "reconciled_metrics": {
+            "completed_transports": 1048,
+            "customer_orders": 15,
+            "finished_products": 1724,
+            "transport_jobs_created": 1048
+          },
+          "run_id": "a08259213588453280da04dfd1f8c197",
+          "scenario_id": "disruption_test",
+          "status": "valid"
+        },
+        {
+          "event_count": 19524,
+          "reconciled_metrics": {
+            "completed_transports": 1092,
+            "customer_orders": 15,
+            "finished_products": 1800,
+            "transport_jobs_created": 1096
+          },
+          "run_id": "c448902124bd48059b30aa7102d9af9f",
+          "scenario_id": "reference",
+          "status": "valid"
+        },
+        {
+          "event_count": 17542,
+          "reconciled_metrics": {
+            "completed_transports": 972,
+            "customer_orders": 15,
+            "finished_products": 1600,
+            "transport_jobs_created": 976
+          },
+          "run_id": "d7d3fda24a5045c089599af89347db81",
+          "scenario_id": "holdout_disruption",
+          "status": "valid"
+        }
+      ],
+      "status": "success",
+      "total_runs": 8,
+      "valid_runs": 8,
+      "validated_events": 150514
+    },
+    "staging": {
+      "categorized_events": 150514,
+      "event_categories": {
+        "customer_orders": 120,
+        "disruption_events": 12,
+        "other_events": 0,
+        "production_events": 107838,
+        "supplier_deliveries": 480,
+        "transport_events": 42064
+      },
+      "raw_events": 150514,
+      "staging_events": 150514,
+      "status": "success"
+    }
+  },
+  "staging_events": 150514,
+  "started_at_utc": "2026-12-22T08:57:46.051813+00:00",
+  "status": "success",
+  "warehouse_events": 150514
+}

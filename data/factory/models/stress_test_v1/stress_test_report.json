@@ -1,0 +1,89 @@
+{
+  "extrapolation": {
+    "direct_classifier": {
+      "accuracy": 1.0,
+      "brier_score": 0.0006165789715348713,
+      "f1": 1.0,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "true_negatives": 9,
+      "true_positives": 3
+    },
+    "experiments": 12,
+    "regression": {
+      "mae": 16.57593749999999,
+      "r2": 0.82974878956386,
+      "rmse": 33.426261367220015
+    },
+    "regression_based_classifier": {
+      "accuracy": 1.0,
+      "f1": 1.0,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "true_negatives": 9,
+      "true_positives": 3
+    }
+  },
+  "interpolation": {
+    "direct_classifier": {
+      "accuracy": 1.0,
+      "brier_score": 0.0015612153854216578,
+      "f1": 1.0,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "true_negatives": 6,
+      "true_positives": 6
+    },
+    "experiments": 12,
+    "regression": {
+      "mae": 12.557996031745915,
+      "r2": 0.8642224681949564,
+      "rmse": 19.113070117630755
+    },
+    "regression_based_classifier": {
+      "accuracy": 1.0,
+      "f1": 1.0,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "true_negatives": 6,
+      "true_positives": 6
+    }
+  },
+  "unseen_grid": {
+    "direct_classifier": {
+      "accuracy": 1.0,
+      "brier_score": 0.0010910195919489937,
+      "f1": 1.0,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "true_negatives": 13,
+      "true_positives": 11
+    },
+    "experiments": 24,
+    "regression": {
+      "mae": 0.12354687499999766,
+      "r2": 0.9999802863663871,
+      "rmse": 0.25698799345872364
+    },
+    "regression_based_classifier": {
+      "accuracy": 1.0,
+      "f1": 1.0,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "true_negatives": 13,
+      "true_positives": 11
+    }
+  }
+}

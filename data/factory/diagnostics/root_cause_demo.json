@@ -1,0 +1,56 @@
+{
+  "candidates_evaluated": 1,
+  "config_hash": "10207d5c2866c3ee5cc17710964dc06dad555c5f4f9be548e7cab3ee59203a33",
+  "duration_minutes": 10080,
+  "joint_minus_individual_recovery": 0,
+  "joint_recovery": {
+    "delivery_recovery": 56,
+    "fill_rate_change_pp": 3.1111111111111143,
+    "production_recovery": 76,
+    "unfulfilled_units_reduction": 56
+  },
+  "method": "counterfactual_disruption_removal",
+  "observed_outcome": {
+    "completed_transports": 1048,
+    "delivered_units": 1744,
+    "fill_rate_pct": 96.88888888888889,
+    "finished_products": 1724,
+    "material_shortage_events": 1,
+    "output_blocked_events": 541,
+    "unfulfilled_units": 56
+  },
+  "ranked_candidates": [
+    {
+      "candidate_id": "line:EXP_LINE_STOP",
+      "counterfactual_outcome": {
+        "completed_transports": 1092,
+        "delivered_units": 1800,
+        "fill_rate_pct": 100.0,
+        "finished_products": 1800,
+        "material_shortage_events": 0,
+        "output_blocked_events": 594,
+        "unfulfilled_units": 0
+      },
+      "delivery_recovery": 56,
+      "disruption_id": "EXP_LINE_STOP",
+      "duration_minutes": 480,
+      "fill_rate_change_pp": 3.1111111111111143,
+      "production_recovery": 76,
+      "resource_id": "LINE_02",
+      "resource_type": "line",
+      "start_minutes": 1440,
+      "unfulfilled_units_reduction": 56
+    }
+  ],
+  "status": "success",
+  "sum_individual_production_recovery": 76,
+  "without_all_disruptions": {
+    "completed_transports": 1092,
+    "delivered_units": 1800,
+    "fill_rate_pct": 100.0,
+    "finished_products": 1800,
+    "material_shortage_events": 0,
+    "output_blocked_events": 594,
+    "unfulfilled_units": 0
+  }
+}

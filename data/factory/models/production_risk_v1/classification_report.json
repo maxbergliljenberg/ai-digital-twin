@@ -1,0 +1,87 @@
+{
+  "base_config_hash": "33ee71316de226222ddaad9204998dc04660cd41c9f4625eae7adedf1ca3c727",
+  "baseline_test_metrics": {
+    "accuracy": 0.6166666666666667,
+    "brier_score": 0.23640625,
+    "f1": 0.0,
+    "false_negatives": 23,
+    "false_positives": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "roc_auc": 0.5,
+    "true_negatives": 37,
+    "true_positives": 0
+  },
+  "cross_validation": [
+    {
+      "cv_accuracy": 1.0,
+      "cv_brier_score": 0.0012380407784870733,
+      "cv_f1": 1.0,
+      "cv_f1_std": 0.0,
+      "cv_precision": 1.0,
+      "cv_recall": 1.0,
+      "cv_roc_auc": 1.0,
+      "model": "gradient_boosting"
+    },
+    {
+      "cv_accuracy": 0.9875,
+      "cv_brier_score": 0.019996118424145858,
+      "cv_f1": 0.9831746031746033,
+      "cv_f1_std": 0.02230370548603213,
+      "cv_precision": 1.0,
+      "cv_recall": 0.9678362573099417,
+      "cv_roc_auc": 0.9985480943738658,
+      "model": "logistic_regression"
+    },
+    {
+      "cv_accuracy": 0.9791666666666666,
+      "cv_brier_score": 0.02924546501074089,
+      "cv_f1": 0.9735419630156471,
+      "cv_f1_std": 0.04076923839015159,
+      "cv_precision": 0.968421052631579,
+      "cv_recall": 0.9789473684210528,
+      "cv_roc_auc": 0.9978221415607986,
+      "model": "random_forest"
+    },
+    {
+      "cv_accuracy": 0.6124999999999999,
+      "cv_brier_score": 0.23740234375,
+      "cv_f1": 0.0,
+      "cv_f1_std": 0.0,
+      "cv_precision": 0.0,
+      "cv_recall": 0.0,
+      "cv_roc_auc": 0.5,
+      "model": "dummy_prior"
+    }
+  ],
+  "cv_folds": 5,
+  "features": [
+    "demand_multiplier",
+    "door_cycle_multiplier",
+    "loaded_transport_multiplier",
+    "line_stop_minutes",
+    "truck_stop_minutes",
+    "saturday_hours"
+  ],
+  "random_seed": 42,
+  "selected_model": "gradient_boosting",
+  "selected_test_metrics": {
+    "accuracy": 1.0,
+    "brier_score": 0.0009168456785687577,
+    "f1": 1.0,
+    "false_negatives": 0,
+    "false_positives": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "roc_auc": 1.0,
+    "true_negatives": 37,
+    "true_positives": 23
+  },
+  "selection_metric": "cv_f1",
+  "sklearn_version": "1.10.0",
+  "target": "missed_production_target",
+  "test_data_hash": "1a06760ef53876e6d4334b45f989eff5daa1a81293d816d1528c1e270c4f8ab0",
+  "test_rows": 60,
+  "training_data_hash": "d1c869efec7cd8ca724368c6d68fef81c24ed5e0a689ae11c06b976e3ce534cc",
+  "training_rows": 240
+}

@@ -1,0 +1,11 @@
+{
+  "config_hash": "4563634e336c95274163c8ad37d45856b5a0d603b4ca1fefef6fbd3befd22dc6",
+  "created_at_utc": "2026-12-22T08:57:37.041832+00:00",
+  "data_source": "synthetic_simulation",
+  "duration_minutes": 10080.0,
+  "event_count": 17542,
+  "export_schema_version": 1,
+  "factory_schema_version": 3,
+  "run_id": "d7d3fda24a5045c089599af89347db81",
+  "scenario_id": "holdout_disruption"
+}

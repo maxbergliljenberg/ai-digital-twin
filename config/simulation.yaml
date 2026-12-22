@@ -1,0 +1,40 @@
+simulation:
+  operating_days: 7
+  minutes_per_day: 1440
+  random_seed: 42
+
+calendar:
+  saturday_hours: 0
+  sunday_hours: 0
+
+production:
+  lines:
+    - line_id: LINE_01
+      cycle_time_minutes: 5
+      material_per_unit: 1
+
+    - line_id: LINE_02
+      cycle_time_minutes: 6
+      material_per_unit: 1
+      input_buffer_capacity: 20
+
+inventory:
+  initial_raw_material: 100
+  initial_finished_goods: 20
+
+transport:
+  number_of_forklifts: 1
+  capacity_per_trip: 10
+  trip_duration_minutes: 8
+  line_buffer_capacity: 20
+
+supplier:
+  delivery_quantity: 100
+  delivery_interval_minutes: 480
+
+customer:
+  order_quantity: 80
+  order_interval_minutes: 480
+
+disruptions:
+  cancelled_supplier_deliveries: [1]

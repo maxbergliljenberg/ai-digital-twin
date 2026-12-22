@@ -1,0 +1,140 @@
+{
+  "alternative_run_id": "846724cf85d54a768ef93e6b34db7ad1",
+  "first_production_loss_day": 2,
+  "kpi_comparison": [
+    {
+      "alternative": 1724.0,
+      "difference": -76.0,
+      "metric": "finished_products",
+      "reference": 1800.0
+    },
+    {
+      "alternative": 1744.0,
+      "difference": -56.0,
+      "metric": "delivered_units",
+      "reference": 1800.0
+    },
+    {
+      "alternative": 56.0,
+      "difference": 56.0,
+      "metric": "unfulfilled_units",
+      "reference": 0.0
+    },
+    {
+      "alternative": 96.88888888888889,
+      "difference": -3.1111111111111143,
+      "metric": "fill_rate_pct",
+      "reference": 100.0
+    },
+    {
+      "alternative": 1048.0,
+      "difference": -44.0,
+      "metric": "completed_transports",
+      "reference": 1092.0
+    },
+    {
+      "alternative": 1.0,
+      "difference": 1.0,
+      "metric": "material_shortage_events",
+      "reference": 0.0
+    },
+    {
+      "alternative": 541.0,
+      "difference": -53.0,
+      "metric": "output_blocked_events",
+      "reference": 594.0
+    }
+  ],
+  "line_comparison": [
+    {
+      "line_id": "ASSEMBLY_01",
+      "material_shortage_events_alternative": 1,
+      "material_shortage_events_reference": 0,
+      "output_blocked_events_alternative": 0,
+      "output_blocked_events_reference": 0,
+      "produced_units_alternative": 1724.0,
+      "produced_units_reference": 1800.0,
+      "role": "assembly"
+    },
+    {
+      "line_id": "LINE_01",
+      "material_shortage_events_alternative": 0,
+      "material_shortage_events_reference": 0,
+      "output_blocked_events_alternative": 160,
+      "output_blocked_events_reference": 168,
+      "produced_units_alternative": 1766.0,
+      "produced_units_reference": 1840.0,
+      "role": "component"
+    },
+    {
+      "line_id": "LINE_02",
+      "material_shortage_events_alternative": 0,
+      "material_shortage_events_reference": 0,
+      "output_blocked_events_alternative": 221,
+      "output_blocked_events_reference": 258,
+      "produced_units_alternative": 7016.0,
+      "produced_units_reference": 7320.0,
+      "role": "component"
+    },
+    {
+      "line_id": "LINE_03",
+      "material_shortage_events_alternative": 0,
+      "material_shortage_events_reference": 0,
+      "output_blocked_events_alternative": 160,
+      "output_blocked_events_reference": 168,
+      "produced_units_alternative": 1766.0,
+      "produced_units_reference": 1840.0,
+      "role": "component"
+    }
+  ],
+  "reference_run_id": "c448902124bd48059b30aa7102d9af9f",
+  "signals": [
+    {
+      "alternative_value": null,
+      "description": "Recorded line disruption at simulation minute 1440.0.",
+      "difference": null,
+      "priority": 1,
+      "reference_value": null,
+      "resource_id": "LINE_02",
+      "signal_type": "recorded_disruption"
+    },
+    {
+      "alternative_value": 1.0,
+      "description": "More material shortage events.",
+      "difference": 1.0,
+      "priority": 2,
+      "reference_value": 0.0,
+      "resource_id": "ASSEMBLY_01",
+      "signal_type": "increased_material_shortage"
+    },
+    {
+      "alternative_value": 1766.0,
+      "description": "Reduced component production.",
+      "difference": -74.0,
+      "priority": 3,
+      "reference_value": 1840.0,
+      "resource_id": "LINE_01",
+      "signal_type": "component_production_loss"
+    },
+    {
+      "alternative_value": 7016.0,
+      "description": "Reduced component production.",
+      "difference": -304.0,
+      "priority": 3,
+      "reference_value": 7320.0,
+      "resource_id": "LINE_02",
+      "signal_type": "component_production_loss"
+    },
+    {
+      "alternative_value": 1766.0,
+      "description": "Reduced component production.",
+      "difference": -74.0,
+      "priority": 3,
+      "reference_value": 1840.0,
+      "resource_id": "LINE_03",
+      "signal_type": "component_production_loss"
+    }
+  ],
+  "signals_found": 5,
+  "status": "success"
+}

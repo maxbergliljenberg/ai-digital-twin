@@ -1,0 +1,122 @@
+{
+  "achieved_production_targets": 13,
+  "experiments": 20,
+  "feature_coverage": {
+    "demand_multiplier": {
+      "missing_values": [],
+      "observed_levels": 3,
+      "observed_values": [
+        0.8,
+        1.0,
+        1.2
+      ],
+      "possible_levels": 3
+    },
+    "door_cycle_multiplier": {
+      "missing_values": [],
+      "observed_levels": 3,
+      "observed_values": [
+        0.85,
+        1.0,
+        1.15
+      ],
+      "possible_levels": 3
+    },
+    "line_stop_minutes": {
+      "missing_values": [],
+      "observed_levels": 5,
+      "observed_values": [
+        0,
+        120,
+        240,
+        480,
+        720
+      ],
+      "possible_levels": 5
+    },
+    "loaded_transport_multiplier": {
+      "missing_values": [],
+      "observed_levels": 3,
+      "observed_values": [
+        0.8,
+        1.0,
+        1.2
+      ],
+      "possible_levels": 3
+    },
+    "saturday_hours": {
+      "missing_values": [],
+      "observed_levels": 3,
+      "observed_values": [
+        0,
+        4,
+        8
+      ],
+      "possible_levels": 3
+    },
+    "truck_stop_minutes": {
+      "missing_values": [],
+      "observed_levels": 4,
+      "observed_values": [
+        0,
+        120,
+        240,
+        480
+      ],
+      "possible_levels": 4
+    }
+  },
+  "missed_production_targets": 7,
+  "pearson_correlations_with_production": {
+    "demand_multiplier": 0.20490491285567625,
+    "door_cycle_multiplier": 0.051943991295243276,
+    "line_stop_minutes": -0.7534065476943488,
+    "loaded_transport_multiplier": 0.017259609190311567,
+    "saturday_hours": 0.7346549408604055,
+    "truck_stop_minutes": 0.11606453762753642
+  },
+  "status": "success",
+  "target_miss_rate_pct": 35.0,
+  "target_summary": {
+    "completed_transports": {
+      "max": 1164.0,
+      "mean": 1102.8,
+      "median": 1092.0,
+      "min": 1012.0
+    },
+    "fill_rate_pct": {
+      "max": 100.0,
+      "mean": 94.00231481481481,
+      "median": 100.0,
+      "min": 77.96296296296296
+    },
+    "finished_products": {
+      "max": 1920.0,
+      "mean": 1816.95,
+      "median": 1800.0,
+      "min": 1664.0
+    },
+    "material_shortage_events": {
+      "max": 1.0,
+      "mean": 0.45,
+      "median": 0.0,
+      "min": 0.0
+    },
+    "output_blocked_events": {
+      "max": 711.0,
+      "mean": 608.5,
+      "median": 604.0,
+      "min": 519.0
+    },
+    "production_gap": {
+      "max": 136.0,
+      "mean": 23.45,
+      "median": 0.0,
+      "min": 0.0
+    }
+  },
+  "unique_configurations": 20,
+  "warnings": [
+    "Small pilot dataset; more experiments are required before meaningful model evaluation."
+  ]
+}

@@ -1,0 +1,368 @@
+[
+  {
+    "case_id": "HO_001",
+    "category": "scenario_kpis",
+    "question": "Ange antal färdiga produkter för hela körningen 58b0450506fd452aa5532efb5385e03b.",
+    "expected": {
+      "finished_products": 1600
+    },
+    "preferred_tools": [
+      "get_scenario_kpis"
+    ],
+    "rubric": null
+  },
+  {
+    "case_id": "HO_002",
+    "category": "scenario_kpis",
+    "question": "Ange antal ej levererade enheter för hela körningen 58b0450506fd452aa5532efb5385e03b.",
+    "expected": {
+      "unfulfilled_units": 180
+    },
+    "preferred_tools": [
+      "get_scenario_kpis"
+    ],
+    "rubric": null
+  },
+  {
+    "case_id": "HO_003",
+    "category": "scenario_kpis",
+    "question": "Ange fyllnadsgrad i procent för hela körningen 58b0450506fd452aa5532efb5385e03b.",
+    "expected": {
+      "fill_rate_pct": 90.0
+    },
+    "preferred_tools": [
+      "get_scenario_kpis"
+    ],
+    "rubric": null
+  },
+  {
+    "case_id": "HO_004",
+    "category": "scenario_kpis",
+    "question": "Ange antal transporter mellan områden för hela körningen 58b0450506fd452aa5532efb5385e03b.",
+    "expected": {
+      "cross_area_transports": 79
+    },
+    "preferred_tools": [
+      "get_scenario_kpis"
+    ],
+    "rubric": null
+  },
+  {
+    "case_id": "HO_005",
+    "category": "daily_production",
+    "question": "Hur stor var slutproduktionen under dag 5 i körningen 58b0450506fd452aa5532efb5385e03b?",
+    "expected": {
+      "finished_products": 320
+    },
+    "preferred_tools": [
+      "get_daily_production"
+    ],
+    "rubric": null
+  },
+  {
+    "case_id": "HO_006",
+    "category": "production_lines",
+    "question": "Hur många komponenter producerade LINE_02 sammanlagt under körningen 58b0450506fd452aa5532efb5385e03b?",
+    "expected": {
+      "produced_units": 6520
+    },
+    "preferred_tools": [
+      "get_daily_production"
+    ],
+    "rubric": null
+  },
+  {
+    "case_id": "HO_007",
+    "category": "production_lines",
+    "question": "Hur många blockeringshändelser registrerades för LINE_03 under hela körningen 58b0450506fd452aa5532efb5385e03b?",
+    "expected": {
+      "output_blocked_events": 152
+    },
+    "preferred_tools": [
+      "get_daily_production"
+    ],
+    "rubric": null
+  },
+  {
+    "case_id": "HO_008",
+    "category": "truck_performance",
+    "question": "Hur många transportuppdrag slutförde just TRUCK_03 i körningen 58b0450506fd452aa5532efb5385e03b?",
+    "expected": {
+      "completed_jobs": 244
+    },
+    "preferred_tools": [
+      "get_truck_performance"
+    ],
+    "rubric": null
+  },
+  {
+    "case_id": "HO_009",
+    "category": "scenario_kpis",
+    "question": "Ange antal färdiga produkter för hela körningen d7d3fda24a5045c089599af89347db81.",
+    "expected": {
+      "finished_products": 1600
+    },
+    "preferred_tools": [
+      "get_scenario_kpis"
+    ],
+    "rubric": null
+  },
+  {
+    "case_id": "HO_010",
+    "category": "scenario_kpis",
+    "question": "Ange antal ej levererade enheter för hela körningen d7d3fda24a5045c089599af89347db81.",
+    "expected": {
+      "unfulfilled_units": 180
+    },
+    "preferred_tools": [
+      "get_scenario_kpis"
+    ],
+    "rubric": null
+  },
+  {
+    "case_id": "HO_011",
+    "category": "scenario_kpis",
+    "question": "Ange fyllnadsgrad i procent för hela körningen d7d3fda24a5045c089599af89347db81.",
+    "expected": {
+      "fill_rate_pct": 90.0
+    },
+    "preferred_tools": [
+      "get_scenario_kpis"
+    ],
+    "rubric": null
+  },
+  {
+    "case_id": "HO_012",
+    "category": "scenario_kpis",
+    "question": "Ange antal transporter mellan områden för hela körningen d7d3fda24a5045c089599af89347db81.",
+    "expected": {
+      "cross_area_transports": 87
+    },
+    "preferred_tools": [
+      "get_scenario_kpis"
+    ],
+    "rubric": null
+  },
+  {
+    "case_id": "HO_013",
+    "category": "daily_production",
+    "question": "Hur stor var slutproduktionen under dag 4 i körningen d7d3fda24a5045c089599af89347db81?",
+    "expected": {
+      "finished_products": 320
+    },
+    "preferred_tools": [
+      "get_daily_production"
+    ],
+    "rubric": null
+  },
+  {
+    "case_id": "HO_014",
+    "category": "production_lines",
+    "question": "Hur många komponenter producerade LINE_02 sammanlagt under körningen d7d3fda24a5045c089599af89347db81?",
+    "expected": {
+      "produced_units": 6520
+    },
+    "preferred_tools": [
+      "get_daily_production"
+    ],
+    "rubric": null
+  },
+  {
+    "case_id": "HO_015",
+    "category": "production_lines",
+    "question": "Hur många blockeringshändelser registrerades för LINE_03 under hela körningen d7d3fda24a5045c089599af89347db81?",
+    "expected": {
+      "output_blocked_events": 152
+    },
+    "preferred_tools": [
+      "get_daily_production"
+    ],
+    "rubric": null
+  },
+  {
+    "case_id": "HO_016",
+    "category": "truck_performance",
+    "question": "Hur många transportuppdrag slutförde just TRUCK_03 i körningen d7d3fda24a5045c089599af89347db81?",
+    "expected": {
+      "completed_jobs": 243
+    },
+    "preferred_tools": [
+      "get_truck_performance"
+    ],
+    "rubric": null
+  },
+  {
+    "case_id": "HO_017",
+    "category": "scenario_comparison",
+    "question": "Hur förändrades slutproduktionen från referenskörningen 58b0450506fd452aa5532efb5385e03b till alternativet d7d3fda24a5045c089599af89347db81? Ange alternativ minus referens.",
+    "expected": {
+      "difference": 0
+    },
+    "preferred_tools": [
+      "compare_simulations"
+    ],
+    "rubric": null
+  },
+  {
+    "case_id": "HO_018",
+    "category": "scenario_comparison",
+    "question": "Hur förändrades antal beställda enheter från referenskörningen 58b0450506fd452aa5532efb5385e03b till alternativet d7d3fda24a5045c089599af89347db81? Ange alternativ minus referens.",
+    "expected": {
+      "difference": 0
+    },
+    "preferred_tools": [
+      "compare_simulations"
+    ],
+    "rubric": null
+  },
+  {
+    "case_id": "HO_019",
+    "category": "scenario_comparison",
+    "question": "Hur förändrades antal ej levererade enheter från referenskörningen 58b0450506fd452aa5532efb5385e03b till alternativet d7d3fda24a5045c089599af89347db81? Ange alternativ minus referens.",
+    "expected": {
+      "difference": 0
+    },
+    "preferred_tools": [
+      "compare_simulations"
+    ],
+    "rubric": null
+  },
+  {
+    "case_id": "HO_020",
+    "category": "scenario_comparison",
+    "question": "Hur förändrades antal skapade transportuppdrag från referenskörningen 58b0450506fd452aa5532efb5385e03b till alternativet d7d3fda24a5045c089599af89347db81? Ange alternativ minus referens.",
+    "expected": {
+      "difference": 0
+    },
+    "preferred_tools": [
+      "compare_simulations"
+    ],
+    "rubric": null
+  },
+  {
+    "case_id": "HO_021",
+    "category": "scenario_comparison",
+    "question": "Hur förändrades antal transporter mellan områden från referenskörningen 58b0450506fd452aa5532efb5385e03b till alternativet d7d3fda24a5045c089599af89347db81? Ange alternativ minus referens.",
+    "expected": {
+      "difference": 8
+    },
+    "preferred_tools": [
+      "compare_simulations"
+    ],
+    "rubric": null
+  },
+  {
+    "case_id": "HO_022",
+    "category": "scenario_comparison",
+    "question": "Hur förändrades fyllnadsgraden i procentenheter från referenskörningen 58b0450506fd452aa5532efb5385e03b till alternativet d7d3fda24a5045c089599af89347db81? Ange alternativ minus referens.",
+    "expected": {
+      "difference": 0.0
+    },
+    "preferred_tools": [
+      "compare_simulations"
+    ],
+    "rubric": null
+  },
+  {
+    "case_id": "HO_023",
+    "category": "root_cause",
+    "question": "Vilken produktionslinje har ett konfigurerat stopp i körningen d7d3fda24a5045c089599af89347db81, och hur lång är stoppets planerade varaktighet i minuter?",
+    "expected": {
+      "line_id": "LINE_01",
+      "duration_minutes": 180
+    },
+    "preferred_tools": [
+      "analyze_disruptions"
+    ],
+    "rubric": null
+  },
+  {
+    "case_id": "HO_024",
+    "category": "root_cause",
+    "question": "Identifiera den konfigurerade truckstörningen i körningen d7d3fda24a5045c089599af89347db81. Ange truck-ID och varaktighet i minuter.",
+    "expected": {
+      "truck_id": "TRUCK_03",
+      "duration_minutes": 120
+    },
+    "preferred_tools": [
+      "analyze_disruptions"
+    ],
+    "rubric": null
+  },
+  {
+    "case_id": "HO_025",
+    "category": "simulation",
+    "question": "Simulera 3 timmars lördagsövertid för samtliga linjer och truckar i körningen 58b0450506fd452aa5532efb5385e03b. Produktionsmålet är 1800. Hur många färdiga produkter blir det totalt?",
+    "expected": {
+      "finished_products": 1640
+    },
+    "preferred_tools": [
+      "simulate_overtime"
+    ],
+    "rubric": null
+  },
+  {
+    "case_id": "HO_026",
+    "category": "simulation",
+    "question": "Simulera 5 timmars lördagsövertid för samtliga linjer och truckar i körningen d7d3fda24a5045c089599af89347db81. Produktionsmålet är 1800. Hur många färdiga produkter blir det totalt?",
+    "expected": {
+      "finished_products": 1666
+    },
+    "preferred_tools": [
+      "simulate_overtime"
+    ],
+    "rubric": null
+  },
+  {
+    "case_id": "HO_027",
+    "category": "optimization",
+    "question": "Optimera lördagsövertiden i körningen 58b0450506fd452aa5532efb5385e03b med LINE_01 som berörd linje. Produktionsmålet är 1650, maximal övertid 8 timmar och lägsta fyllnadsgrad 85 procent. Ange om en genomförbar strategi finns, dess strategi-ID och antal lördagstimmar. Ange null för strategi och timmar om ingen är genomförbar.",
+    "expected": {
+      "feasible": true,
+      "strategy_id": "assembly_and_trucks",
+      "saturday_hours": 4
+    },
+    "preferred_tools": [
+      "optimize_overtime"
+    ],
+    "rubric": null
+  },
+  {
+    "case_id": "HO_028",
+    "category": "optimization",
+    "question": "Optimera lördagsövertiden i körningen d7d3fda24a5045c089599af89347db81 med LINE_01 som berörd linje. Produktionsmålet är 1700, maximal övertid 6 timmar och lägsta fyllnadsgrad 100 procent. Ange om en genomförbar strategi finns, dess strategi-ID och antal lördagstimmar. Ange null för strategi och timmar om ingen är genomförbar.",
+    "expected": {
+      "feasible": false,
+      "strategy_id": null,
+      "saturday_hours": null
+    },
+    "preferred_tools": [
+      "optimize_overtime"
+    ],
+    "rubric": null
+  },
+  {
+    "case_id": "HO_029",
+    "category": "root_cause",
+    "question": "Hur många ytterligare färdiga produkter skulle körningen d7d3fda24a5045c089599af89347db81 uppnå om samtliga konfigurerade linje- och truckstopp avlägsnades, med övriga förutsättningar oförändrade?",
+    "expected": {
+      "production_recovery": 0
+    },
+    "preferred_tools": [
+      "analyze_disruptions"
+    ],
+    "rubric": null
+  },
+  {
+    "case_id": "HO_030",
+    "category": "root_cause",
+    "question": "Hur många ytterligare levererade enheter skulle körningen d7d3fda24a5045c089599af89347db81 uppnå om samtliga konfigurerade linje- och truckstopp avlägsnades, med övriga förutsättningar oförändrade?",
+    "expected": {
+      "delivery_recovery": 0
+    },
+    "preferred_tools": [
+      "analyze_disruptions"
+    ],
+    "rubric": null
+  }
+]

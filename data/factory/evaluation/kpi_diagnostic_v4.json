@@ -1,0 +1,754 @@
+{
+  "run_name": "kpi_diagnostic_v4",
+  "benchmark_hash": "f76ff01af01bf298598c96a5d64f7ee5d19ca1a572ddbc9fd85470dcd87f44d9",
+  "protocol_hash": "d7ecda12adac1cba158787c97d8ab08a1b1c6176daed812988c07ef08ec28282",
+  "database_hash": "84db9fa25a1568a9eafcb75c816adef3d77eecd584a98a2b7c9449e6eec41e59",
+  "api_gateway": "openrouter",
+  "provider": "Groq",
+  "model": "openai/gpt-oss-120b",
+  "price_per_million_input_usd": 0.33,
+  "price_per_million_output_usd": 0.71,
+  "price_basis": "Estimated list price without cache discounts",
+  "records": [
+    {
+      "case_id": "AI_009",
+      "category": "scenario_kpis",
+      "question": "Vad är antal transporter över områdesgränser för run_id c448902124bd48059b30aa7102d9af9f?",
+      "expected": {
+        "cross_area_transports": 172.0
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "cross_area_transports",
+          "expected": 172.0,
+          "actual": 172,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "cross_area_transports": 172
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "get_scenario_kpis"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"cross_area_transports\": 172\n  },\n  \"explanation\": \"Körningen c448902124bd48059b30aa7102d9af9f har 172 transporter som går över områdesgränser enligt den begärda KPI:n.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3278,
+        "output_tokens": 143,
+        "usage_complete": true,
+        "response_time_seconds": 0.869,
+        "trace": [
+          {
+            "tool": "get_scenario_kpis",
+            "arguments": {
+              "metric": "cross_area_transports",
+              "run_id": "c448902124bd48059b30aa7102d9af9f"
+            },
+            "result": {
+              "status": "success",
+              "tool": "get_scenario_kpis",
+              "arguments": {
+                "metric": "cross_area_transports",
+                "run_id": "c448902124bd48059b30aa7102d9af9f"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "cross_area_transports": 172
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"get_scenario_kpis\",\"arguments\":{\"metric\":\"cross_area_transports\",\"run_id\":\"c448902124bd48059b30aa7102d9af9f\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"run_id\":\"c448902124bd48059b30aa7102d9af9f\",\"cross_area_transports\":172}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "AI_012",
+      "category": "scenario_kpis",
+      "question": "Vad är antal inställda leveranser för run_id c448902124bd48059b30aa7102d9af9f?",
+      "expected": {
+        "cancelled_deliveries": 0.0
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "cancelled_deliveries",
+          "expected": 0.0,
+          "actual": 0,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "cancelled_deliveries": 0
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "get_scenario_kpis"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"cancelled_deliveries\": 0\n  },\n  \"explanation\": \"Körningen innehåller ingen registrerad inställd leverans.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3277,
+        "output_tokens": 119,
+        "usage_complete": true,
+        "response_time_seconds": 0.463,
+        "trace": [
+          {
+            "tool": "get_scenario_kpis",
+            "arguments": {
+              "metric": "cancelled_deliveries",
+              "run_id": "c448902124bd48059b30aa7102d9af9f"
+            },
+            "result": {
+              "status": "success",
+              "tool": "get_scenario_kpis",
+              "arguments": {
+                "metric": "cancelled_deliveries",
+                "run_id": "c448902124bd48059b30aa7102d9af9f"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "cancelled_deliveries": 0
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"get_scenario_kpis\",\"arguments\":{\"metric\":\"cancelled_deliveries\",\"run_id\":\"c448902124bd48059b30aa7102d9af9f\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"run_id\":\"c448902124bd48059b30aa7102d9af9f\",\"cancelled_deliveries\":0}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "AI_042",
+      "category": "scenario_kpis",
+      "question": "Vad är antal transporter över områdesgränser för run_id 846724cf85d54a768ef93e6b34db7ad1?",
+      "expected": {
+        "cross_area_transports": 167.0
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "cross_area_transports",
+          "expected": 167.0,
+          "actual": 167,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "cross_area_transports": 167
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "get_scenario_kpis"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"cross_area_transports\": 167\n  },\n  \"explanation\": \"Det angivna run_id har registrerat 167 transporter som korsade områdesgränser enligt KPI:n cross_area_transports.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3285,
+        "output_tokens": 136,
+        "usage_complete": true,
+        "response_time_seconds": 0.52,
+        "trace": [
+          {
+            "tool": "get_scenario_kpis",
+            "arguments": {
+              "metric": "cross_area_transports",
+              "run_id": "846724cf85d54a768ef93e6b34db7ad1"
+            },
+            "result": {
+              "status": "success",
+              "tool": "get_scenario_kpis",
+              "arguments": {
+                "metric": "cross_area_transports",
+                "run_id": "846724cf85d54a768ef93e6b34db7ad1"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "run_id": "846724cf85d54a768ef93e6b34db7ad1",
+                    "cross_area_transports": 167
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"get_scenario_kpis\",\"arguments\":{\"metric\":\"cross_area_transports\",\"run_id\":\"846724cf85d54a768ef93e6b34db7ad1\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"run_id\":\"846724cf85d54a768ef93e6b34db7ad1\",\"cross_area_transports\":167}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "AI_044",
+      "category": "scenario_kpis",
+      "question": "Vad är antal blockeringshändelser för run_id 846724cf85d54a768ef93e6b34db7ad1?",
+      "expected": {
+        "output_blocked_events": 541.0
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "output_blocked_events",
+          "expected": 541.0,
+          "actual": 541,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "output_blocked_events": 541
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "get_scenario_kpis"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"output_blocked_events\": 541\n  },\n  \"explanation\": \"KPI:n 'output_blocked_events' hämtades direkt för det angivna run_id och visar antalet blockeringshändelser.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3281,
+        "output_tokens": 131,
+        "usage_complete": true,
+        "response_time_seconds": 0.455,
+        "trace": [
+          {
+            "tool": "get_scenario_kpis",
+            "arguments": {
+              "metric": "output_blocked_events",
+              "run_id": "846724cf85d54a768ef93e6b34db7ad1"
+            },
+            "result": {
+              "status": "success",
+              "tool": "get_scenario_kpis",
+              "arguments": {
+                "metric": "output_blocked_events",
+                "run_id": "846724cf85d54a768ef93e6b34db7ad1"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "run_id": "846724cf85d54a768ef93e6b34db7ad1",
+                    "output_blocked_events": 541
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"get_scenario_kpis\",\"arguments\":{\"metric\":\"output_blocked_events\",\"run_id\":\"846724cf85d54a768ef93e6b34db7ad1\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"run_id\":\"846724cf85d54a768ef93e6b34db7ad1\",\"output_blocked_events\":541}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "AI_045",
+      "category": "scenario_kpis",
+      "question": "Vad är antal inställda leveranser för run_id 846724cf85d54a768ef93e6b34db7ad1?",
+      "expected": {
+        "cancelled_deliveries": 0.0
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "cancelled_deliveries",
+          "expected": 0.0,
+          "actual": 0,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "cancelled_deliveries": 0
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "get_scenario_kpis"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"cancelled_deliveries\": 0\n  },\n  \"explanation\": \"Körningen har inga registrerade inställda leveranser.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3284,
+        "output_tokens": 118,
+        "usage_complete": true,
+        "response_time_seconds": 0.454,
+        "trace": [
+          {
+            "tool": "get_scenario_kpis",
+            "arguments": {
+              "metric": "cancelled_deliveries",
+              "run_id": "846724cf85d54a768ef93e6b34db7ad1"
+            },
+            "result": {
+              "status": "success",
+              "tool": "get_scenario_kpis",
+              "arguments": {
+                "metric": "cancelled_deliveries",
+                "run_id": "846724cf85d54a768ef93e6b34db7ad1"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "run_id": "846724cf85d54a768ef93e6b34db7ad1",
+                    "cancelled_deliveries": 0
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"get_scenario_kpis\",\"arguments\":{\"metric\":\"cancelled_deliveries\",\"run_id\":\"846724cf85d54a768ef93e6b34db7ad1\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"run_id\":\"846724cf85d54a768ef93e6b34db7ad1\",\"cancelled_deliveries\":0}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "AI_069",
+      "category": "scenario_comparison",
+      "question": "Beräkna förändringen i antal beställda enheter från c448902124bd48059b30aa7102d9af9f till 846724cf85d54a768ef93e6b34db7ad1. Beräkna alternativ minus referens. Ange skillnader mellan procenttal i procentenheter.",
+      "expected": {
+        "difference": 0.0
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "difference",
+          "expected": 0.0,
+          "actual": 0,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "difference": 0
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "compare_simulations"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"difference\": 0\n  },\n  \"explanation\": \"Skillnaden i antal beställda enheter mellan de två simulationerna är 0, vilket visar att beställningsvolymen är identisk i referens- och alternativkörningarna.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3437,
+        "output_tokens": 157,
+        "usage_complete": true,
+        "response_time_seconds": 0.725,
+        "trace": [
+          {
+            "tool": "compare_simulations",
+            "arguments": {
+              "alternative_run_id": "846724cf85d54a768ef93e6b34db7ad1",
+              "metric": "ordered_units",
+              "reference_run_id": "c448902124bd48059b30aa7102d9af9f"
+            },
+            "result": {
+              "status": "success",
+              "tool": "compare_simulations",
+              "arguments": {
+                "alternative_run_id": "846724cf85d54a768ef93e6b34db7ad1",
+                "metric": "ordered_units",
+                "reference_run_id": "c448902124bd48059b30aa7102d9af9f"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "metric": "ordered_units",
+                    "reference_run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "alternative_run_id": "846724cf85d54a768ef93e6b34db7ad1",
+                    "reference": 1800.0,
+                    "alternative": 1800.0,
+                    "difference": 0.0,
+                    "difference_unit": "count"
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"compare_simulations\",\"arguments\":{\"alternative_run_id\":\"846724cf85d54a768ef93e6b34db7ad1\",\"metric\":\"ordered_units\",\"reference_run_id\":\"c448902124bd48059b30aa7102d9af9f\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"metric\":\"ordered_units\",\"reference_run_id\":\"c448902124bd48059b30aa7102d9af9f\",\"alternative_run_id\":\"846724cf85d54a768ef93e6b34db7ad1\",\"reference\":1800.0,\"alternative\":1800.0,\"difference\":0.0,\"difference_unit\":\"count\"}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "AI_070",
+      "category": "scenario_comparison",
+      "question": "Beräkna förändringen i antal ej levererade enheter från c448902124bd48059b30aa7102d9af9f till 846724cf85d54a768ef93e6b34db7ad1. Beräkna alternativ minus referens. Ange skillnader mellan procenttal i procentenheter.",
+      "expected": {
+        "difference": 56.0
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "difference",
+          "expected": 56.0,
+          "actual": 56,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "difference": 56
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "compare_simulations"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"difference\": 56\n  },\n  \"explanation\": \"Den alternativa simuleringen har 56 fler ej levererade enheter än referenssimuleringen (alternativ minus referens).\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3438,
+        "output_tokens": 163,
+        "usage_complete": true,
+        "response_time_seconds": 0.568,
+        "trace": [
+          {
+            "tool": "compare_simulations",
+            "arguments": {
+              "alternative_run_id": "846724cf85d54a768ef93e6b34db7ad1",
+              "metric": "unfulfilled_units",
+              "reference_run_id": "c448902124bd48059b30aa7102d9af9f"
+            },
+            "result": {
+              "status": "success",
+              "tool": "compare_simulations",
+              "arguments": {
+                "alternative_run_id": "846724cf85d54a768ef93e6b34db7ad1",
+                "metric": "unfulfilled_units",
+                "reference_run_id": "c448902124bd48059b30aa7102d9af9f"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "metric": "unfulfilled_units",
+                    "reference_run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "alternative_run_id": "846724cf85d54a768ef93e6b34db7ad1",
+                    "reference": 0.0,
+                    "alternative": 56.0,
+                    "difference": 56.0,
+                    "difference_unit": "count"
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"compare_simulations\",\"arguments\":{\"alternative_run_id\":\"846724cf85d54a768ef93e6b34db7ad1\",\"metric\":\"unfulfilled_units\",\"reference_run_id\":\"c448902124bd48059b30aa7102d9af9f\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"metric\":\"unfulfilled_units\",\"reference_run_id\":\"c448902124bd48059b30aa7102d9af9f\",\"alternative_run_id\":\"846724cf85d54a768ef93e6b34db7ad1\",\"reference\":0.0,\"alternative\":56.0,\"difference\":56.0,\"difference_unit\":\"count\"}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "AI_074",
+      "category": "scenario_comparison",
+      "question": "Beräkna förändringen i antal skapade transportjobb från c448902124bd48059b30aa7102d9af9f till 846724cf85d54a768ef93e6b34db7ad1. Beräkna alternativ minus referens. Ange skillnader mellan procenttal i procentenheter.",
+      "expected": {
+        "difference": -48.0
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "difference",
+          "expected": -48.0,
+          "actual": -48,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "difference": -48
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "compare_simulations"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"difference\": -48\n  },\n  \"explanation\": \"Alternativ simulering skapade 48 färre transportjobb än referenssimulationen (1048 vs 1096).\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3433,
+        "output_tokens": 147,
+        "usage_complete": true,
+        "response_time_seconds": 0.515,
+        "trace": [
+          {
+            "tool": "compare_simulations",
+            "arguments": {
+              "alternative_run_id": "846724cf85d54a768ef93e6b34db7ad1",
+              "metric": "transport_jobs_created",
+              "reference_run_id": "c448902124bd48059b30aa7102d9af9f"
+            },
+            "result": {
+              "status": "success",
+              "tool": "compare_simulations",
+              "arguments": {
+                "alternative_run_id": "846724cf85d54a768ef93e6b34db7ad1",
+                "metric": "transport_jobs_created",
+                "reference_run_id": "c448902124bd48059b30aa7102d9af9f"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "metric": "transport_jobs_created",
+                    "reference_run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "alternative_run_id": "846724cf85d54a768ef93e6b34db7ad1",
+                    "reference": 1096,
+                    "alternative": 1048,
+                    "difference": -48,
+                    "difference_unit": "count"
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"compare_simulations\",\"arguments\":{\"alternative_run_id\":\"846724cf85d54a768ef93e6b34db7ad1\",\"metric\":\"transport_jobs_created\",\"reference_run_id\":\"c448902124bd48059b30aa7102d9af9f\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"metric\":\"transport_jobs_created\",\"reference_run_id\":\"c448902124bd48059b30aa7102d9af9f\",\"alternative_run_id\":\"846724cf85d54a768ef93e6b34db7ad1\",\"reference\":1096,\"alternative\":1048,\"difference\":-48,\"difference_unit\":\"count\"}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "AI_075",
+      "category": "scenario_comparison",
+      "question": "Beräkna förändringen i antal transporter över områdesgränser från c448902124bd48059b30aa7102d9af9f till 846724cf85d54a768ef93e6b34db7ad1. Beräkna alternativ minus referens. Ange skillnader mellan procenttal i procentenheter.",
+      "expected": {
+        "difference": -5.0
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "difference",
+          "expected": -5.0,
+          "actual": -5,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "difference": -5
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "compare_simulations"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"difference\": -5\n  },\n  \"explanation\": \"Mellan referens‑ och alternativkörningarna minskade antalet transporter över områdesgränser med 5 stycken (alternativ minus referens).\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3440,
+        "output_tokens": 156,
+        "usage_complete": true,
+        "response_time_seconds": 0.589,
+        "trace": [
+          {
+            "tool": "compare_simulations",
+            "arguments": {
+              "alternative_run_id": "846724cf85d54a768ef93e6b34db7ad1",
+              "metric": "cross_area_transports",
+              "reference_run_id": "c448902124bd48059b30aa7102d9af9f"
+            },
+            "result": {
+              "status": "success",
+              "tool": "compare_simulations",
+              "arguments": {
+                "alternative_run_id": "846724cf85d54a768ef93e6b34db7ad1",
+                "metric": "cross_area_transports",
+                "reference_run_id": "c448902124bd48059b30aa7102d9af9f"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "metric": "cross_area_transports",
+                    "reference_run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "alternative_run_id": "846724cf85d54a768ef93e6b34db7ad1",
+                    "reference": 172,
+                    "alternative": 167,
+                    "difference": -5,
+                    "difference_unit": "count"
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"compare_simulations\",\"arguments\":{\"alternative_run_id\":\"846724cf85d54a768ef93e6b34db7ad1\",\"metric\":\"cross_area_transports\",\"reference_run_id\":\"c448902124bd48059b30aa7102d9af9f\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"metric\":\"cross_area_transports\",\"reference_run_id\":\"c448902124bd48059b30aa7102d9af9f\",\"alternative_run_id\":\"846724cf85d54a768ef93e6b34db7ad1\",\"reference\":172,\"alternative\":167,\"difference\":-5,\"difference_unit\":\"count\"}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "AI_078",
+      "category": "scenario_comparison",
+      "question": "Beräkna förändringen i antal inställda leveranser från c448902124bd48059b30aa7102d9af9f till 846724cf85d54a768ef93e6b34db7ad1. Beräkna alternativ minus referens. Ange skillnader mellan procenttal i procentenheter.",
+      "expected": {
+        "difference": 0.0
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "difference",
+          "expected": 0.0,
+          "actual": 0,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "difference": 0
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "compare_simulations"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"difference\": 0\n  },\n  \"explanation\": \"Skillnaden i antal inställda leveranser är noll, eftersom både referens- och alternativkörning rapporterar 0 inställda leveranser.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3438,
+        "output_tokens": 154,
+        "usage_complete": true,
+        "response_time_seconds": 0.558,
+        "trace": [
+          {
+            "tool": "compare_simulations",
+            "arguments": {
+              "alternative_run_id": "846724cf85d54a768ef93e6b34db7ad1",
+              "metric": "cancelled_deliveries",
+              "reference_run_id": "c448902124bd48059b30aa7102d9af9f"
+            },
+            "result": {
+              "status": "success",
+              "tool": "compare_simulations",
+              "arguments": {
+                "alternative_run_id": "846724cf85d54a768ef93e6b34db7ad1",
+                "metric": "cancelled_deliveries",
+                "reference_run_id": "c448902124bd48059b30aa7102d9af9f"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "metric": "cancelled_deliveries",
+                    "reference_run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "alternative_run_id": "846724cf85d54a768ef93e6b34db7ad1",
+                    "reference": 0,
+                    "alternative": 0,
+                    "difference": 0,
+                    "difference_unit": "count"
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"compare_simulations\",\"arguments\":{\"alternative_run_id\":\"846724cf85d54a768ef93e6b34db7ad1\",\"metric\":\"cancelled_deliveries\",\"reference_run_id\":\"c448902124bd48059b30aa7102d9af9f\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"metric\":\"cancelled_deliveries\",\"reference_run_id\":\"c448902124bd48059b30aa7102d9af9f\",\"alternative_run_id\":\"846724cf85d54a768ef93e6b34db7ad1\",\"reference\":0,\"alternative\":0,\"difference\":0,\"difference_unit\":\"count\"}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    }
+  ],
+  "summary": {
+    "completed_cases": 10,
+    "structured_cases": 10,
+    "correct_answers": 10,
+    "accuracy_pct": 100.0,
+    "correct_with_successful_tools": 10,
+    "status_counts": {
+      "correct": 10
+    },
+    "input_tokens": 33591,
+    "output_tokens": 1424,
+    "estimated_cost_usd": 0.012096,
+    "usage_complete": true
+  },
+  "updated_at_utc": "2026-12-21T22:51:26.738813+00:00"
+}

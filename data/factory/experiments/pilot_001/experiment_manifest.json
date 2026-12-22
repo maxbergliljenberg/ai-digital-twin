@@ -1,0 +1,50 @@
+{
+  "base_config_hash": "33ee71316de226222ddaad9204998dc04660cd41c9f4625eae7adedf1ca3c727",
+  "data_source": "synthetic_simulation",
+  "experiment_count": 20,
+  "feature_columns": [
+    "demand_multiplier",
+    "door_cycle_multiplier",
+    "loaded_transport_multiplier",
+    "line_stop_minutes",
+    "truck_stop_minutes",
+    "saturday_hours"
+  ],
+  "parameter_grid": {
+    "demand_multiplier": [
+      0.8,
+      1.0,
+      1.2
+    ],
+    "door_cycle_multiplier": [
+      0.85,
+      1.0,
+      1.15
+    ],
+    "line_stop_minutes": [
+      0,
+      120,
+      240,
+      480,
+      720
+    ],
+    "loaded_transport_multiplier": [
+      0.8,
+      1.0,
+      1.2
+    ],
+    "saturday_hours": [
+      0,
+      4,
+      8
+    ],
+    "truck_stop_minutes": [
+      0,
+      120,
+      240,
+      480
+    ]
+  },
+  "production_target": 1800,
+  "random_seed": 42
+}

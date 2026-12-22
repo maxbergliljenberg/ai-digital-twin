@@ -1,0 +1,36 @@
+{
+  "external_material_unit_cost": {
+    "RAW_A": 120,
+    "RAW_B": 80,
+    "RAW_C": 100,
+    "RAW_D": 150
+  },
+  "line_conversion_cost_per_cycle": {
+    "ASSEMBLY_01": 500,
+    "LINE_01": 100,
+    "LINE_02": 60,
+    "LINE_03": 100
+  },
+  "line_overtime_premium_per_hour": {
+    "ASSEMBLY_01": 1200,
+    "LINE_01": 700,
+    "LINE_02": 800,
+    "LINE_03": 700
+  },
+  "sales_price_per_unit": {
+    "CAR": 4000
+  },
+  "standard_cogs_per_unit": {
+    "CAR": 2500
+  },
+  "truck_cost_per_busy_hour": {
+    "TRUCK_01": 300,
+    "TRUCK_02": 300,
+    "TRUCK_03": 300
+  },
+  "truck_overtime_premium_per_hour": {
+    "TRUCK_01": 250,
+    "TRUCK_02": 250,
+    "TRUCK_03": 250
+  }
+}

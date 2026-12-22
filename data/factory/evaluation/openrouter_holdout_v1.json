@@ -1,0 +1,2897 @@
+{
+  "run_name": "openrouter_holdout_v1",
+  "benchmark_hash": "f10474b81811ce01c386334e631de13fc675bae0cb7b0e715e6c56d66ae269d7",
+  "protocol_hash": "e460922213706d49dc1f26a2ff2c16e8099a6b6ed7b949f2d509a5e1fe794999",
+  "database_hash": "250ab04034bb71a1d285171c9109822683a1d4f3369204dc3b65e619184fc702",
+  "api_gateway": "openrouter",
+  "provider": "Groq",
+  "model": "openai/gpt-oss-120b",
+  "price_per_million_input_usd": 0.33,
+  "price_per_million_output_usd": 0.71,
+  "price_basis": "Estimated list price without cache discounts",
+  "benchmark_name": "holdout_v1",
+  "benchmark_case_count": 30,
+  "records": [
+    {
+      "case_id": "HO_001",
+      "category": "scenario_kpis",
+      "question": "Ange antal färdiga produkter för hela körningen 58b0450506fd452aa5532efb5385e03b.",
+      "expected": {
+        "finished_products": 1600
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "finished_products",
+          "expected": 1600,
+          "actual": 1600,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "finished_products": 1600
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "get_scenario_kpis"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"finished_products\": 1600\n  },\n  \"explanation\": \"Körningen innehåller rapporterat värde för färdiga produkter enligt KPI:n finished_products.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3423,
+        "output_tokens": 121,
+        "usage_complete": true,
+        "response_time_seconds": 1.568,
+        "trace": [
+          {
+            "tool": "get_scenario_kpis",
+            "arguments": {
+              "metric": "finished_products",
+              "run_id": "58b0450506fd452aa5532efb5385e03b"
+            },
+            "result": {
+              "status": "success",
+              "tool": "get_scenario_kpis",
+              "arguments": {
+                "metric": "finished_products",
+                "run_id": "58b0450506fd452aa5532efb5385e03b"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "run_id": "58b0450506fd452aa5532efb5385e03b",
+                    "finished_products": 1600.0
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"get_scenario_kpis\",\"arguments\":{\"metric\":\"finished_products\",\"run_id\":\"58b0450506fd452aa5532efb5385e03b\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"run_id\":\"58b0450506fd452aa5532efb5385e03b\",\"finished_products\":1600.0}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "HO_002",
+      "category": "scenario_kpis",
+      "question": "Ange antal ej levererade enheter för hela körningen 58b0450506fd452aa5532efb5385e03b.",
+      "expected": {
+        "unfulfilled_units": 180
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "unfulfilled_units",
+          "expected": 180,
+          "actual": 180,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "unfulfilled_units": 180
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "get_scenario_kpis"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"unfulfilled_units\": 180\n  },\n  \"explanation\": \"KPI:n unfulfilled_units finns i simuleringen och visar 180 ej levererade enheter för hela körningen.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3429,
+        "output_tokens": 144,
+        "usage_complete": true,
+        "response_time_seconds": 0.555,
+        "trace": [
+          {
+            "tool": "get_scenario_kpis",
+            "arguments": {
+              "metric": "unfulfilled_units",
+              "run_id": "58b0450506fd452aa5532efb5385e03b"
+            },
+            "result": {
+              "status": "success",
+              "tool": "get_scenario_kpis",
+              "arguments": {
+                "metric": "unfulfilled_units",
+                "run_id": "58b0450506fd452aa5532efb5385e03b"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "run_id": "58b0450506fd452aa5532efb5385e03b",
+                    "unfulfilled_units": 180.0
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"get_scenario_kpis\",\"arguments\":{\"metric\":\"unfulfilled_units\",\"run_id\":\"58b0450506fd452aa5532efb5385e03b\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"run_id\":\"58b0450506fd452aa5532efb5385e03b\",\"unfulfilled_units\":180.0}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "HO_003",
+      "category": "scenario_kpis",
+      "question": "Ange fyllnadsgrad i procent för hela körningen 58b0450506fd452aa5532efb5385e03b.",
+      "expected": {
+        "fill_rate_pct": 90.0
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "fill_rate_pct",
+          "expected": 90.0,
+          "actual": 90.0,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "fill_rate_pct": 90.0
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "get_scenario_kpis"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"fill_rate_pct\": 90.0\n  },\n  \"explanation\": \"Fyllnadsgraden för den angivna simuleringen är rapporterad som 90 % i KPI‑data.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3429,
+        "output_tokens": 128,
+        "usage_complete": true,
+        "response_time_seconds": 0.493,
+        "trace": [
+          {
+            "tool": "get_scenario_kpis",
+            "arguments": {
+              "metric": "fill_rate_pct",
+              "run_id": "58b0450506fd452aa5532efb5385e03b"
+            },
+            "result": {
+              "status": "success",
+              "tool": "get_scenario_kpis",
+              "arguments": {
+                "metric": "fill_rate_pct",
+                "run_id": "58b0450506fd452aa5532efb5385e03b"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "run_id": "58b0450506fd452aa5532efb5385e03b",
+                    "fill_rate_pct": 90.0
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"get_scenario_kpis\",\"arguments\":{\"metric\":\"fill_rate_pct\",\"run_id\":\"58b0450506fd452aa5532efb5385e03b\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"run_id\":\"58b0450506fd452aa5532efb5385e03b\",\"fill_rate_pct\":90.0}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "HO_004",
+      "category": "scenario_kpis",
+      "question": "Ange antal transporter mellan områden för hela körningen 58b0450506fd452aa5532efb5385e03b.",
+      "expected": {
+        "cross_area_transports": 79
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "cross_area_transports",
+          "expected": 79,
+          "actual": 79,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "cross_area_transports": 79
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "get_scenario_kpis"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"cross_area_transports\": 79\n  },\n  \"explanation\": \"Körningen innehåller 79 transporter mellan områden, vilket är det värde som returnerades av KPI‑frågan.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3430,
+        "output_tokens": 151,
+        "usage_complete": true,
+        "response_time_seconds": 0.589,
+        "trace": [
+          {
+            "tool": "get_scenario_kpis",
+            "arguments": {
+              "metric": "cross_area_transports",
+              "run_id": "58b0450506fd452aa5532efb5385e03b"
+            },
+            "result": {
+              "status": "success",
+              "tool": "get_scenario_kpis",
+              "arguments": {
+                "metric": "cross_area_transports",
+                "run_id": "58b0450506fd452aa5532efb5385e03b"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "run_id": "58b0450506fd452aa5532efb5385e03b",
+                    "cross_area_transports": 79
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"get_scenario_kpis\",\"arguments\":{\"metric\":\"cross_area_transports\",\"run_id\":\"58b0450506fd452aa5532efb5385e03b\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"run_id\":\"58b0450506fd452aa5532efb5385e03b\",\"cross_area_transports\":79}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "HO_005",
+      "category": "daily_production",
+      "question": "Hur stor var slutproduktionen under dag 5 i körningen 58b0450506fd452aa5532efb5385e03b?",
+      "expected": {
+        "finished_products": 320
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "finished_products",
+          "expected": 320,
+          "actual": 320,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "finished_products": 320
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "get_daily_production"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"finished_products\": 320\n  },\n  \"explanation\": \"Data från get_daily_production visar att slutproduktionen (finished_products) för dag 5 i den angivna körningen är 320 enheter.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3464,
+        "output_tokens": 149,
+        "usage_complete": true,
+        "response_time_seconds": 0.721,
+        "trace": [
+          {
+            "tool": "get_daily_production",
+            "arguments": {
+              "aggregation": "day",
+              "run_id": "58b0450506fd452aa5532efb5385e03b",
+              "simulation_day": 5
+            },
+            "result": {
+              "status": "success",
+              "tool": "get_daily_production",
+              "arguments": {
+                "aggregation": "day",
+                "run_id": "58b0450506fd452aa5532efb5385e03b",
+                "simulation_day": 5
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "run_id": "58b0450506fd452aa5532efb5385e03b",
+                    "simulation_day": 5,
+                    "day_name": "Friday",
+                    "is_weekend": false,
+                    "finished_products": 320.0,
+                    "material_shortage_events": 0.0,
+                    "output_blocked_events": 128.0
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"get_daily_production\",\"arguments\":{\"aggregation\":\"day\",\"run_id\":\"58b0450506fd452aa5532efb5385e03b\",\"simulation_day\":5},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"run_id\":\"58b0450506fd452aa5532efb5385e03b\",\"simulation_day\":5,\"day_name\":\"Friday\",\"is_weekend\":false,\"finished_products\":320.0,\"material_shortage_events\":0.0,\"output_blocked_events\":128.0}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "HO_006",
+      "category": "production_lines",
+      "question": "Hur många komponenter producerade LINE_02 sammanlagt under körningen 58b0450506fd452aa5532efb5385e03b?",
+      "expected": {
+        "produced_units": 6520
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "produced_units",
+          "expected": 6520,
+          "actual": 6520,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "produced_units": 6520
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "get_daily_production"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"produced_units\": 6520\n  },\n  \"explanation\": \"Data från get_daily_production visar att LINE_02 totalt producerade 6520 enheter under simulationen.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3487,
+        "output_tokens": 154,
+        "usage_complete": true,
+        "response_time_seconds": 0.499,
+        "trace": [
+          {
+            "tool": "get_daily_production",
+            "arguments": {
+              "aggregation": "line",
+              "line_id": "LINE_02",
+              "run_id": "58b0450506fd452aa5532efb5385e03b"
+            },
+            "result": {
+              "status": "success",
+              "tool": "get_daily_production",
+              "arguments": {
+                "aggregation": "line",
+                "line_id": "LINE_02",
+                "run_id": "58b0450506fd452aa5532efb5385e03b"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "run_id": "58b0450506fd452aa5532efb5385e03b",
+                    "line_id": "LINE_02",
+                    "line_name": "Door Production",
+                    "role": "component",
+                    "zone": "AREA_02",
+                    "produced_units": 6520.0,
+                    "finished_products": 0.0,
+                    "material_shortage_events": 0.0,
+                    "output_blocked_events": 308.0
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"get_daily_production\",\"arguments\":{\"aggregation\":\"line\",\"line_id\":\"LINE_02\",\"run_id\":\"58b0450506fd452aa5532efb5385e03b\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"run_id\":\"58b0450506fd452aa5532efb5385e03b\",\"line_id\":\"LINE_02\",\"line_name\":\"Door Production\",\"role\":\"component\",\"zone\":\"AREA_02\",\"produced_units\":6520.0,\"finished_products\":0.0,\"material_shortage_events\":0.0,\"output_blocked_events\":308.0}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "HO_007",
+      "category": "production_lines",
+      "question": "Hur många blockeringshändelser registrerades för LINE_03 under hela körningen 58b0450506fd452aa5532efb5385e03b?",
+      "expected": {
+        "output_blocked_events": 152
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "output_blocked_events",
+          "expected": 152,
+          "actual": 152,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "output_blocked_events": 152
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "get_daily_production"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"output_blocked_events\": 152\n  },\n  \"explanation\": \"Data från get_daily_production med aggregation='line' för LINE_03 visar 152 blockeringshändelser under hela körningen.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3500,
+        "output_tokens": 138,
+        "usage_complete": true,
+        "response_time_seconds": 0.56,
+        "trace": [
+          {
+            "tool": "get_daily_production",
+            "arguments": {
+              "aggregation": "line",
+              "line_id": "LINE_03",
+              "run_id": "58b0450506fd452aa5532efb5385e03b"
+            },
+            "result": {
+              "status": "success",
+              "tool": "get_daily_production",
+              "arguments": {
+                "aggregation": "line",
+                "line_id": "LINE_03",
+                "run_id": "58b0450506fd452aa5532efb5385e03b"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "run_id": "58b0450506fd452aa5532efb5385e03b",
+                    "line_id": "LINE_03",
+                    "line_name": "Tailgate Production",
+                    "role": "component",
+                    "zone": "AREA_03",
+                    "produced_units": 1640.0,
+                    "finished_products": 0.0,
+                    "material_shortage_events": 0.0,
+                    "output_blocked_events": 152.0
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"get_daily_production\",\"arguments\":{\"aggregation\":\"line\",\"line_id\":\"LINE_03\",\"run_id\":\"58b0450506fd452aa5532efb5385e03b\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"run_id\":\"58b0450506fd452aa5532efb5385e03b\",\"line_id\":\"LINE_03\",\"line_name\":\"Tailgate Production\",\"role\":\"component\",\"zone\":\"AREA_03\",\"produced_units\":1640.0,\"finished_products\":0.0,\"material_shortage_events\":0.0,\"output_blocked_events\":152.0}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "HO_008",
+      "category": "truck_performance",
+      "question": "Hur många transportuppdrag slutförde just TRUCK_03 i körningen 58b0450506fd452aa5532efb5385e03b?",
+      "expected": {
+        "completed_jobs": 244
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "completed_jobs",
+          "expected": 244,
+          "actual": 244,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "completed_jobs": 244
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "get_truck_performance"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"completed_jobs\": 244\n  },\n  \"explanation\": \"Data från get_truck_performance för TRUCK_03 i körning 58b0450506fd452aa5532efb5385e03b visar att 244 transportuppdrag slutfördes.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3534,
+        "output_tokens": 148,
+        "usage_complete": true,
+        "response_time_seconds": 0.536,
+        "trace": [
+          {
+            "tool": "get_truck_performance",
+            "arguments": {
+              "run_id": "58b0450506fd452aa5532efb5385e03b",
+              "truck_id": "TRUCK_03"
+            },
+            "result": {
+              "status": "success",
+              "tool": "get_truck_performance",
+              "arguments": {
+                "run_id": "58b0450506fd452aa5532efb5385e03b",
+                "truck_id": "TRUCK_03"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "run_id": "58b0450506fd452aa5532efb5385e03b",
+                    "truck_id": "TRUCK_03",
+                    "home_zone": "AREA_03",
+                    "capacity_racks": 1,
+                    "started_jobs": 244,
+                    "completed_jobs": 244,
+                    "ready_jobs": 244,
+                    "inbound_jobs": 82,
+                    "outbound_jobs": 162,
+                    "cross_area_jobs": 1,
+                    "recorded_busy_minutes": 1711.0,
+                    "avg_queue_wait_minutes": 0.129098360655738,
+                    "avg_delivery_duration_minutes": 6.512295081967213,
+                    "avg_job_duration_minutes": 7.012295081967213
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"get_truck_performance\",\"arguments\":{\"run_id\":\"58b0450506fd452aa5532efb5385e03b\",\"truck_id\":\"TRUCK_03\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"run_id\":\"58b0450506fd452aa5532efb5385e03b\",\"truck_id\":\"TRUCK_03\",\"home_zone\":\"AREA_03\",\"capacity_racks\":1,\"started_jobs\":244,\"completed_jobs\":244,\"ready_jobs\":244,\"inbound_jobs\":82,\"outbound_jobs\":162,\"cross_area_jobs\":1,\"recorded_busy_minutes\":1711.0,\"avg_queue_wait_minutes\":0.129098360655738,\"avg_delivery_duration_minutes\":6.512295081967213,\"avg_job_duration_minutes\":7.012295081967213}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "HO_009",
+      "category": "scenario_kpis",
+      "question": "Ange antal färdiga produkter för hela körningen d7d3fda24a5045c089599af89347db81.",
+      "expected": {
+        "finished_products": 1600
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "finished_products",
+          "expected": 1600,
+          "actual": 1600,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "finished_products": 1600
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "get_scenario_kpis"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"finished_products\": 1600\n  },\n  \"explanation\": \"KPI:n finished_products för den angivna körningen finns i systemet och är 1600 enheter.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3426,
+        "output_tokens": 143,
+        "usage_complete": true,
+        "response_time_seconds": 0.541,
+        "trace": [
+          {
+            "tool": "get_scenario_kpis",
+            "arguments": {
+              "metric": "finished_products",
+              "run_id": "d7d3fda24a5045c089599af89347db81"
+            },
+            "result": {
+              "status": "success",
+              "tool": "get_scenario_kpis",
+              "arguments": {
+                "metric": "finished_products",
+                "run_id": "d7d3fda24a5045c089599af89347db81"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "run_id": "d7d3fda24a5045c089599af89347db81",
+                    "finished_products": 1600.0
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"get_scenario_kpis\",\"arguments\":{\"metric\":\"finished_products\",\"run_id\":\"d7d3fda24a5045c089599af89347db81\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"run_id\":\"d7d3fda24a5045c089599af89347db81\",\"finished_products\":1600.0}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "HO_010",
+      "category": "scenario_kpis",
+      "question": "Ange antal ej levererade enheter för hela körningen d7d3fda24a5045c089599af89347db81.",
+      "expected": {
+        "unfulfilled_units": 180
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "unfulfilled_units",
+          "expected": 180,
+          "actual": 180,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "unfulfilled_units": 180
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "get_scenario_kpis"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"unfulfilled_units\": 180\n  },\n  \"explanation\": \"KPI:n 'unfulfilled_units' för den angivna simuleringen finns i systemet och visar 180 ej levererade enheter.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3432,
+        "output_tokens": 150,
+        "usage_complete": true,
+        "response_time_seconds": 0.661,
+        "trace": [
+          {
+            "tool": "get_scenario_kpis",
+            "arguments": {
+              "metric": "unfulfilled_units",
+              "run_id": "d7d3fda24a5045c089599af89347db81"
+            },
+            "result": {
+              "status": "success",
+              "tool": "get_scenario_kpis",
+              "arguments": {
+                "metric": "unfulfilled_units",
+                "run_id": "d7d3fda24a5045c089599af89347db81"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "run_id": "d7d3fda24a5045c089599af89347db81",
+                    "unfulfilled_units": 180.0
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"get_scenario_kpis\",\"arguments\":{\"metric\":\"unfulfilled_units\",\"run_id\":\"d7d3fda24a5045c089599af89347db81\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"run_id\":\"d7d3fda24a5045c089599af89347db81\",\"unfulfilled_units\":180.0}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "HO_011",
+      "category": "scenario_kpis",
+      "question": "Ange fyllnadsgrad i procent för hela körningen d7d3fda24a5045c089599af89347db81.",
+      "expected": {
+        "fill_rate_pct": 90.0
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "fill_rate_pct",
+          "expected": 90.0,
+          "actual": 90.0,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "fill_rate_pct": 90.0
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "get_scenario_kpis"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"fill_rate_pct\": 90.0\n  },\n  \"explanation\": \"Fyllnadsgraden för den begärda simuleringen finns i KPI‑data och är 90 %.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3432,
+        "output_tokens": 147,
+        "usage_complete": true,
+        "response_time_seconds": 0.732,
+        "trace": [
+          {
+            "tool": "get_scenario_kpis",
+            "arguments": {
+              "metric": "fill_rate_pct",
+              "run_id": "d7d3fda24a5045c089599af89347db81"
+            },
+            "result": {
+              "status": "success",
+              "tool": "get_scenario_kpis",
+              "arguments": {
+                "metric": "fill_rate_pct",
+                "run_id": "d7d3fda24a5045c089599af89347db81"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "run_id": "d7d3fda24a5045c089599af89347db81",
+                    "fill_rate_pct": 90.0
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"get_scenario_kpis\",\"arguments\":{\"metric\":\"fill_rate_pct\",\"run_id\":\"d7d3fda24a5045c089599af89347db81\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"run_id\":\"d7d3fda24a5045c089599af89347db81\",\"fill_rate_pct\":90.0}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "HO_012",
+      "category": "scenario_kpis",
+      "question": "Ange antal transporter mellan områden för hela körningen d7d3fda24a5045c089599af89347db81.",
+      "expected": {
+        "cross_area_transports": 87
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "cross_area_transports",
+          "expected": 87,
+          "actual": 87,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "cross_area_transports": 87
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "get_scenario_kpis"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"cross_area_transports\": 87\n  },\n  \"explanation\": \"Värdet hämtades direkt från KPI‑data för den angivna körningen.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3689,
+        "output_tokens": 143,
+        "usage_complete": true,
+        "response_time_seconds": 0.963,
+        "trace": [
+          {
+            "tool": "get_scenario_kpis",
+            "arguments": {
+              "metric": "cross_area_transports",
+              "run_id": "d7d3fda24a5045c089599af89347db81"
+            },
+            "result": {
+              "status": "success",
+              "tool": "get_scenario_kpis",
+              "arguments": {
+                "metric": "cross_area_transports",
+                "run_id": "d7d3fda24a5045c089599af89347db81"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "run_id": "d7d3fda24a5045c089599af89347db81",
+                    "cross_area_transports": 87
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"get_scenario_kpis\",\"arguments\":{\"metric\":\"cross_area_transports\",\"run_id\":\"d7d3fda24a5045c089599af89347db81\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"run_id\":\"d7d3fda24a5045c089599af89347db81\",\"cross_area_transports\":87}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "HO_013",
+      "category": "daily_production",
+      "question": "Hur stor var slutproduktionen under dag 4 i körningen d7d3fda24a5045c089599af89347db81?",
+      "expected": {
+        "finished_products": 320
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "finished_products",
+          "expected": 320,
+          "actual": 320.0,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "finished_products": 320.0
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "get_daily_production"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"finished_products\": 320.0\n  },\n  \"explanation\": \"Den angivna simuleringen visar att 320 färdiga produkter producerades på dag 4.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3467,
+        "output_tokens": 139,
+        "usage_complete": true,
+        "response_time_seconds": 0.968,
+        "trace": [
+          {
+            "tool": "get_daily_production",
+            "arguments": {
+              "aggregation": "day",
+              "run_id": "d7d3fda24a5045c089599af89347db81",
+              "simulation_day": 4
+            },
+            "result": {
+              "status": "success",
+              "tool": "get_daily_production",
+              "arguments": {
+                "aggregation": "day",
+                "run_id": "d7d3fda24a5045c089599af89347db81",
+                "simulation_day": 4
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "run_id": "d7d3fda24a5045c089599af89347db81",
+                    "simulation_day": 4,
+                    "day_name": "Thursday",
+                    "is_weekend": false,
+                    "finished_products": 320.0,
+                    "material_shortage_events": 0.0,
+                    "output_blocked_events": 128.0
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"get_daily_production\",\"arguments\":{\"aggregation\":\"day\",\"run_id\":\"d7d3fda24a5045c089599af89347db81\",\"simulation_day\":4},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"run_id\":\"d7d3fda24a5045c089599af89347db81\",\"simulation_day\":4,\"day_name\":\"Thursday\",\"is_weekend\":false,\"finished_products\":320.0,\"material_shortage_events\":0.0,\"output_blocked_events\":128.0}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "HO_014",
+      "category": "production_lines",
+      "question": "Hur många komponenter producerade LINE_02 sammanlagt under körningen d7d3fda24a5045c089599af89347db81?",
+      "expected": {
+        "produced_units": 6520
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "produced_units",
+          "expected": 6520,
+          "actual": 6520,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "produced_units": 6520
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "get_daily_production"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"produced_units\": 6520\n  },\n  \"explanation\": \"Data från get_daily_production visar att LINE_02 producerade totalt 6520 enheter under simulationen.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3490,
+        "output_tokens": 159,
+        "usage_complete": true,
+        "response_time_seconds": 0.565,
+        "trace": [
+          {
+            "tool": "get_daily_production",
+            "arguments": {
+              "aggregation": "line",
+              "line_id": "LINE_02",
+              "run_id": "d7d3fda24a5045c089599af89347db81"
+            },
+            "result": {
+              "status": "success",
+              "tool": "get_daily_production",
+              "arguments": {
+                "aggregation": "line",
+                "line_id": "LINE_02",
+                "run_id": "d7d3fda24a5045c089599af89347db81"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "run_id": "d7d3fda24a5045c089599af89347db81",
+                    "line_id": "LINE_02",
+                    "line_name": "Door Production",
+                    "role": "component",
+                    "zone": "AREA_02",
+                    "produced_units": 6520.0,
+                    "finished_products": 0.0,
+                    "material_shortage_events": 0.0,
+                    "output_blocked_events": 308.0
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"get_daily_production\",\"arguments\":{\"aggregation\":\"line\",\"line_id\":\"LINE_02\",\"run_id\":\"d7d3fda24a5045c089599af89347db81\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"run_id\":\"d7d3fda24a5045c089599af89347db81\",\"line_id\":\"LINE_02\",\"line_name\":\"Door Production\",\"role\":\"component\",\"zone\":\"AREA_02\",\"produced_units\":6520.0,\"finished_products\":0.0,\"material_shortage_events\":0.0,\"output_blocked_events\":308.0}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "HO_015",
+      "category": "production_lines",
+      "question": "Hur många blockeringshändelser registrerades för LINE_03 under hela körningen d7d3fda24a5045c089599af89347db81?",
+      "expected": {
+        "output_blocked_events": 152
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "output_blocked_events",
+          "expected": 152,
+          "actual": 152,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "output_blocked_events": 152
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "get_daily_production"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"output_blocked_events\": 152\n  },\n  \"explanation\": \"Data visar att LINE_03 hade 152 blockeringshändelser (output_blocked_events) under hela simuleringen.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3503,
+        "output_tokens": 156,
+        "usage_complete": true,
+        "response_time_seconds": 0.485,
+        "trace": [
+          {
+            "tool": "get_daily_production",
+            "arguments": {
+              "aggregation": "line",
+              "line_id": "LINE_03",
+              "run_id": "d7d3fda24a5045c089599af89347db81"
+            },
+            "result": {
+              "status": "success",
+              "tool": "get_daily_production",
+              "arguments": {
+                "aggregation": "line",
+                "line_id": "LINE_03",
+                "run_id": "d7d3fda24a5045c089599af89347db81"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "run_id": "d7d3fda24a5045c089599af89347db81",
+                    "line_id": "LINE_03",
+                    "line_name": "Tailgate Production",
+                    "role": "component",
+                    "zone": "AREA_03",
+                    "produced_units": 1640.0,
+                    "finished_products": 0.0,
+                    "material_shortage_events": 0.0,
+                    "output_blocked_events": 152.0
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"get_daily_production\",\"arguments\":{\"aggregation\":\"line\",\"line_id\":\"LINE_03\",\"run_id\":\"d7d3fda24a5045c089599af89347db81\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"run_id\":\"d7d3fda24a5045c089599af89347db81\",\"line_id\":\"LINE_03\",\"line_name\":\"Tailgate Production\",\"role\":\"component\",\"zone\":\"AREA_03\",\"produced_units\":1640.0,\"finished_products\":0.0,\"material_shortage_events\":0.0,\"output_blocked_events\":152.0}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "HO_016",
+      "category": "truck_performance",
+      "question": "Hur många transportuppdrag slutförde just TRUCK_03 i körningen d7d3fda24a5045c089599af89347db81?",
+      "expected": {
+        "completed_jobs": 243
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "completed_jobs",
+          "expected": 243,
+          "actual": 243,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "completed_jobs": 243
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "get_truck_performance"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"completed_jobs\": 243\n  },\n  \"explanation\": \"Truck TRUCK_03 hade 243 avslutade transportuppdrag enligt get_truck_performance för den angivna körningen.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3537,
+        "output_tokens": 137,
+        "usage_complete": true,
+        "response_time_seconds": 0.456,
+        "trace": [
+          {
+            "tool": "get_truck_performance",
+            "arguments": {
+              "run_id": "d7d3fda24a5045c089599af89347db81",
+              "truck_id": "TRUCK_03"
+            },
+            "result": {
+              "status": "success",
+              "tool": "get_truck_performance",
+              "arguments": {
+                "run_id": "d7d3fda24a5045c089599af89347db81",
+                "truck_id": "TRUCK_03"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "run_id": "d7d3fda24a5045c089599af89347db81",
+                    "truck_id": "TRUCK_03",
+                    "home_zone": "AREA_03",
+                    "capacity_racks": 1,
+                    "started_jobs": 243,
+                    "completed_jobs": 243,
+                    "ready_jobs": 243,
+                    "inbound_jobs": 82,
+                    "outbound_jobs": 161,
+                    "cross_area_jobs": 5,
+                    "recorded_busy_minutes": 1713.0,
+                    "avg_queue_wait_minutes": 0.199588477366255,
+                    "avg_delivery_duration_minutes": 6.549382716049383,
+                    "avg_job_duration_minutes": 7.049382716049383
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"get_truck_performance\",\"arguments\":{\"run_id\":\"d7d3fda24a5045c089599af89347db81\",\"truck_id\":\"TRUCK_03\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"run_id\":\"d7d3fda24a5045c089599af89347db81\",\"truck_id\":\"TRUCK_03\",\"home_zone\":\"AREA_03\",\"capacity_racks\":1,\"started_jobs\":243,\"completed_jobs\":243,\"ready_jobs\":243,\"inbound_jobs\":82,\"outbound_jobs\":161,\"cross_area_jobs\":5,\"recorded_busy_minutes\":1713.0,\"avg_queue_wait_minutes\":0.199588477366255,\"avg_delivery_duration_minutes\":6.549382716049383,\"avg_job_duration_minutes\":7.049382716049383}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "HO_017",
+      "category": "scenario_comparison",
+      "question": "Hur förändrades slutproduktionen från referenskörningen 58b0450506fd452aa5532efb5385e03b till alternativet d7d3fda24a5045c089599af89347db81? Ange alternativ minus referens.",
+      "expected": {
+        "difference": 0
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "difference",
+          "expected": 0,
+          "actual": 0.0,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "difference": 0.0
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "compare_simulations"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"difference\": 0.0\n  },\n  \"explanation\": \"Den alternativa körningen producerade exakt samma antal slutprodukter som referensen, så skillnaden är 0.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3565,
+        "output_tokens": 142,
+        "usage_complete": true,
+        "response_time_seconds": 0.504,
+        "trace": [
+          {
+            "tool": "compare_simulations",
+            "arguments": {
+              "alternative_run_id": "d7d3fda24a5045c089599af89347db81",
+              "metric": "finished_products",
+              "reference_run_id": "58b0450506fd452aa5532efb5385e03b"
+            },
+            "result": {
+              "status": "success",
+              "tool": "compare_simulations",
+              "arguments": {
+                "alternative_run_id": "d7d3fda24a5045c089599af89347db81",
+                "metric": "finished_products",
+                "reference_run_id": "58b0450506fd452aa5532efb5385e03b"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "metric": "finished_products",
+                    "reference_run_id": "58b0450506fd452aa5532efb5385e03b",
+                    "alternative_run_id": "d7d3fda24a5045c089599af89347db81",
+                    "reference": 1600.0,
+                    "alternative": 1600.0,
+                    "difference": 0.0,
+                    "difference_unit": "count"
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"compare_simulations\",\"arguments\":{\"alternative_run_id\":\"d7d3fda24a5045c089599af89347db81\",\"metric\":\"finished_products\",\"reference_run_id\":\"58b0450506fd452aa5532efb5385e03b\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"metric\":\"finished_products\",\"reference_run_id\":\"58b0450506fd452aa5532efb5385e03b\",\"alternative_run_id\":\"d7d3fda24a5045c089599af89347db81\",\"reference\":1600.0,\"alternative\":1600.0,\"difference\":0.0,\"difference_unit\":\"count\"}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "HO_018",
+      "category": "scenario_comparison",
+      "question": "Hur förändrades antal beställda enheter från referenskörningen 58b0450506fd452aa5532efb5385e03b till alternativet d7d3fda24a5045c089599af89347db81? Ange alternativ minus referens.",
+      "expected": {
+        "difference": 0
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "difference",
+          "expected": 0,
+          "actual": 0.0,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "difference": 0.0
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "compare_simulations"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"difference\": 0.0\n  },\n  \"explanation\": \"Skillnaden i antalet beställda enheter mellan alternativet och referensen är noll, vilket visar att de båda körningarna beställde samma mängd.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3571,
+        "output_tokens": 154,
+        "usage_complete": true,
+        "response_time_seconds": 0.511,
+        "trace": [
+          {
+            "tool": "compare_simulations",
+            "arguments": {
+              "alternative_run_id": "d7d3fda24a5045c089599af89347db81",
+              "metric": "ordered_units",
+              "reference_run_id": "58b0450506fd452aa5532efb5385e03b"
+            },
+            "result": {
+              "status": "success",
+              "tool": "compare_simulations",
+              "arguments": {
+                "alternative_run_id": "d7d3fda24a5045c089599af89347db81",
+                "metric": "ordered_units",
+                "reference_run_id": "58b0450506fd452aa5532efb5385e03b"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "metric": "ordered_units",
+                    "reference_run_id": "58b0450506fd452aa5532efb5385e03b",
+                    "alternative_run_id": "d7d3fda24a5045c089599af89347db81",
+                    "reference": 1800.0,
+                    "alternative": 1800.0,
+                    "difference": 0.0,
+                    "difference_unit": "count"
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"compare_simulations\",\"arguments\":{\"alternative_run_id\":\"d7d3fda24a5045c089599af89347db81\",\"metric\":\"ordered_units\",\"reference_run_id\":\"58b0450506fd452aa5532efb5385e03b\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"metric\":\"ordered_units\",\"reference_run_id\":\"58b0450506fd452aa5532efb5385e03b\",\"alternative_run_id\":\"d7d3fda24a5045c089599af89347db81\",\"reference\":1800.0,\"alternative\":1800.0,\"difference\":0.0,\"difference_unit\":\"count\"}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "HO_019",
+      "category": "scenario_comparison",
+      "question": "Hur förändrades antal ej levererade enheter från referenskörningen 58b0450506fd452aa5532efb5385e03b till alternativet d7d3fda24a5045c089599af89347db81? Ange alternativ minus referens.",
+      "expected": {
+        "difference": 0
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "difference",
+          "expected": 0,
+          "actual": 0,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "difference": 0
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "compare_simulations"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"difference\": 0\n  },\n  \"explanation\": \"Skillnaden i antalet ej levererade enheter är noll, då både referens‑ och alternativkörning visar 180 ej levererade enheter.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3572,
+        "output_tokens": 154,
+        "usage_complete": true,
+        "response_time_seconds": 0.566,
+        "trace": [
+          {
+            "tool": "compare_simulations",
+            "arguments": {
+              "alternative_run_id": "d7d3fda24a5045c089599af89347db81",
+              "metric": "unfulfilled_units",
+              "reference_run_id": "58b0450506fd452aa5532efb5385e03b"
+            },
+            "result": {
+              "status": "success",
+              "tool": "compare_simulations",
+              "arguments": {
+                "alternative_run_id": "d7d3fda24a5045c089599af89347db81",
+                "metric": "unfulfilled_units",
+                "reference_run_id": "58b0450506fd452aa5532efb5385e03b"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "metric": "unfulfilled_units",
+                    "reference_run_id": "58b0450506fd452aa5532efb5385e03b",
+                    "alternative_run_id": "d7d3fda24a5045c089599af89347db81",
+                    "reference": 180.0,
+                    "alternative": 180.0,
+                    "difference": 0.0,
+                    "difference_unit": "count"
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"compare_simulations\",\"arguments\":{\"alternative_run_id\":\"d7d3fda24a5045c089599af89347db81\",\"metric\":\"unfulfilled_units\",\"reference_run_id\":\"58b0450506fd452aa5532efb5385e03b\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"metric\":\"unfulfilled_units\",\"reference_run_id\":\"58b0450506fd452aa5532efb5385e03b\",\"alternative_run_id\":\"d7d3fda24a5045c089599af89347db81\",\"reference\":180.0,\"alternative\":180.0,\"difference\":0.0,\"difference_unit\":\"count\"}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "HO_020",
+      "category": "scenario_comparison",
+      "question": "Hur förändrades antal skapade transportuppdrag från referenskörningen 58b0450506fd452aa5532efb5385e03b till alternativet d7d3fda24a5045c089599af89347db81? Ange alternativ minus referens.",
+      "expected": {
+        "difference": 0
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "difference",
+          "expected": 0,
+          "actual": 0,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "difference": 0
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "compare_simulations"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"difference\": 0\n  },\n  \"explanation\": \"Antalet skapade transportuppdrag är lika i de två simulationerna (976 respektive 976), så skillnaden blir 0.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3566,
+        "output_tokens": 146,
+        "usage_complete": true,
+        "response_time_seconds": 0.519,
+        "trace": [
+          {
+            "tool": "compare_simulations",
+            "arguments": {
+              "alternative_run_id": "d7d3fda24a5045c089599af89347db81",
+              "metric": "transport_jobs_created",
+              "reference_run_id": "58b0450506fd452aa5532efb5385e03b"
+            },
+            "result": {
+              "status": "success",
+              "tool": "compare_simulations",
+              "arguments": {
+                "alternative_run_id": "d7d3fda24a5045c089599af89347db81",
+                "metric": "transport_jobs_created",
+                "reference_run_id": "58b0450506fd452aa5532efb5385e03b"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "metric": "transport_jobs_created",
+                    "reference_run_id": "58b0450506fd452aa5532efb5385e03b",
+                    "alternative_run_id": "d7d3fda24a5045c089599af89347db81",
+                    "reference": 976,
+                    "alternative": 976,
+                    "difference": 0,
+                    "difference_unit": "count"
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"compare_simulations\",\"arguments\":{\"alternative_run_id\":\"d7d3fda24a5045c089599af89347db81\",\"metric\":\"transport_jobs_created\",\"reference_run_id\":\"58b0450506fd452aa5532efb5385e03b\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"metric\":\"transport_jobs_created\",\"reference_run_id\":\"58b0450506fd452aa5532efb5385e03b\",\"alternative_run_id\":\"d7d3fda24a5045c089599af89347db81\",\"reference\":976,\"alternative\":976,\"difference\":0,\"difference_unit\":\"count\"}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "HO_021",
+      "category": "scenario_comparison",
+      "question": "Hur förändrades antal transporter mellan områden från referenskörningen 58b0450506fd452aa5532efb5385e03b till alternativet d7d3fda24a5045c089599af89347db81? Ange alternativ minus referens.",
+      "expected": {
+        "difference": 8
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "difference",
+          "expected": 8,
+          "actual": 8,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "difference": 8
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "compare_simulations"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"difference\": 8\n  },\n  \"explanation\": \"Alternativ körning har 8 fler transporter mellan områden än referenskörningen (87 kontra 79).\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3567,
+        "output_tokens": 147,
+        "usage_complete": true,
+        "response_time_seconds": 0.481,
+        "trace": [
+          {
+            "tool": "compare_simulations",
+            "arguments": {
+              "alternative_run_id": "d7d3fda24a5045c089599af89347db81",
+              "metric": "cross_area_transports",
+              "reference_run_id": "58b0450506fd452aa5532efb5385e03b"
+            },
+            "result": {
+              "status": "success",
+              "tool": "compare_simulations",
+              "arguments": {
+                "alternative_run_id": "d7d3fda24a5045c089599af89347db81",
+                "metric": "cross_area_transports",
+                "reference_run_id": "58b0450506fd452aa5532efb5385e03b"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "metric": "cross_area_transports",
+                    "reference_run_id": "58b0450506fd452aa5532efb5385e03b",
+                    "alternative_run_id": "d7d3fda24a5045c089599af89347db81",
+                    "reference": 79,
+                    "alternative": 87,
+                    "difference": 8,
+                    "difference_unit": "count"
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"compare_simulations\",\"arguments\":{\"alternative_run_id\":\"d7d3fda24a5045c089599af89347db81\",\"metric\":\"cross_area_transports\",\"reference_run_id\":\"58b0450506fd452aa5532efb5385e03b\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"metric\":\"cross_area_transports\",\"reference_run_id\":\"58b0450506fd452aa5532efb5385e03b\",\"alternative_run_id\":\"d7d3fda24a5045c089599af89347db81\",\"reference\":79,\"alternative\":87,\"difference\":8,\"difference_unit\":\"count\"}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "HO_022",
+      "category": "scenario_comparison",
+      "question": "Hur förändrades fyllnadsgraden i procentenheter från referenskörningen 58b0450506fd452aa5532efb5385e03b till alternativet d7d3fda24a5045c089599af89347db81? Ange alternativ minus referens.",
+      "expected": {
+        "difference": 0.0
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "difference",
+          "expected": 0.0,
+          "actual": 0.0,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "difference": 0.0
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "compare_simulations"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"difference\": 0.0\n  },\n  \"explanation\": \"Skillnaden i fyllnadsgrad (fill_rate_pct) mellan alternativet och referensen är 0.0 procentenheter, vilket visar ingen förändring.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 3579,
+        "output_tokens": 152,
+        "usage_complete": true,
+        "response_time_seconds": 0.501,
+        "trace": [
+          {
+            "tool": "compare_simulations",
+            "arguments": {
+              "alternative_run_id": "d7d3fda24a5045c089599af89347db81",
+              "metric": "fill_rate_pct",
+              "reference_run_id": "58b0450506fd452aa5532efb5385e03b"
+            },
+            "result": {
+              "status": "success",
+              "tool": "compare_simulations",
+              "arguments": {
+                "alternative_run_id": "d7d3fda24a5045c089599af89347db81",
+                "metric": "fill_rate_pct",
+                "reference_run_id": "58b0450506fd452aa5532efb5385e03b"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "metric": "fill_rate_pct",
+                    "reference_run_id": "58b0450506fd452aa5532efb5385e03b",
+                    "alternative_run_id": "d7d3fda24a5045c089599af89347db81",
+                    "reference": 90.0,
+                    "alternative": 90.0,
+                    "difference": 0.0,
+                    "difference_unit": "percentage_points"
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"compare_simulations\",\"arguments\":{\"alternative_run_id\":\"d7d3fda24a5045c089599af89347db81\",\"metric\":\"fill_rate_pct\",\"reference_run_id\":\"58b0450506fd452aa5532efb5385e03b\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"metric\":\"fill_rate_pct\",\"reference_run_id\":\"58b0450506fd452aa5532efb5385e03b\",\"alternative_run_id\":\"d7d3fda24a5045c089599af89347db81\",\"reference\":90.0,\"alternative\":90.0,\"difference\":0.0,\"difference_unit\":\"percentage_points\"}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "HO_023",
+      "category": "root_cause",
+      "question": "Vilken produktionslinje har ett konfigurerat stopp i körningen d7d3fda24a5045c089599af89347db81, och hur lång är stoppets planerade varaktighet i minuter?",
+      "expected": {
+        "line_id": "LINE_01",
+        "duration_minutes": 180
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "line_id",
+          "expected": "LINE_01",
+          "actual": "LINE_01",
+          "present": true,
+          "correct": true
+        },
+        {
+          "field": "duration_minutes",
+          "expected": 180,
+          "actual": 180,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "line_id": "LINE_01",
+        "duration_minutes": 180
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "analyze_disruptions"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"line_id\": \"LINE_01\",\n    \"duration_minutes\": 180\n  },\n  \"explanation\": \"Konfigurationen visar ett stopp för LINE_01 med planerad varaktighet 180 minuter.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 1,
+        "input_tokens": 3589,
+        "output_tokens": 127,
+        "usage_complete": true,
+        "response_time_seconds": 0.671,
+        "trace": [
+          {
+            "tool": "analyze_disruptions",
+            "arguments": {
+              "mode": "configuration",
+              "run_id": "d7d3fda24a5045c089599af89347db81"
+            },
+            "result": {
+              "status": "success",
+              "tool": "analyze_disruptions",
+              "arguments": {
+                "mode": "configuration",
+                "run_id": "d7d3fda24a5045c089599af89347db81"
+              },
+              "result": {
+                "data": {
+                  "analysis_mode": "configuration",
+                  "run_id": "d7d3fda24a5045c089599af89347db81",
+                  "scenario_id": "holdout_disruption",
+                  "line_stop_count": 1,
+                  "truck_stop_count": 1,
+                  "supplier_cancellation_count": 0,
+                  "line_stops": [
+                    {
+                      "disruption_id": "HOLDOUT_LINE_STOP",
+                      "duration_minutes": 180,
+                      "line_id": "LINE_01",
+                      "start_minutes": 3480
+                    }
+                  ],
+                  "truck_stops": [
+                    {
+                      "disruption_id": "HOLDOUT_TRUCK_STOP",
+                      "duration_minutes": 120,
+                      "start_minutes": 4800,
+                      "truck_id": "TRUCK_03"
+                    }
+                  ],
+                  "supplier_cancellations": [],
+                  "interpretation": "These are configured disruptions. Configured durations do not necessarily equal actual downtime or lost production."
+                },
+                "truncated": false,
+                "omitted_sections": []
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"analyze_disruptions\",\"arguments\":{\"mode\":\"configuration\",\"run_id\":\"d7d3fda24a5045c089599af89347db81\"},\"result\":{\"data\":{\"analysis_mode\":\"configuration\",\"run_id\":\"d7d3fda24a5045c089599af89347db81\",\"scenario_id\":\"holdout_disruption\",\"line_stop_count\":1,\"truck_stop_count\":1,\"supplier_cancellation_count\":0,\"line_stops\":[{\"disruption_id\":\"HOLDOUT_LINE_STOP\",\"duration_minutes\":180,\"line_id\":\"LINE_01\",\"start_minutes\":3480}],\"truck_stops\":[{\"disruption_id\":\"HOLDOUT_TRUCK_STOP\",\"duration_minutes\":120,\"start_minutes\":4800,\"truck_id\":\"TRUCK_03\"}],\"supplier_cancellations\":[],\"interpretation\":\"These are configured disruptions. Configured durations do not necessarily equal actual downtime or lost production.\"},\"truncated\":false,\"omitted_sections\":[]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "HO_024",
+      "category": "root_cause",
+      "question": "Identifiera den konfigurerade truckstörningen i körningen d7d3fda24a5045c089599af89347db81. Ange truck-ID och varaktighet i minuter.",
+      "expected": {
+        "truck_id": "TRUCK_03",
+        "duration_minutes": 120
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "truck_id",
+          "expected": "TRUCK_03",
+          "actual": "TRUCK_03",
+          "present": true,
+          "correct": true
+        },
+        {
+          "field": "duration_minutes",
+          "expected": 120,
+          "actual": 120,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "truck_id": "TRUCK_03",
+        "duration_minutes": 120
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "analyze_disruptions"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"truck_id\": \"TRUCK_03\",\n    \"duration_minutes\": 120\n  },\n  \"explanation\": \"Konfigurationen visar ett truckstopp (HOLDOUT_TRUCK_STOP) med identifierad truck-id TRUCK_03 och varaktighet 120 minuter.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 1,
+        "input_tokens": 3577,
+        "output_tokens": 144,
+        "usage_complete": true,
+        "response_time_seconds": 0.477,
+        "trace": [
+          {
+            "tool": "analyze_disruptions",
+            "arguments": {
+              "mode": "configuration",
+              "run_id": "d7d3fda24a5045c089599af89347db81"
+            },
+            "result": {
+              "status": "success",
+              "tool": "analyze_disruptions",
+              "arguments": {
+                "mode": "configuration",
+                "run_id": "d7d3fda24a5045c089599af89347db81"
+              },
+              "result": {
+                "data": {
+                  "analysis_mode": "configuration",
+                  "run_id": "d7d3fda24a5045c089599af89347db81",
+                  "scenario_id": "holdout_disruption",
+                  "line_stop_count": 1,
+                  "truck_stop_count": 1,
+                  "supplier_cancellation_count": 0,
+                  "line_stops": [
+                    {
+                      "disruption_id": "HOLDOUT_LINE_STOP",
+                      "duration_minutes": 180,
+                      "line_id": "LINE_01",
+                      "start_minutes": 3480
+                    }
+                  ],
+                  "truck_stops": [
+                    {
+                      "disruption_id": "HOLDOUT_TRUCK_STOP",
+                      "duration_minutes": 120,
+                      "start_minutes": 4800,
+                      "truck_id": "TRUCK_03"
+                    }
+                  ],
+                  "supplier_cancellations": [],
+                  "interpretation": "These are configured disruptions. Configured durations do not necessarily equal actual downtime or lost production."
+                },
+                "truncated": false,
+                "omitted_sections": []
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"analyze_disruptions\",\"arguments\":{\"mode\":\"configuration\",\"run_id\":\"d7d3fda24a5045c089599af89347db81\"},\"result\":{\"data\":{\"analysis_mode\":\"configuration\",\"run_id\":\"d7d3fda24a5045c089599af89347db81\",\"scenario_id\":\"holdout_disruption\",\"line_stop_count\":1,\"truck_stop_count\":1,\"supplier_cancellation_count\":0,\"line_stops\":[{\"disruption_id\":\"HOLDOUT_LINE_STOP\",\"duration_minutes\":180,\"line_id\":\"LINE_01\",\"start_minutes\":3480}],\"truck_stops\":[{\"disruption_id\":\"HOLDOUT_TRUCK_STOP\",\"duration_minutes\":120,\"start_minutes\":4800,\"truck_id\":\"TRUCK_03\"}],\"supplier_cancellations\":[],\"interpretation\":\"These are configured disruptions. Configured durations do not necessarily equal actual downtime or lost production.\"},\"truncated\":false,\"omitted_sections\":[]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "HO_025",
+      "category": "simulation",
+      "question": "Simulera 3 timmars lördagsövertid för samtliga linjer och truckar i körningen 58b0450506fd452aa5532efb5385e03b. Produktionsmålet är 1800. Hur många färdiga produkter blir det totalt?",
+      "expected": {
+        "finished_products": 1640
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "finished_products",
+          "expected": 1640,
+          "actual": 1640,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "finished_products": 1640
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "simulate_overtime"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"finished_products\": 1640\n  },\n  \"explanation\": \"Simuleringen för lördagsövertid på 3 timmar per linje och truck med produktionsmål 1800 visar att totalt 1640 färdiga produkter produceras.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 1,
+        "input_tokens": 3560,
+        "output_tokens": 140,
+        "usage_complete": true,
+        "response_time_seconds": 2.303,
+        "trace": [
+          {
+            "tool": "simulate_overtime",
+            "arguments": {
+              "production_target": 1800,
+              "run_id": "58b0450506fd452aa5532efb5385e03b",
+              "saturday_hours": 3
+            },
+            "result": {
+              "status": "success",
+              "tool": "simulate_overtime",
+              "arguments": {
+                "production_target": 1800,
+                "run_id": "58b0450506fd452aa5532efb5385e03b",
+                "saturday_hours": 3
+              },
+              "result": {
+                "data": {
+                  "strategy_id": "full_overtime",
+                  "saturday_hours": 3,
+                  "finished_products": 1640,
+                  "weekend_production": 40,
+                  "production_gap": 160,
+                  "production_surplus": 0,
+                  "delivered_units": 1620,
+                  "fill_rate_pct": 90.0,
+                  "line_overtime_hours": 12.0,
+                  "truck_overtime_hours": 9.0,
+                  "total_overtime_cost": 12450.0,
+                  "total_activity_cost": 3064120.0,
+                  "feasible": false
+                },
+                "truncated": false,
+                "omitted_sections": []
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"simulate_overtime\",\"arguments\":{\"production_target\":1800,\"run_id\":\"58b0450506fd452aa5532efb5385e03b\",\"saturday_hours\":3},\"result\":{\"data\":{\"strategy_id\":\"full_overtime\",\"saturday_hours\":3,\"finished_products\":1640,\"weekend_production\":40,\"production_gap\":160,\"production_surplus\":0,\"delivered_units\":1620,\"fill_rate_pct\":90.0,\"line_overtime_hours\":12.0,\"truck_overtime_hours\":9.0,\"total_overtime_cost\":12450.0,\"total_activity_cost\":3064120.0,\"feasible\":false},\"truncated\":false,\"omitted_sections\":[]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "HO_026",
+      "category": "simulation",
+      "question": "Simulera 5 timmars lördagsövertid för samtliga linjer och truckar i körningen d7d3fda24a5045c089599af89347db81. Produktionsmålet är 1800. Hur många färdiga produkter blir det totalt?",
+      "expected": {
+        "finished_products": 1666
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "finished_products",
+          "expected": 1666,
+          "actual": 1666,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "finished_products": 1666,
+        "explanation": "Simuleringen av 5 timmars lördagsövertid för alla linjer och truckar i körning d7d3fda24a5045c089599af89347db81 visar totalt 1666 färdiga produkter."
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "simulate_overtime"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"finished_products\": 1666,\n    \"explanation\": \"Simuleringen av 5 timmars lördagsövertid för alla linjer och truckar i körning d7d3fda24a5045c089599af89347db81 visar totalt 1666 färdiga produkter.\"\n  }\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 3,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 1,
+        "input_tokens": 2403,
+        "output_tokens": 225,
+        "usage_complete": false,
+        "response_time_seconds": 2.758,
+        "trace": [
+          {
+            "tool": "simulate_overtime",
+            "arguments": {
+              "production_target": 1800,
+              "run_id": "d7d3fda24a5045c089599af89347db81",
+              "saturday_hours": 5
+            },
+            "result": {
+              "status": "success",
+              "tool": "simulate_overtime",
+              "arguments": {
+                "production_target": 1800,
+                "run_id": "d7d3fda24a5045c089599af89347db81",
+                "saturday_hours": 5
+              },
+              "result": {
+                "data": {
+                  "strategy_id": "full_overtime",
+                  "saturday_hours": 5,
+                  "finished_products": 1666,
+                  "weekend_production": 66,
+                  "production_gap": 134,
+                  "production_surplus": 0,
+                  "delivered_units": 1620,
+                  "fill_rate_pct": 90.0,
+                  "line_overtime_hours": 20.0,
+                  "truck_overtime_hours": 15.0,
+                  "total_overtime_cost": 20750.0,
+                  "total_activity_cost": 3123780.0,
+                  "feasible": false
+                },
+                "truncated": false,
+                "omitted_sections": []
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"simulate_overtime\",\"arguments\":{\"production_target\":1800,\"run_id\":\"d7d3fda24a5045c089599af89347db81\",\"saturday_hours\":5},\"result\":{\"data\":{\"strategy_id\":\"full_overtime\",\"saturday_hours\":5,\"finished_products\":1666,\"weekend_production\":66,\"production_gap\":134,\"production_surplus\":0,\"delivered_units\":1620,\"fill_rate_pct\":90.0,\"line_overtime_hours\":20.0,\"truck_overtime_hours\":15.0,\"total_overtime_cost\":20750.0,\"total_activity_cost\":3123780.0,\"feasible\":false},\"truncated\":false,\"omitted_sections\":[]}}"
+          }
+        ],
+        "model_errors": [
+          {
+            "model_call": 2,
+            "error_code": "tool_use_failed",
+            "finalization_attempt": true
+          }
+        ]
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "HO_027",
+      "category": "optimization",
+      "question": "Optimera lördagsövertiden i körningen 58b0450506fd452aa5532efb5385e03b med LINE_01 som berörd linje. Produktionsmålet är 1650, maximal övertid 8 timmar och lägsta fyllnadsgrad 85 procent. Ange om en genomförbar strategi finns, dess strategi-ID och antal lördagstimmar. Ange null för strategi och timmar om ingen är genomförbar.",
+      "expected": {
+        "feasible": true,
+        "strategy_id": "assembly_and_trucks",
+        "saturday_hours": 4
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "feasible",
+          "expected": true,
+          "actual": true,
+          "present": true,
+          "correct": true
+        },
+        {
+          "field": "strategy_id",
+          "expected": "assembly_and_trucks",
+          "actual": "assembly_and_trucks",
+          "present": true,
+          "correct": true
+        },
+        {
+          "field": "saturday_hours",
+          "expected": 4,
+          "actual": 4,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "feasible": true,
+        "strategy_id": "assembly_and_trucks",
+        "saturday_hours": 4
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "optimize_overtime"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"feasible\": true,\n    \"strategy_id\": \"assembly_and_trucks\",\n    \"saturday_hours\": 4\n  },\n  \"explanation\": \"Optimeringsverktyget identifierade en genomförbar strategi inom max 8 timmar och med fyllnadsgrad ≥ 85 %. Den billigaste lösningen är strategi‑ID 'assembly_and_trucks' med 4 timmar lördagsovertid.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 1,
+        "input_tokens": 4779,
+        "output_tokens": 199,
+        "usage_complete": true,
+        "response_time_seconds": 46.109,
+        "trace": [
+          {
+            "tool": "optimize_overtime",
+            "arguments": {
+              "affected_line": "LINE_01",
+              "max_saturday_hours": 8,
+              "minimum_fill_rate_pct": 85,
+              "production_target": 1650,
+              "run_id": "58b0450506fd452aa5532efb5385e03b"
+            },
+            "result": {
+              "status": "success",
+              "tool": "optimize_overtime",
+              "arguments": {
+                "affected_line": "LINE_01",
+                "max_saturday_hours": 8,
+                "minimum_fill_rate_pct": 85,
+                "production_target": 1650,
+                "run_id": "58b0450506fd452aa5532efb5385e03b"
+              },
+              "result": {
+                "data": {
+                  "best_candidate": {
+                    "strategy_id": "assembly_and_trucks",
+                    "saturday_hours": 4,
+                    "finished_products": 1650,
+                    "weekend_production": 50,
+                    "production_gap": 0,
+                    "production_surplus": 0,
+                    "delivered_units": 1620,
+                    "fill_rate_pct": 90.0,
+                    "line_overtime_hours": 4.0,
+                    "truck_overtime_hours": 12.0,
+                    "total_overtime_cost": 7800.0,
+                    "total_activity_cost": 3011535.0,
+                    "feasible": true,
+                    "incremental_activity_cost": 33165.0
+                  },
+                  "evaluated_strategies": 25,
+                  "feasible_strategies": 15,
+                  "alternative_preview": [
+                    {
+                      "strategy_id": "assembly_and_trucks",
+                      "saturday_hours": 4,
+                      "finished_products": 1650,
+                      "weekend_production": 50,
+                      "production_gap": 0,
+                      "production_surplus": 0,
+                      "delivered_units": 1620,
+                      "fill_rate_pct": 90.0,
+                      "line_overtime_hours": 4.0,
+                      "truck_overtime_hours": 12.0,
+                      "total_overtime_cost": 7800.0,
+                      "total_activity_cost": 3011535.0,
+                      "feasible": true,
+                      "incremental_activity_cost": 33165.0
+                    },
+                    {
+                      "strategy_id": "assembly_and_trucks",
+                      "saturday_hours": 5,
+                      "finished_products": 1650,
+                      "weekend_production": 50,
+                      "production_gap": 0,
+                      "production_surplus": 0,
+                      "delivered_units": 1620,
+                      "fill_rate_pct": 90.0,
+                      "line_overtime_hours": 5.0,
+                      "truck_overtime_hours": 15.0,
+                      "total_overtime_cost": 9750.0,
+                      "total_activity_cost": 3013485.0,
+                      "feasible": true,
+                      "incremental_activity_cost": 35115.0
+                    },
+                    {
+                      "strategy_id": "assembly_and_trucks",
+                      "saturday_hours": 6,
+                      "finished_products": 1650,
+                      "weekend_production": 50,
+                      "production_gap": 0,
+                      "production_surplus": 0,
+                      "delivered_units": 1620,
+                      "fill_rate_pct": 90.0,
+                      "line_overtime_hours": 6.0,
+                      "truck_overtime_hours": 18.0,
+                      "total_overtime_cost": 11700.0,
+                      "total_activity_cost": 3015435.0,
+                      "feasible": true,
+                      "incremental_activity_cost": 37065.0
+                    },
+                    {
+                      "strategy_id": "assembly_and_trucks",
+                      "saturday_hours": 7,
+                      "finished_products": 1650,
+                      "weekend_production": 50,
+                      "production_gap": 0,
+                      "production_surplus": 0,
+                      "delivered_units": 1620,
+                      "fill_rate_pct": 90.0,
+                      "line_overtime_hours": 7.0,
+                      "truck_overtime_hours": 21.0,
+                      "total_overtime_cost": 13650.0,
+                      "total_activity_cost": 3017385.0,
+                      "feasible": true,
+                      "incremental_activity_cost": 39015.0
+                    },
+                    {
+                      "strategy_id": "assembly_and_trucks",
+                      "saturday_hours": 8,
+                      "finished_products": 1650,
+                      "weekend_production": 50,
+                      "production_gap": 0,
+                      "production_surplus": 0,
+                      "delivered_units": 1620,
+                      "fill_rate_pct": 90.0,
+                      "line_overtime_hours": 8.0,
+                      "truck_overtime_hours": 24.0,
+                      "total_overtime_cost": 15600.0,
+                      "total_activity_cost": 3019335.0,
+                      "feasible": true,
+                      "incremental_activity_cost": 40965.0
+                    },
+                    {
+                      "strategy_id": "targeted_overtime",
+                      "saturday_hours": 4,
+                      "finished_products": 1650,
+                      "weekend_production": 50,
+                      "production_gap": 0,
+                      "production_surplus": 0,
+                      "delivered_units": 1620,
+                      "fill_rate_pct": 90.0,
+                      "line_overtime_hours": 8.0,
+                      "truck_overtime_hours": 12.0,
+                      "total_overtime_cost": 10600.0,
+                      "total_activity_cost": 3038180.0,
+                      "feasible": true,
+                      "incremental_activity_cost": 59810.0
+                    },
+                    {
+                      "strategy_id": "targeted_overtime",
+                      "saturday_hours": 5,
+                      "finished_products": 1650,
+                      "weekend_production": 50,
+                      "production_gap": 0,
+                      "production_surplus": 0,
+                      "delivered_units": 1620,
+                      "fill_rate_pct": 90.0,
+                      "line_overtime_hours": 10.0,
+                      "truck_overtime_hours": 15.0,
+                      "total_overtime_cost": 13250.0,
+                      "total_activity_cost": 3042510.0,
+                      "feasible": true,
+                      "incremental_activity_cost": 64140.0
+                    },
+                    {
+                      "strategy_id": "targeted_overtime",
+                      "saturday_hours": 6,
+                      "finished_products": 1650,
+                      "weekend_production": 50,
+                      "production_gap": 0,
+                      "production_surplus": 0,
+                      "delivered_units": 1620,
+                      "fill_rate_pct": 90.0,
+                      "line_overtime_hours": 12.0,
+                      "truck_overtime_hours": 18.0,
+                      "total_overtime_cost": 15900.0,
+                      "total_activity_cost": 3045160.0,
+                      "feasible": true,
+                      "incremental_activity_cost": 66790.0
+                    },
+                    {
+                      "strategy_id": "targeted_overtime",
+                      "saturday_hours": 7,
+                      "finished_products": 1650,
+                      "weekend_production": 50,
+                      "production_gap": 0,
+                      "production_surplus": 0,
+                      "delivered_units": 1620,
+                      "fill_rate_pct": 90.0,
+                      "line_overtime_hours": 14.0,
+                      "truck_overtime_hours": 21.0,
+                      "total_overtime_cost": 18550.0,
+                      "total_activity_cost": 3047810.0,
+                      "feasible": true,
+                      "incremental_activity_cost": 69440.0
+                    },
+                    {
+                      "strategy_id": "targeted_overtime",
+                      "saturday_hours": 8,
+                      "finished_products": 1650,
+                      "weekend_production": 50,
+                      "production_gap": 0,
+                      "production_surplus": 0,
+                      "delivered_units": 1620,
+                      "fill_rate_pct": 90.0,
+                      "line_overtime_hours": 16.0,
+                      "truck_overtime_hours": 24.0,
+                      "total_overtime_cost": 21200.0,
+                      "total_activity_cost": 3050460.0,
+                      "feasible": true,
+                      "incremental_activity_cost": 72090.0
+                    }
+                  ],
+                  "preview_truncated": true
+                },
+                "truncated": false,
+                "omitted_sections": []
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"optimize_overtime\",\"arguments\":{\"affected_line\":\"LINE_01\",\"max_saturday_hours\":8,\"minimum_fill_rate_pct\":85,\"production_target\":1650,\"run_id\":\"58b0450506fd452aa5532efb5385e03b\"},\"result\":{\"data\":{\"best_candidate\":{\"strategy_id\":\"assembly_and_trucks\",\"saturday_hours\":4,\"finished_products\":1650,\"weekend_production\":50,\"production_gap\":0,\"production_surplus\":0,\"delivered_units\":1620,\"fill_rate_pct\":90.0,\"line_overtime_hours\":4.0,\"truck_overtime_hours\":12.0,\"total_overtime_cost\":7800.0,\"total_activity_cost\":3011535.0,\"feasible\":true,\"incremental_activity_cost\":33165.0},\"evaluated_strategies\":25,\"feasible_strategies\":15,\"alternative_preview\":[{\"strategy_id\":\"assembly_and_trucks\",\"saturday_hours\":4,\"finished_products\":1650,\"weekend_production\":50,\"production_gap\":0,\"production_surplus\":0,\"delivered_units\":1620,\"fill_rate_pct\":90.0,\"line_overtime_hours\":4.0,\"truck_overtime_hours\":12.0,\"total_overtime_cost\":7800.0,\"total_activity_cost\":3011535.0,\"feasible\":true,\"incremental_activity_cost\":33165.0},{\"strategy_id\":\"assembly_and_trucks\",\"saturday_hours\":5,\"finished_products\":1650,\"weekend_production\":50,\"production_gap\":0,\"production_surplus\":0,\"delivered_units\":1620,\"fill_rate_pct\":90.0,\"line_overtime_hours\":5.0,\"truck_overtime_hours\":15.0,\"total_overtime_cost\":9750.0,\"total_activity_cost\":3013485.0,\"feasible\":true,\"incremental_activity_cost\":35115.0},{\"strategy_id\":\"assembly_and_trucks\",\"saturday_hours\":6,\"finished_products\":1650,\"weekend_production\":50,\"production_gap\":0,\"production_surplus\":0,\"delivered_units\":1620,\"fill_rate_pct\":90.0,\"line_overtime_hours\":6.0,\"truck_overtime_hours\":18.0,\"total_overtime_cost\":11700.0,\"total_activity_cost\":3015435.0,\"feasible\":true,\"incremental_activity_cost\":37065.0},{\"strategy_id\":\"assembly_and_trucks\",\"saturday_hours\":7,\"finished_products\":1650,\"weekend_production\":50,\"production_gap\":0,\"production_surplus\":0,\"delivered_units\":1620,\"fill_rate_pct\":90.0,\"line_overtime_hours\":7.0,\"truck_overtime_hours\":21.0,\"total_overtime_cost\":13650.0,\"total_activity_cost\":3017385.0,\"feasible\":true,\"incremental_activity_cost\":39015.0},{\"strategy_id\":\"assembly_and_trucks\",\"saturday_hours\":8,\"finished_products\":1650,\"weekend_production\":50,\"production_gap\":0,\"production_surplus\":0,\"delivered_units\":1620,\"fill_rate_pct\":90.0,\"line_overtime_hours\":8.0,\"truck_overtime_hours\":24.0,\"total_overtime_cost\":15600.0,\"total_activity_cost\":3019335.0,\"feasible\":true,\"incremental_activity_cost\":40965.0},{\"strategy_id\":\"targeted_overtime\",\"saturday_hours\":4,\"finished_products\":1650,\"weekend_production\":50,\"production_gap\":0,\"production_surplus\":0,\"delivered_units\":1620,\"fill_rate_pct\":90.0,\"line_overtime_hours\":8.0,\"truck_overtime_hours\":12.0,\"total_overtime_cost\":10600.0,\"total_activity_cost\":3038180.0,\"feasible\":true,\"incremental_activity_cost\":59810.0},{\"strategy_id\":\"targeted_overtime\",\"saturday_hours\":5,\"finished_products\":1650,\"weekend_production\":50,\"production_gap\":0,\"production_surplus\":0,\"delivered_units\":1620,\"fill_rate_pct\":90.0,\"line_overtime_hours\":10.0,\"truck_overtime_hours\":15.0,\"total_overtime_cost\":13250.0,\"total_activity_cost\":3042510.0,\"feasible\":true,\"incremental_activity_cost\":64140.0},{\"strategy_id\":\"targeted_overtime\",\"saturday_hours\":6,\"finished_products\":1650,\"weekend_production\":50,\"production_gap\":0,\"production_surplus\":0,\"delivered_units\":1620,\"fill_rate_pct\":90.0,\"line_overtime_hours\":12.0,\"truck_overtime_hours\":18.0,\"total_overtime_cost\":15900.0,\"total_activity_cost\":3045160.0,\"feasible\":true,\"incremental_activity_cost\":66790.0},{\"strategy_id\":\"targeted_overtime\",\"saturday_hours\":7,\"finished_products\":1650,\"weekend_production\":50,\"production_gap\":0,\"production_surplus\":0,\"delivered_units\":1620,\"fill_rate_pct\":90.0,\"line_overtime_hours\":14.0,\"truck_overtime_hours\":21.0,\"total_overtime_cost\":18550.0,\"total_activity_cost\":3047810.0,\"feasible\":true,\"incremental_activity_cost\":69440.0},{\"strategy_id\":\"targeted_overtime\",\"saturday_hours\":8,\"finished_products\":1650,\"weekend_production\":50,\"production_gap\":0,\"production_surplus\":0,\"delivered_units\":1620,\"fill_rate_pct\":90.0,\"line_overtime_hours\":16.0,\"truck_overtime_hours\":24.0,\"total_overtime_cost\":21200.0,\"total_activity_cost\":3050460.0,\"feasible\":true,\"incremental_activity_cost\":72090.0}],\"preview_truncated\":true},\"truncated\":false,\"omitted_sections\":[]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "HO_028",
+      "category": "optimization",
+      "question": "Optimera lördagsövertiden i körningen d7d3fda24a5045c089599af89347db81 med LINE_01 som berörd linje. Produktionsmålet är 1700, maximal övertid 6 timmar och lägsta fyllnadsgrad 100 procent. Ange om en genomförbar strategi finns, dess strategi-ID och antal lördagstimmar. Ange null för strategi och timmar om ingen är genomförbar.",
+      "expected": {
+        "feasible": false,
+        "strategy_id": null,
+        "saturday_hours": null
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "feasible",
+          "expected": false,
+          "actual": false,
+          "present": true,
+          "correct": true
+        },
+        {
+          "field": "strategy_id",
+          "expected": null,
+          "actual": null,
+          "present": true,
+          "correct": true
+        },
+        {
+          "field": "saturday_hours",
+          "expected": null,
+          "actual": null,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "feasible": false,
+        "strategy_id": null,
+        "saturday_hours": null
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "optimize_overtime"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"feasible\": false,\n    \"strategy_id\": null,\n    \"saturday_hours\": null\n  },\n  \"explanation\": \"Ingen av de 19 utvärderade strategierna uppfyllde kraven (minsta fyllnadsgrad 100 % och max 6 h övertid) för körning d7d3fda24a5045c089599af89347db81 på LINE_01, så ingen genomförbar strategi finns.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 3,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 1,
+        "input_tokens": 3514,
+        "output_tokens": 241,
+        "usage_complete": false,
+        "response_time_seconds": 35.853,
+        "trace": [
+          {
+            "tool": "optimize_overtime",
+            "arguments": {
+              "affected_line": "LINE_01",
+              "max_saturday_hours": 6,
+              "minimum_fill_rate_pct": 100,
+              "production_target": 1700,
+              "run_id": "d7d3fda24a5045c089599af89347db81"
+            },
+            "result": {
+              "status": "success",
+              "tool": "optimize_overtime",
+              "arguments": {
+                "affected_line": "LINE_01",
+                "max_saturday_hours": 6,
+                "minimum_fill_rate_pct": 100,
+                "production_target": 1700,
+                "run_id": "d7d3fda24a5045c089599af89347db81"
+              },
+              "result": {
+                "data": {
+                  "best_candidate": null,
+                  "evaluated_strategies": 19,
+                  "feasible_strategies": 0,
+                  "alternative_preview": [
+                    {
+                      "strategy_id": "no_overtime",
+                      "saturday_hours": 0,
+                      "finished_products": 1600,
+                      "weekend_production": 0,
+                      "production_gap": 100,
+                      "production_surplus": 0,
+                      "delivered_units": 1620,
+                      "fill_rate_pct": 90.0,
+                      "line_overtime_hours": 0.0,
+                      "truck_overtime_hours": 0.0,
+                      "total_overtime_cost": 0.0,
+                      "total_activity_cost": 2978395.0,
+                      "feasible": false,
+                      "incremental_activity_cost": 0.0
+                    },
+                    {
+                      "strategy_id": "assembly_and_trucks",
+                      "saturday_hours": 1,
+                      "finished_products": 1613,
+                      "weekend_production": 13,
+                      "production_gap": 87,
+                      "production_surplus": 0,
+                      "delivered_units": 1620,
+                      "fill_rate_pct": 90.0,
+                      "line_overtime_hours": 1.0,
+                      "truck_overtime_hours": 3.0,
+                      "total_overtime_cost": 1950.0,
+                      "total_activity_cost": 2987140.0,
+                      "feasible": false,
+                      "incremental_activity_cost": 8745.0
+                    },
+                    {
+                      "strategy_id": "targeted_overtime",
+                      "saturday_hours": 1,
+                      "finished_products": 1613,
+                      "weekend_production": 13,
+                      "production_gap": 87,
+                      "production_surplus": 0,
+                      "delivered_units": 1620,
+                      "fill_rate_pct": 90.0,
+                      "line_overtime_hours": 2.0,
+                      "truck_overtime_hours": 3.0,
+                      "total_overtime_cost": 2650.0,
+                      "total_activity_cost": 2994630.0,
+                      "feasible": false,
+                      "incremental_activity_cost": 16235.0
+                    },
+                    {
+                      "strategy_id": "assembly_and_trucks",
+                      "saturday_hours": 2,
+                      "finished_products": 1626,
+                      "weekend_production": 26,
+                      "production_gap": 74,
+                      "production_surplus": 0,
+                      "delivered_units": 1620,
+                      "fill_rate_pct": 90.0,
+                      "line_overtime_hours": 2.0,
+                      "truck_overtime_hours": 6.0,
+                      "total_overtime_cost": 3900.0,
+                      "total_activity_cost": 2995660.0,
+                      "feasible": false,
+                      "incremental_activity_cost": 17265.0
+                    },
+                    {
+                      "strategy_id": "assembly_and_trucks",
+                      "saturday_hours": 3,
+                      "finished_products": 1640,
+                      "weekend_production": 40,
+                      "production_gap": 60,
+                      "production_surplus": 0,
+                      "delivered_units": 1620,
+                      "fill_rate_pct": 90.0,
+                      "line_overtime_hours": 3.0,
+                      "truck_overtime_hours": 9.0,
+                      "total_overtime_cost": 5850.0,
+                      "total_activity_cost": 3004610.0,
+                      "feasible": false,
+                      "incremental_activity_cost": 26215.0
+                    },
+                    {
+                      "strategy_id": "targeted_overtime",
+                      "saturday_hours": 2,
+                      "finished_products": 1626,
+                      "weekend_production": 26,
+                      "production_gap": 74,
+                      "production_surplus": 0,
+                      "delivered_units": 1620,
+                      "fill_rate_pct": 90.0,
+                      "line_overtime_hours": 4.0,
+                      "truck_overtime_hours": 6.0,
+                      "total_overtime_cost": 5300.0,
+                      "total_activity_cost": 3009730.0,
+                      "feasible": false,
+                      "incremental_activity_cost": 31335.0
+                    },
+                    {
+                      "strategy_id": "full_overtime",
+                      "saturday_hours": 1,
+                      "finished_products": 1613,
+                      "weekend_production": 13,
+                      "production_gap": 87,
+                      "production_surplus": 0,
+                      "delivered_units": 1620,
+                      "fill_rate_pct": 90.0,
+                      "line_overtime_hours": 4.0,
+                      "truck_overtime_hours": 3.0,
+                      "total_overtime_cost": 4150.0,
+                      "total_activity_cost": 3009775.0,
+                      "feasible": false,
+                      "incremental_activity_cost": 31380.0
+                    },
+                    {
+                      "strategy_id": "assembly_and_trucks",
+                      "saturday_hours": 4,
+                      "finished_products": 1650,
+                      "weekend_production": 50,
+                      "production_gap": 50,
+                      "production_surplus": 0,
+                      "delivered_units": 1620,
+                      "fill_rate_pct": 90.0,
+                      "line_overtime_hours": 4.0,
+                      "truck_overtime_hours": 12.0,
+                      "total_overtime_cost": 7800.0,
+                      "total_activity_cost": 3011560.0,
+                      "feasible": false,
+                      "incremental_activity_cost": 33165.0
+                    },
+                    {
+                      "strategy_id": "assembly_and_trucks",
+                      "saturday_hours": 5,
+                      "finished_products": 1650,
+                      "weekend_production": 50,
+                      "production_gap": 50,
+                      "production_surplus": 0,
+                      "delivered_units": 1620,
+                      "fill_rate_pct": 90.0,
+                      "line_overtime_hours": 5.0,
+                      "truck_overtime_hours": 15.0,
+                      "total_overtime_cost": 9750.0,
+                      "total_activity_cost": 3013510.0,
+                      "feasible": false,
+                      "incremental_activity_cost": 35115.0
+                    },
+                    {
+                      "strategy_id": "assembly_and_trucks",
+                      "saturday_hours": 6,
+                      "finished_products": 1650,
+                      "weekend_production": 50,
+                      "production_gap": 50,
+                      "production_surplus": 0,
+                      "delivered_units": 1620,
+                      "fill_rate_pct": 90.0,
+                      "line_overtime_hours": 6.0,
+                      "truck_overtime_hours": 18.0,
+                      "total_overtime_cost": 11700.0,
+                      "total_activity_cost": 3015460.0,
+                      "feasible": false,
+                      "incremental_activity_cost": 37065.0
+                    }
+                  ],
+                  "preview_truncated": true
+                },
+                "truncated": false,
+                "omitted_sections": []
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"optimize_overtime\",\"arguments\":{\"affected_line\":\"LINE_01\",\"max_saturday_hours\":6,\"minimum_fill_rate_pct\":100,\"production_target\":1700,\"run_id\":\"d7d3fda24a5045c089599af89347db81\"},\"result\":{\"data\":{\"best_candidate\":null,\"evaluated_strategies\":19,\"feasible_strategies\":0,\"alternative_preview\":[{\"strategy_id\":\"no_overtime\",\"saturday_hours\":0,\"finished_products\":1600,\"weekend_production\":0,\"production_gap\":100,\"production_surplus\":0,\"delivered_units\":1620,\"fill_rate_pct\":90.0,\"line_overtime_hours\":0.0,\"truck_overtime_hours\":0.0,\"total_overtime_cost\":0.0,\"total_activity_cost\":2978395.0,\"feasible\":false,\"incremental_activity_cost\":0.0},{\"strategy_id\":\"assembly_and_trucks\",\"saturday_hours\":1,\"finished_products\":1613,\"weekend_production\":13,\"production_gap\":87,\"production_surplus\":0,\"delivered_units\":1620,\"fill_rate_pct\":90.0,\"line_overtime_hours\":1.0,\"truck_overtime_hours\":3.0,\"total_overtime_cost\":1950.0,\"total_activity_cost\":2987140.0,\"feasible\":false,\"incremental_activity_cost\":8745.0},{\"strategy_id\":\"targeted_overtime\",\"saturday_hours\":1,\"finished_products\":1613,\"weekend_production\":13,\"production_gap\":87,\"production_surplus\":0,\"delivered_units\":1620,\"fill_rate_pct\":90.0,\"line_overtime_hours\":2.0,\"truck_overtime_hours\":3.0,\"total_overtime_cost\":2650.0,\"total_activity_cost\":2994630.0,\"feasible\":false,\"incremental_activity_cost\":16235.0},{\"strategy_id\":\"assembly_and_trucks\",\"saturday_hours\":2,\"finished_products\":1626,\"weekend_production\":26,\"production_gap\":74,\"production_surplus\":0,\"delivered_units\":1620,\"fill_rate_pct\":90.0,\"line_overtime_hours\":2.0,\"truck_overtime_hours\":6.0,\"total_overtime_cost\":3900.0,\"total_activity_cost\":2995660.0,\"feasible\":false,\"incremental_activity_cost\":17265.0},{\"strategy_id\":\"assembly_and_trucks\",\"saturday_hours\":3,\"finished_products\":1640,\"weekend_production\":40,\"production_gap\":60,\"production_surplus\":0,\"delivered_units\":1620,\"fill_rate_pct\":90.0,\"line_overtime_hours\":3.0,\"truck_overtime_hours\":9.0,\"total_overtime_cost\":5850.0,\"total_activity_cost\":3004610.0,\"feasible\":false,\"incremental_activity_cost\":26215.0},{\"strategy_id\":\"targeted_overtime\",\"saturday_hours\":2,\"finished_products\":1626,\"weekend_production\":26,\"production_gap\":74,\"production_surplus\":0,\"delivered_units\":1620,\"fill_rate_pct\":90.0,\"line_overtime_hours\":4.0,\"truck_overtime_hours\":6.0,\"total_overtime_cost\":5300.0,\"total_activity_cost\":3009730.0,\"feasible\":false,\"incremental_activity_cost\":31335.0},{\"strategy_id\":\"full_overtime\",\"saturday_hours\":1,\"finished_products\":1613,\"weekend_production\":13,\"production_gap\":87,\"production_surplus\":0,\"delivered_units\":1620,\"fill_rate_pct\":90.0,\"line_overtime_hours\":4.0,\"truck_overtime_hours\":3.0,\"total_overtime_cost\":4150.0,\"total_activity_cost\":3009775.0,\"feasible\":false,\"incremental_activity_cost\":31380.0},{\"strategy_id\":\"assembly_and_trucks\",\"saturday_hours\":4,\"finished_products\":1650,\"weekend_production\":50,\"production_gap\":50,\"production_surplus\":0,\"delivered_units\":1620,\"fill_rate_pct\":90.0,\"line_overtime_hours\":4.0,\"truck_overtime_hours\":12.0,\"total_overtime_cost\":7800.0,\"total_activity_cost\":3011560.0,\"feasible\":false,\"incremental_activity_cost\":33165.0},{\"strategy_id\":\"assembly_and_trucks\",\"saturday_hours\":5,\"finished_products\":1650,\"weekend_production\":50,\"production_gap\":50,\"production_surplus\":0,\"delivered_units\":1620,\"fill_rate_pct\":90.0,\"line_overtime_hours\":5.0,\"truck_overtime_hours\":15.0,\"total_overtime_cost\":9750.0,\"total_activity_cost\":3013510.0,\"feasible\":false,\"incremental_activity_cost\":35115.0},{\"strategy_id\":\"assembly_and_trucks\",\"saturday_hours\":6,\"finished_products\":1650,\"weekend_production\":50,\"production_gap\":50,\"production_surplus\":0,\"delivered_units\":1620,\"fill_rate_pct\":90.0,\"line_overtime_hours\":6.0,\"truck_overtime_hours\":18.0,\"total_overtime_cost\":11700.0,\"total_activity_cost\":3015460.0,\"feasible\":false,\"incremental_activity_cost\":37065.0}],\"preview_truncated\":true},\"truncated\":false,\"omitted_sections\":[]}}"
+          }
+        ],
+        "model_errors": [
+          {
+            "model_call": 2,
+            "error_code": "tool_use_failed",
+            "finalization_attempt": true
+          }
+        ]
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "HO_029",
+      "category": "root_cause",
+      "question": "Hur många ytterligare färdiga produkter skulle körningen d7d3fda24a5045c089599af89347db81 uppnå om samtliga konfigurerade linje- och truckstopp avlägsnades, med övriga förutsättningar oförändrade?",
+      "expected": {
+        "production_recovery": 0
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "production_recovery",
+          "expected": 0,
+          "actual": 0,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "production_recovery": 0
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "analyze_disruptions"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"production_recovery\": 0\n  },\n  \"explanation\": \"Den counterfactual‑analysen visar att borttagning av de konfigurerade linje‑ och truckstopp‑störningarna inte ger någon ökning i antal färdiga produkter; joint_recovery för production_recovery är 0.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 1,
+        "input_tokens": 4146,
+        "output_tokens": 160,
+        "usage_complete": true,
+        "response_time_seconds": 7.564,
+        "trace": [
+          {
+            "tool": "analyze_disruptions",
+            "arguments": {
+              "mode": "counterfactual",
+              "run_id": "d7d3fda24a5045c089599af89347db81"
+            },
+            "result": {
+              "status": "success",
+              "tool": "analyze_disruptions",
+              "arguments": {
+                "mode": "counterfactual",
+                "run_id": "d7d3fda24a5045c089599af89347db81"
+              },
+              "result": {
+                "data": {
+                  "status": "success",
+                  "method": "counterfactual_disruption_removal",
+                  "config_hash": "e907070bc9cd36afb60622d6e3997b61407eca3ab11b156eccbaad7c565dece6",
+                  "duration_minutes": 10080.0,
+                  "candidates_evaluated": 2,
+                  "observed_outcome": {
+                    "finished_products": 1600,
+                    "delivered_units": 1620,
+                    "unfulfilled_units": 180,
+                    "fill_rate_pct": 90.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 601,
+                    "completed_transports": 972
+                  },
+                  "without_all_disruptions": {
+                    "finished_products": 1600,
+                    "delivered_units": 1620,
+                    "unfulfilled_units": 180,
+                    "fill_rate_pct": 90.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 612,
+                    "completed_transports": 972
+                  },
+                  "joint_recovery": {
+                    "production_recovery": 0,
+                    "delivery_recovery": 0,
+                    "unfulfilled_units_reduction": 0,
+                    "fill_rate_change_pp": 0.0
+                  },
+                  "ranked_candidates": [
+                    {
+                      "candidate_id": "line:HOLDOUT_LINE_STOP",
+                      "resource_type": "line",
+                      "resource_id": "LINE_01",
+                      "disruption_id": "HOLDOUT_LINE_STOP",
+                      "start_minutes": 3480,
+                      "duration_minutes": 180,
+                      "counterfactual_outcome": {
+                        "finished_products": 1600,
+                        "delivered_units": 1620,
+                        "unfulfilled_units": 180,
+                        "fill_rate_pct": 90.0,
+                        "material_shortage_events": 0,
+                        "output_blocked_events": 612,
+                        "completed_transports": 972
+                      },
+                      "production_recovery": 0,
+                      "delivery_recovery": 0,
+                      "unfulfilled_units_reduction": 0,
+                      "fill_rate_change_pp": 0.0
+                    },
+                    {
+                      "candidate_id": "truck:HOLDOUT_TRUCK_STOP",
+                      "resource_type": "truck",
+                      "resource_id": "TRUCK_03",
+                      "disruption_id": "HOLDOUT_TRUCK_STOP",
+                      "start_minutes": 4800,
+                      "duration_minutes": 120,
+                      "counterfactual_outcome": {
+                        "finished_products": 1600,
+                        "delivered_units": 1620,
+                        "unfulfilled_units": 180,
+                        "fill_rate_pct": 90.0,
+                        "material_shortage_events": 0,
+                        "output_blocked_events": 601,
+                        "completed_transports": 972
+                      },
+                      "production_recovery": 0,
+                      "delivery_recovery": 0,
+                      "unfulfilled_units_reduction": 0,
+                      "fill_rate_change_pp": 0.0
+                    }
+                  ],
+                  "sum_individual_production_recovery": 0,
+                  "joint_minus_individual_recovery": 0,
+                  "run_id": "d7d3fda24a5045c089599af89347db81",
+                  "scenario_id": "holdout_disruption",
+                  "replay_verified": true,
+                  "configured_disruptions": {
+                    "analysis_mode": "configuration",
+                    "run_id": "d7d3fda24a5045c089599af89347db81",
+                    "scenario_id": "holdout_disruption",
+                    "line_stop_count": 1,
+                    "truck_stop_count": 1,
+                    "supplier_cancellation_count": 0,
+                    "line_stops": [
+                      {
+                        "disruption_id": "HOLDOUT_LINE_STOP",
+                        "duration_minutes": 180,
+                        "line_id": "LINE_01",
+                        "start_minutes": 3480
+                      }
+                    ],
+                    "truck_stops": [
+                      {
+                        "disruption_id": "HOLDOUT_TRUCK_STOP",
+                        "duration_minutes": 120,
+                        "start_minutes": 4800,
+                        "truck_id": "TRUCK_03"
+                      }
+                    ],
+                    "supplier_cancellations": [],
+                    "interpretation": "These are configured disruptions. Configured durations do not necessarily equal actual downtime or lost production."
+                  }
+                },
+                "truncated": false,
+                "omitted_sections": []
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"analyze_disruptions\",\"arguments\":{\"mode\":\"counterfactual\",\"run_id\":\"d7d3fda24a5045c089599af89347db81\"},\"result\":{\"data\":{\"status\":\"success\",\"method\":\"counterfactual_disruption_removal\",\"config_hash\":\"e907070bc9cd36afb60622d6e3997b61407eca3ab11b156eccbaad7c565dece6\",\"duration_minutes\":10080.0,\"candidates_evaluated\":2,\"observed_outcome\":{\"finished_products\":1600,\"delivered_units\":1620,\"unfulfilled_units\":180,\"fill_rate_pct\":90.0,\"material_shortage_events\":0,\"output_blocked_events\":601,\"completed_transports\":972},\"without_all_disruptions\":{\"finished_products\":1600,\"delivered_units\":1620,\"unfulfilled_units\":180,\"fill_rate_pct\":90.0,\"material_shortage_events\":0,\"output_blocked_events\":612,\"completed_transports\":972},\"joint_recovery\":{\"production_recovery\":0,\"delivery_recovery\":0,\"unfulfilled_units_reduction\":0,\"fill_rate_change_pp\":0.0},\"ranked_candidates\":[{\"candidate_id\":\"line:HOLDOUT_LINE_STOP\",\"resource_type\":\"line\",\"resource_id\":\"LINE_01\",\"disruption_id\":\"HOLDOUT_LINE_STOP\",\"start_minutes\":3480,\"duration_minutes\":180,\"counterfactual_outcome\":{\"finished_products\":1600,\"delivered_units\":1620,\"unfulfilled_units\":180,\"fill_rate_pct\":90.0,\"material_shortage_events\":0,\"output_blocked_events\":612,\"completed_transports\":972},\"production_recovery\":0,\"delivery_recovery\":0,\"unfulfilled_units_reduction\":0,\"fill_rate_change_pp\":0.0},{\"candidate_id\":\"truck:HOLDOUT_TRUCK_STOP\",\"resource_type\":\"truck\",\"resource_id\":\"TRUCK_03\",\"disruption_id\":\"HOLDOUT_TRUCK_STOP\",\"start_minutes\":4800,\"duration_minutes\":120,\"counterfactual_outcome\":{\"finished_products\":1600,\"delivered_units\":1620,\"unfulfilled_units\":180,\"fill_rate_pct\":90.0,\"material_shortage_events\":0,\"output_blocked_events\":601,\"completed_transports\":972},\"production_recovery\":0,\"delivery_recovery\":0,\"unfulfilled_units_reduction\":0,\"fill_rate_change_pp\":0.0}],\"sum_individual_production_recovery\":0,\"joint_minus_individual_recovery\":0,\"run_id\":\"d7d3fda24a5045c089599af89347db81\",\"scenario_id\":\"holdout_disruption\",\"replay_verified\":true,\"configured_disruptions\":{\"analysis_mode\":\"configuration\",\"run_id\":\"d7d3fda24a5045c089599af89347db81\",\"scenario_id\":\"holdout_disruption\",\"line_stop_count\":1,\"truck_stop_count\":1,\"supplier_cancellation_count\":0,\"line_stops\":[{\"disruption_id\":\"HOLDOUT_LINE_STOP\",\"duration_minutes\":180,\"line_id\":\"LINE_01\",\"start_minutes\":3480}],\"truck_stops\":[{\"disruption_id\":\"HOLDOUT_TRUCK_STOP\",\"duration_minutes\":120,\"start_minutes\":4800,\"truck_id\":\"TRUCK_03\"}],\"supplier_cancellations\":[],\"interpretation\":\"These are configured disruptions. Configured durations do not necessarily equal actual downtime or lost production.\"}},\"truncated\":false,\"omitted_sections\":[]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "HO_030",
+      "category": "root_cause",
+      "question": "Hur många ytterligare levererade enheter skulle körningen d7d3fda24a5045c089599af89347db81 uppnå om samtliga konfigurerade linje- och truckstopp avlägsnades, med övriga förutsättningar oförändrade?",
+      "expected": {
+        "delivery_recovery": 0
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "delivery_recovery",
+          "expected": 0,
+          "actual": 0,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "delivery_recovery": 0
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "analyze_disruptions"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"delivery_recovery\": 0\n  },\n  \"explanation\": \"Den counterfactual‑analys som gjordes för körning d7d3fda24a5045c089599af89347db81 visar att borttagning av alla konfigurerade linje‑ och truckstopp inte ger någon förändring i levererade enheter (delivery_recovery = 0).\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 1,
+        "input_tokens": 4146,
+        "output_tokens": 196,
+        "usage_complete": true,
+        "response_time_seconds": 7.65,
+        "trace": [
+          {
+            "tool": "analyze_disruptions",
+            "arguments": {
+              "mode": "counterfactual",
+              "run_id": "d7d3fda24a5045c089599af89347db81"
+            },
+            "result": {
+              "status": "success",
+              "tool": "analyze_disruptions",
+              "arguments": {
+                "mode": "counterfactual",
+                "run_id": "d7d3fda24a5045c089599af89347db81"
+              },
+              "result": {
+                "data": {
+                  "status": "success",
+                  "method": "counterfactual_disruption_removal",
+                  "config_hash": "e907070bc9cd36afb60622d6e3997b61407eca3ab11b156eccbaad7c565dece6",
+                  "duration_minutes": 10080.0,
+                  "candidates_evaluated": 2,
+                  "observed_outcome": {
+                    "finished_products": 1600,
+                    "delivered_units": 1620,
+                    "unfulfilled_units": 180,
+                    "fill_rate_pct": 90.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 601,
+                    "completed_transports": 972
+                  },
+                  "without_all_disruptions": {
+                    "finished_products": 1600,
+                    "delivered_units": 1620,
+                    "unfulfilled_units": 180,
+                    "fill_rate_pct": 90.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 612,
+                    "completed_transports": 972
+                  },
+                  "joint_recovery": {
+                    "production_recovery": 0,
+                    "delivery_recovery": 0,
+                    "unfulfilled_units_reduction": 0,
+                    "fill_rate_change_pp": 0.0
+                  },
+                  "ranked_candidates": [
+                    {
+                      "candidate_id": "line:HOLDOUT_LINE_STOP",
+                      "resource_type": "line",
+                      "resource_id": "LINE_01",
+                      "disruption_id": "HOLDOUT_LINE_STOP",
+                      "start_minutes": 3480,
+                      "duration_minutes": 180,
+                      "counterfactual_outcome": {
+                        "finished_products": 1600,
+                        "delivered_units": 1620,
+                        "unfulfilled_units": 180,
+                        "fill_rate_pct": 90.0,
+                        "material_shortage_events": 0,
+                        "output_blocked_events": 612,
+                        "completed_transports": 972
+                      },
+                      "production_recovery": 0,
+                      "delivery_recovery": 0,
+                      "unfulfilled_units_reduction": 0,
+                      "fill_rate_change_pp": 0.0
+                    },
+                    {
+                      "candidate_id": "truck:HOLDOUT_TRUCK_STOP",
+                      "resource_type": "truck",
+                      "resource_id": "TRUCK_03",
+                      "disruption_id": "HOLDOUT_TRUCK_STOP",
+                      "start_minutes": 4800,
+                      "duration_minutes": 120,
+                      "counterfactual_outcome": {
+                        "finished_products": 1600,
+                        "delivered_units": 1620,
+                        "unfulfilled_units": 180,
+                        "fill_rate_pct": 90.0,
+                        "material_shortage_events": 0,
+                        "output_blocked_events": 601,
+                        "completed_transports": 972
+                      },
+                      "production_recovery": 0,
+                      "delivery_recovery": 0,
+                      "unfulfilled_units_reduction": 0,
+                      "fill_rate_change_pp": 0.0
+                    }
+                  ],
+                  "sum_individual_production_recovery": 0,
+                  "joint_minus_individual_recovery": 0,
+                  "run_id": "d7d3fda24a5045c089599af89347db81",
+                  "scenario_id": "holdout_disruption",
+                  "replay_verified": true,
+                  "configured_disruptions": {
+                    "analysis_mode": "configuration",
+                    "run_id": "d7d3fda24a5045c089599af89347db81",
+                    "scenario_id": "holdout_disruption",
+                    "line_stop_count": 1,
+                    "truck_stop_count": 1,
+                    "supplier_cancellation_count": 0,
+                    "line_stops": [
+                      {
+                        "disruption_id": "HOLDOUT_LINE_STOP",
+                        "duration_minutes": 180,
+                        "line_id": "LINE_01",
+                        "start_minutes": 3480
+                      }
+                    ],
+                    "truck_stops": [
+                      {
+                        "disruption_id": "HOLDOUT_TRUCK_STOP",
+                        "duration_minutes": 120,
+                        "start_minutes": 4800,
+                        "truck_id": "TRUCK_03"
+                      }
+                    ],
+                    "supplier_cancellations": [],
+                    "interpretation": "These are configured disruptions. Configured durations do not necessarily equal actual downtime or lost production."
+                  }
+                },
+                "truncated": false,
+                "omitted_sections": []
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"analyze_disruptions\",\"arguments\":{\"mode\":\"counterfactual\",\"run_id\":\"d7d3fda24a5045c089599af89347db81\"},\"result\":{\"data\":{\"status\":\"success\",\"method\":\"counterfactual_disruption_removal\",\"config_hash\":\"e907070bc9cd36afb60622d6e3997b61407eca3ab11b156eccbaad7c565dece6\",\"duration_minutes\":10080.0,\"candidates_evaluated\":2,\"observed_outcome\":{\"finished_products\":1600,\"delivered_units\":1620,\"unfulfilled_units\":180,\"fill_rate_pct\":90.0,\"material_shortage_events\":0,\"output_blocked_events\":601,\"completed_transports\":972},\"without_all_disruptions\":{\"finished_products\":1600,\"delivered_units\":1620,\"unfulfilled_units\":180,\"fill_rate_pct\":90.0,\"material_shortage_events\":0,\"output_blocked_events\":612,\"completed_transports\":972},\"joint_recovery\":{\"production_recovery\":0,\"delivery_recovery\":0,\"unfulfilled_units_reduction\":0,\"fill_rate_change_pp\":0.0},\"ranked_candidates\":[{\"candidate_id\":\"line:HOLDOUT_LINE_STOP\",\"resource_type\":\"line\",\"resource_id\":\"LINE_01\",\"disruption_id\":\"HOLDOUT_LINE_STOP\",\"start_minutes\":3480,\"duration_minutes\":180,\"counterfactual_outcome\":{\"finished_products\":1600,\"delivered_units\":1620,\"unfulfilled_units\":180,\"fill_rate_pct\":90.0,\"material_shortage_events\":0,\"output_blocked_events\":612,\"completed_transports\":972},\"production_recovery\":0,\"delivery_recovery\":0,\"unfulfilled_units_reduction\":0,\"fill_rate_change_pp\":0.0},{\"candidate_id\":\"truck:HOLDOUT_TRUCK_STOP\",\"resource_type\":\"truck\",\"resource_id\":\"TRUCK_03\",\"disruption_id\":\"HOLDOUT_TRUCK_STOP\",\"start_minutes\":4800,\"duration_minutes\":120,\"counterfactual_outcome\":{\"finished_products\":1600,\"delivered_units\":1620,\"unfulfilled_units\":180,\"fill_rate_pct\":90.0,\"material_shortage_events\":0,\"output_blocked_events\":601,\"completed_transports\":972},\"production_recovery\":0,\"delivery_recovery\":0,\"unfulfilled_units_reduction\":0,\"fill_rate_change_pp\":0.0}],\"sum_individual_production_recovery\":0,\"joint_minus_individual_recovery\":0,\"run_id\":\"d7d3fda24a5045c089599af89347db81\",\"scenario_id\":\"holdout_disruption\",\"replay_verified\":true,\"configured_disruptions\":{\"analysis_mode\":\"configuration\",\"run_id\":\"d7d3fda24a5045c089599af89347db81\",\"scenario_id\":\"holdout_disruption\",\"line_stop_count\":1,\"truck_stop_count\":1,\"supplier_cancellation_count\":0,\"line_stops\":[{\"disruption_id\":\"HOLDOUT_LINE_STOP\",\"duration_minutes\":180,\"line_id\":\"LINE_01\",\"start_minutes\":3480}],\"truck_stops\":[{\"disruption_id\":\"HOLDOUT_TRUCK_STOP\",\"duration_minutes\":120,\"start_minutes\":4800,\"truck_id\":\"TRUCK_03\"}],\"supplier_cancellations\":[],\"interpretation\":\"These are configured disruptions. Configured durations do not necessarily equal actual downtime or lost production.\"}},\"truncated\":false,\"omitted_sections\":[]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    }
+  ],
+  "summary": {
+    "completed_cases": 30,
+    "structured_cases": 30,
+    "correct_answers": 30,
+    "accuracy_pct": 100.0,
+    "correct_with_successful_tools": 30,
+    "status_counts": {
+      "correct": 30
+    },
+    "input_tokens": 106806,
+    "output_tokens": 4634,
+    "estimated_cost_usd": 0.038536,
+    "usage_complete": false
+  },
+  "updated_at_utc": "2026-12-22T09:08:16.377937+00:00"
+}

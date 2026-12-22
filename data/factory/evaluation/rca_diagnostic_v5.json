@@ -1,0 +1,402 @@
+{
+  "run_name": "rca_diagnostic_v5",
+  "benchmark_hash": "f76ff01af01bf298598c96a5d64f7ee5d19ca1a572ddbc9fd85470dcd87f44d9",
+  "protocol_hash": "12231a0cd2327d736febb984824bd2906bfa7f0990d44c2c23932da9cb9a24b2",
+  "database_hash": "84db9fa25a1568a9eafcb75c816adef3d77eecd584a98a2b7c9449e6eec41e59",
+  "api_gateway": "openrouter",
+  "provider": "Groq",
+  "model": "openai/gpt-oss-120b",
+  "price_per_million_input_usd": 0.33,
+  "price_per_million_output_usd": 0.71,
+  "price_basis": "Estimated list price without cache discounts",
+  "records": [
+    {
+      "case_id": "AI_088",
+      "category": "root_cause",
+      "question": "Identifiera det konfigurerade produktionsstoppet i 846724cf85d54a768ef93e6b34db7ad1. Ange linjens ID och stoppets längd i minuter.",
+      "expected": {
+        "line_id": "LINE_02",
+        "duration_minutes": 480.0
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "line_id",
+          "expected": "LINE_02",
+          "actual": "LINE_02",
+          "present": true,
+          "correct": true
+        },
+        {
+          "field": "duration_minutes",
+          "expected": 480.0,
+          "actual": 480,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "line_id": "LINE_02",
+        "duration_minutes": 480
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "analyze_disruptions"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"line_id\": \"LINE_02\",\n    \"duration_minutes\": 480\n  },\n  \"explanation\": \"Konfigurationen visar ett stopp för produktionslinje LINE_02 med angiven varaktighet 480 minuter.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 1,
+        "input_tokens": 3553,
+        "output_tokens": 134,
+        "usage_complete": true,
+        "response_time_seconds": 0.84,
+        "trace": [
+          {
+            "tool": "analyze_disruptions",
+            "arguments": {
+              "mode": "configuration",
+              "run_id": "846724cf85d54a768ef93e6b34db7ad1"
+            },
+            "result": {
+              "status": "success",
+              "tool": "analyze_disruptions",
+              "arguments": {
+                "mode": "configuration",
+                "run_id": "846724cf85d54a768ef93e6b34db7ad1"
+              },
+              "result": {
+                "data": {
+                  "analysis_mode": "configuration",
+                  "run_id": "846724cf85d54a768ef93e6b34db7ad1",
+                  "scenario_id": "disruption_test",
+                  "line_stop_count": 1,
+                  "truck_stop_count": 0,
+                  "supplier_cancellation_count": 0,
+                  "line_stops": [
+                    {
+                      "disruption_id": "stopline2",
+                      "duration_minutes": 480.0,
+                      "line_id": "LINE_02",
+                      "start_minutes": 1440.0
+                    }
+                  ],
+                  "truck_stops": [],
+                  "supplier_cancellations": [],
+                  "interpretation": "These are configured disruptions. Configured durations do not necessarily equal actual downtime or lost production."
+                },
+                "truncated": false,
+                "omitted_sections": []
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"analyze_disruptions\",\"arguments\":{\"mode\":\"configuration\",\"run_id\":\"846724cf85d54a768ef93e6b34db7ad1\"},\"result\":{\"data\":{\"analysis_mode\":\"configuration\",\"run_id\":\"846724cf85d54a768ef93e6b34db7ad1\",\"scenario_id\":\"disruption_test\",\"line_stop_count\":1,\"truck_stop_count\":0,\"supplier_cancellation_count\":0,\"line_stops\":[{\"disruption_id\":\"stopline2\",\"duration_minutes\":480.0,\"line_id\":\"LINE_02\",\"start_minutes\":1440.0}],\"truck_stops\":[],\"supplier_cancellations\":[],\"interpretation\":\"These are configured disruptions. Configured durations do not necessarily equal actual downtime or lost production.\"},\"truncated\":false,\"omitted_sections\":[]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "AI_089",
+      "category": "root_cause",
+      "question": "Hur många ytterligare färdiga produkter skulle 846724cf85d54a768ef93e6b34db7ad1 ge om det konfigurerade linjestoppet togs bort?",
+      "expected": {
+        "production_recovery": 76.0
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "production_recovery",
+          "expected": 76.0,
+          "actual": 76,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "production_recovery": 76
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "analyze_disruptions"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"production_recovery\": 76\n  },\n  \"explanation\": \"Counterfactual analysis shows that removing the configured line stop increases finished products from 1724 to 1800, i.e., 76 additional units.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 1,
+        "input_tokens": 3968,
+        "output_tokens": 162,
+        "usage_complete": true,
+        "response_time_seconds": 4.864,
+        "trace": [
+          {
+            "tool": "analyze_disruptions",
+            "arguments": {
+              "mode": "counterfactual",
+              "run_id": "846724cf85d54a768ef93e6b34db7ad1"
+            },
+            "result": {
+              "status": "success",
+              "tool": "analyze_disruptions",
+              "arguments": {
+                "mode": "counterfactual",
+                "run_id": "846724cf85d54a768ef93e6b34db7ad1"
+              },
+              "result": {
+                "data": {
+                  "status": "success",
+                  "method": "counterfactual_disruption_removal",
+                  "config_hash": "68aadda9486b504fdca8a59e4a31c97ce6f833a42fd1f2b4ad6de2f4703052b4",
+                  "duration_minutes": 10080.0,
+                  "candidates_evaluated": 1,
+                  "observed_outcome": {
+                    "finished_products": 1724,
+                    "delivered_units": 1744,
+                    "unfulfilled_units": 56,
+                    "fill_rate_pct": 96.88888888888889,
+                    "material_shortage_events": 1,
+                    "output_blocked_events": 541,
+                    "completed_transports": 1048
+                  },
+                  "without_all_disruptions": {
+                    "finished_products": 1800,
+                    "delivered_units": 1800,
+                    "unfulfilled_units": 0,
+                    "fill_rate_pct": 100.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 594,
+                    "completed_transports": 1092
+                  },
+                  "joint_recovery": {
+                    "production_recovery": 76,
+                    "delivery_recovery": 56,
+                    "unfulfilled_units_reduction": 56,
+                    "fill_rate_change_pp": 3.1111111111111143
+                  },
+                  "ranked_candidates": [
+                    {
+                      "candidate_id": "line:stopline2",
+                      "resource_type": "line",
+                      "resource_id": "LINE_02",
+                      "disruption_id": "stopline2",
+                      "start_minutes": 1440.0,
+                      "duration_minutes": 480.0,
+                      "counterfactual_outcome": {
+                        "finished_products": 1800,
+                        "delivered_units": 1800,
+                        "unfulfilled_units": 0,
+                        "fill_rate_pct": 100.0,
+                        "material_shortage_events": 0,
+                        "output_blocked_events": 594,
+                        "completed_transports": 1092
+                      },
+                      "production_recovery": 76,
+                      "delivery_recovery": 56,
+                      "unfulfilled_units_reduction": 56,
+                      "fill_rate_change_pp": 3.1111111111111143
+                    }
+                  ],
+                  "sum_individual_production_recovery": 76,
+                  "joint_minus_individual_recovery": 0,
+                  "run_id": "846724cf85d54a768ef93e6b34db7ad1",
+                  "scenario_id": "disruption_test",
+                  "replay_verified": true,
+                  "configured_disruptions": {
+                    "analysis_mode": "configuration",
+                    "run_id": "846724cf85d54a768ef93e6b34db7ad1",
+                    "scenario_id": "disruption_test",
+                    "line_stop_count": 1,
+                    "truck_stop_count": 0,
+                    "supplier_cancellation_count": 0,
+                    "line_stops": [
+                      {
+                        "disruption_id": "stopline2",
+                        "duration_minutes": 480.0,
+                        "line_id": "LINE_02",
+                        "start_minutes": 1440.0
+                      }
+                    ],
+                    "truck_stops": [],
+                    "supplier_cancellations": [],
+                    "interpretation": "These are configured disruptions. Configured durations do not necessarily equal actual downtime or lost production."
+                  }
+                },
+                "truncated": false,
+                "omitted_sections": []
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"analyze_disruptions\",\"arguments\":{\"mode\":\"counterfactual\",\"run_id\":\"846724cf85d54a768ef93e6b34db7ad1\"},\"result\":{\"data\":{\"status\":\"success\",\"method\":\"counterfactual_disruption_removal\",\"config_hash\":\"68aadda9486b504fdca8a59e4a31c97ce6f833a42fd1f2b4ad6de2f4703052b4\",\"duration_minutes\":10080.0,\"candidates_evaluated\":1,\"observed_outcome\":{\"finished_products\":1724,\"delivered_units\":1744,\"unfulfilled_units\":56,\"fill_rate_pct\":96.88888888888889,\"material_shortage_events\":1,\"output_blocked_events\":541,\"completed_transports\":1048},\"without_all_disruptions\":{\"finished_products\":1800,\"delivered_units\":1800,\"unfulfilled_units\":0,\"fill_rate_pct\":100.0,\"material_shortage_events\":0,\"output_blocked_events\":594,\"completed_transports\":1092},\"joint_recovery\":{\"production_recovery\":76,\"delivery_recovery\":56,\"unfulfilled_units_reduction\":56,\"fill_rate_change_pp\":3.1111111111111143},\"ranked_candidates\":[{\"candidate_id\":\"line:stopline2\",\"resource_type\":\"line\",\"resource_id\":\"LINE_02\",\"disruption_id\":\"stopline2\",\"start_minutes\":1440.0,\"duration_minutes\":480.0,\"counterfactual_outcome\":{\"finished_products\":1800,\"delivered_units\":1800,\"unfulfilled_units\":0,\"fill_rate_pct\":100.0,\"material_shortage_events\":0,\"output_blocked_events\":594,\"completed_transports\":1092},\"production_recovery\":76,\"delivery_recovery\":56,\"unfulfilled_units_reduction\":56,\"fill_rate_change_pp\":3.1111111111111143}],\"sum_individual_production_recovery\":76,\"joint_minus_individual_recovery\":0,\"run_id\":\"846724cf85d54a768ef93e6b34db7ad1\",\"scenario_id\":\"disruption_test\",\"replay_verified\":true,\"configured_disruptions\":{\"analysis_mode\":\"configuration\",\"run_id\":\"846724cf85d54a768ef93e6b34db7ad1\",\"scenario_id\":\"disruption_test\",\"line_stop_count\":1,\"truck_stop_count\":0,\"supplier_cancellation_count\":0,\"line_stops\":[{\"disruption_id\":\"stopline2\",\"duration_minutes\":480.0,\"line_id\":\"LINE_02\",\"start_minutes\":1440.0}],\"truck_stops\":[],\"supplier_cancellations\":[],\"interpretation\":\"These are configured disruptions. Configured durations do not necessarily equal actual downtime or lost production.\"}},\"truncated\":false,\"omitted_sections\":[]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "AI_090",
+      "category": "root_cause",
+      "question": "Hur många procentenheter förbättras fill rate för 846724cf85d54a768ef93e6b34db7ad1 om linjestoppet tas bort?",
+      "expected": {
+        "fill_rate_change_pp": 3.1111111111111143
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "fill_rate_change_pp",
+          "expected": 3.1111111111111143,
+          "actual": 3.1111111111111143,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "fill_rate_change_pp": 3.1111111111111143
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "analyze_disruptions"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"fill_rate_change_pp\": 3.1111111111111143\n  },\n  \"explanation\": \"Counterfactual analysen visar att utan linjestopp ökar fill rate från 96.89 % till 100 %, en förbättring på cirka 3.11 procentenheter.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 1,
+        "input_tokens": 3960,
+        "output_tokens": 188,
+        "usage_complete": true,
+        "response_time_seconds": 4.742,
+        "trace": [
+          {
+            "tool": "analyze_disruptions",
+            "arguments": {
+              "mode": "counterfactual",
+              "run_id": "846724cf85d54a768ef93e6b34db7ad1"
+            },
+            "result": {
+              "status": "success",
+              "tool": "analyze_disruptions",
+              "arguments": {
+                "mode": "counterfactual",
+                "run_id": "846724cf85d54a768ef93e6b34db7ad1"
+              },
+              "result": {
+                "data": {
+                  "status": "success",
+                  "method": "counterfactual_disruption_removal",
+                  "config_hash": "68aadda9486b504fdca8a59e4a31c97ce6f833a42fd1f2b4ad6de2f4703052b4",
+                  "duration_minutes": 10080.0,
+                  "candidates_evaluated": 1,
+                  "observed_outcome": {
+                    "finished_products": 1724,
+                    "delivered_units": 1744,
+                    "unfulfilled_units": 56,
+                    "fill_rate_pct": 96.88888888888889,
+                    "material_shortage_events": 1,
+                    "output_blocked_events": 541,
+                    "completed_transports": 1048
+                  },
+                  "without_all_disruptions": {
+                    "finished_products": 1800,
+                    "delivered_units": 1800,
+                    "unfulfilled_units": 0,
+                    "fill_rate_pct": 100.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 594,
+                    "completed_transports": 1092
+                  },
+                  "joint_recovery": {
+                    "production_recovery": 76,
+                    "delivery_recovery": 56,
+                    "unfulfilled_units_reduction": 56,
+                    "fill_rate_change_pp": 3.1111111111111143
+                  },
+                  "ranked_candidates": [
+                    {
+                      "candidate_id": "line:stopline2",
+                      "resource_type": "line",
+                      "resource_id": "LINE_02",
+                      "disruption_id": "stopline2",
+                      "start_minutes": 1440.0,
+                      "duration_minutes": 480.0,
+                      "counterfactual_outcome": {
+                        "finished_products": 1800,
+                        "delivered_units": 1800,
+                        "unfulfilled_units": 0,
+                        "fill_rate_pct": 100.0,
+                        "material_shortage_events": 0,
+                        "output_blocked_events": 594,
+                        "completed_transports": 1092
+                      },
+                      "production_recovery": 76,
+                      "delivery_recovery": 56,
+                      "unfulfilled_units_reduction": 56,
+                      "fill_rate_change_pp": 3.1111111111111143
+                    }
+                  ],
+                  "sum_individual_production_recovery": 76,
+                  "joint_minus_individual_recovery": 0,
+                  "run_id": "846724cf85d54a768ef93e6b34db7ad1",
+                  "scenario_id": "disruption_test",
+                  "replay_verified": true,
+                  "configured_disruptions": {
+                    "analysis_mode": "configuration",
+                    "run_id": "846724cf85d54a768ef93e6b34db7ad1",
+                    "scenario_id": "disruption_test",
+                    "line_stop_count": 1,
+                    "truck_stop_count": 0,
+                    "supplier_cancellation_count": 0,
+                    "line_stops": [
+                      {
+                        "disruption_id": "stopline2",
+                        "duration_minutes": 480.0,
+                        "line_id": "LINE_02",
+                        "start_minutes": 1440.0
+                      }
+                    ],
+                    "truck_stops": [],
+                    "supplier_cancellations": [],
+                    "interpretation": "These are configured disruptions. Configured durations do not necessarily equal actual downtime or lost production."
+                  }
+                },
+                "truncated": false,
+                "omitted_sections": []
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"analyze_disruptions\",\"arguments\":{\"mode\":\"counterfactual\",\"run_id\":\"846724cf85d54a768ef93e6b34db7ad1\"},\"result\":{\"data\":{\"status\":\"success\",\"method\":\"counterfactual_disruption_removal\",\"config_hash\":\"68aadda9486b504fdca8a59e4a31c97ce6f833a42fd1f2b4ad6de2f4703052b4\",\"duration_minutes\":10080.0,\"candidates_evaluated\":1,\"observed_outcome\":{\"finished_products\":1724,\"delivered_units\":1744,\"unfulfilled_units\":56,\"fill_rate_pct\":96.88888888888889,\"material_shortage_events\":1,\"output_blocked_events\":541,\"completed_transports\":1048},\"without_all_disruptions\":{\"finished_products\":1800,\"delivered_units\":1800,\"unfulfilled_units\":0,\"fill_rate_pct\":100.0,\"material_shortage_events\":0,\"output_blocked_events\":594,\"completed_transports\":1092},\"joint_recovery\":{\"production_recovery\":76,\"delivery_recovery\":56,\"unfulfilled_units_reduction\":56,\"fill_rate_change_pp\":3.1111111111111143},\"ranked_candidates\":[{\"candidate_id\":\"line:stopline2\",\"resource_type\":\"line\",\"resource_id\":\"LINE_02\",\"disruption_id\":\"stopline2\",\"start_minutes\":1440.0,\"duration_minutes\":480.0,\"counterfactual_outcome\":{\"finished_products\":1800,\"delivered_units\":1800,\"unfulfilled_units\":0,\"fill_rate_pct\":100.0,\"material_shortage_events\":0,\"output_blocked_events\":594,\"completed_transports\":1092},\"production_recovery\":76,\"delivery_recovery\":56,\"unfulfilled_units_reduction\":56,\"fill_rate_change_pp\":3.1111111111111143}],\"sum_individual_production_recovery\":76,\"joint_minus_individual_recovery\":0,\"run_id\":\"846724cf85d54a768ef93e6b34db7ad1\",\"scenario_id\":\"disruption_test\",\"replay_verified\":true,\"configured_disruptions\":{\"analysis_mode\":\"configuration\",\"run_id\":\"846724cf85d54a768ef93e6b34db7ad1\",\"scenario_id\":\"disruption_test\",\"line_stop_count\":1,\"truck_stop_count\":0,\"supplier_cancellation_count\":0,\"line_stops\":[{\"disruption_id\":\"stopline2\",\"duration_minutes\":480.0,\"line_id\":\"LINE_02\",\"start_minutes\":1440.0}],\"truck_stops\":[],\"supplier_cancellations\":[],\"interpretation\":\"These are configured disruptions. Configured durations do not necessarily equal actual downtime or lost production.\"}},\"truncated\":false,\"omitted_sections\":[]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    }
+  ],
+  "summary": {
+    "completed_cases": 3,
+    "structured_cases": 3,
+    "correct_answers": 3,
+    "accuracy_pct": 100.0,
+    "correct_with_successful_tools": 3,
+    "status_counts": {
+      "correct": 3
+    },
+    "input_tokens": 11481,
+    "output_tokens": 484,
+    "estimated_cost_usd": 0.004132,
+    "usage_complete": true
+  },
+  "updated_at_utc": "2026-12-21T22:57:07.065053+00:00"
+}

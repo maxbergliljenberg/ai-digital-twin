@@ -1,0 +1,485 @@
+{
+  "run_name": "diagnostic_v2",
+  "benchmark_hash": "f76ff01af01bf298598c96a5d64f7ee5d19ca1a572ddbc9fd85470dcd87f44d9",
+  "protocol_hash": "b157b913a80a0498fd4a05e3ec8a8a0066679ae6da483ae253d3c8906c118f84",
+  "price_per_million_input_usd": 0.33,
+  "price_per_million_output_usd": 0.71,
+  "records": [
+    {
+      "case_id": "AI_013",
+      "category": "daily_production",
+      "question": "Hur många färdiga produkter producerades dag 1 i körningen c448902124bd48059b30aa7102d9af9f?",
+      "expected": {
+        "finished_products": 360
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "finished_products",
+          "expected": 360,
+          "actual": 360,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "finished_products": 360
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "get_daily_production"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"finished_products\": 360\n  },\n  \"explanation\": \"Sammanlagt antal färdiga produkter på dag 1 är 360, baserat på den rapporterade 'finished_products' för den enda produktionslinjen som producerar färdiga enheter.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 3,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 2720,
+        "output_tokens": 184,
+        "usage_complete": false,
+        "response_time_seconds": 1.362,
+        "trace": [
+          {
+            "tool": "get_daily_production",
+            "arguments": {
+              "run_id": "c448902124bd48059b30aa7102d9af9f"
+            },
+            "result": {
+              "status": "success",
+              "tool": "get_daily_production",
+              "arguments": {
+                "run_id": "c448902124bd48059b30aa7102d9af9f"
+              },
+              "result": {
+                "returned_rows": 28,
+                "truncated": false,
+                "rows": [
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "simulation_day": 1,
+                    "day_name": "Monday",
+                    "is_weekend": false,
+                    "line_id": "ASSEMBLY_01",
+                    "line_name": "Final Assembly",
+                    "role": "assembly",
+                    "zone": "ASSEMBLY",
+                    "produced_units": 360.0,
+                    "finished_products": 360.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 0
+                  },
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "simulation_day": 1,
+                    "day_name": "Monday",
+                    "is_weekend": false,
+                    "line_id": "LINE_01",
+                    "line_name": "Hood Production",
+                    "role": "component",
+                    "zone": "AREA_01",
+                    "produced_units": 400.0,
+                    "finished_products": 0.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 24
+                  },
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "simulation_day": 1,
+                    "day_name": "Monday",
+                    "is_weekend": false,
+                    "line_id": "LINE_02",
+                    "line_name": "Door Production",
+                    "role": "component",
+                    "zone": "AREA_02",
+                    "produced_units": 1560.0,
+                    "finished_products": 0.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 42
+                  },
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "simulation_day": 1,
+                    "day_name": "Monday",
+                    "is_weekend": false,
+                    "line_id": "LINE_03",
+                    "line_name": "Tailgate Production",
+                    "role": "component",
+                    "zone": "AREA_03",
+                    "produced_units": 400.0,
+                    "finished_products": 0.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 24
+                  },
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "simulation_day": 2,
+                    "day_name": "Tuesday",
+                    "is_weekend": false,
+                    "line_id": "ASSEMBLY_01",
+                    "line_name": "Final Assembly",
+                    "role": "assembly",
+                    "zone": "ASSEMBLY",
+                    "produced_units": 360.0,
+                    "finished_products": 360.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 0
+                  },
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "simulation_day": 2,
+                    "day_name": "Tuesday",
+                    "is_weekend": false,
+                    "line_id": "LINE_01",
+                    "line_name": "Hood Production",
+                    "role": "component",
+                    "zone": "AREA_01",
+                    "produced_units": 360.0,
+                    "finished_products": 0.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 36
+                  },
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "simulation_day": 2,
+                    "day_name": "Tuesday",
+                    "is_weekend": false,
+                    "line_id": "LINE_02",
+                    "line_name": "Door Production",
+                    "role": "component",
+                    "zone": "AREA_02",
+                    "produced_units": 1440.0,
+                    "finished_products": 0.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 54
+                  },
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "simulation_day": 2,
+                    "day_name": "Tuesday",
+                    "is_weekend": false,
+                    "line_id": "LINE_03",
+                    "line_name": "Tailgate Production",
+                    "role": "component",
+                    "zone": "AREA_03",
+                    "produced_units": 360.0,
+                    "finished_products": 0.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 36
+                  },
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "simulation_day": 3,
+                    "day_name": "Wednesday",
+                    "is_weekend": false,
+                    "line_id": "ASSEMBLY_01",
+                    "line_name": "Final Assembly",
+                    "role": "assembly",
+                    "zone": "ASSEMBLY",
+                    "produced_units": 360.0,
+                    "finished_products": 360.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 0
+                  },
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "simulation_day": 3,
+                    "day_name": "Wednesday",
+                    "is_weekend": false,
+                    "line_id": "LINE_01",
+                    "line_name": "Hood Production",
+                    "role": "component",
+                    "zone": "AREA_01",
+                    "produced_units": 360.0,
+                    "finished_products": 0.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 36
+                  },
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "simulation_day": 3,
+                    "day_name": "Wednesday",
+                    "is_weekend": false,
+                    "line_id": "LINE_02",
+                    "line_name": "Door Production",
+                    "role": "component",
+                    "zone": "AREA_02",
+                    "produced_units": 1440.0,
+                    "finished_products": 0.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 54
+                  },
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "simulation_day": 3,
+                    "day_name": "Wednesday",
+                    "is_weekend": false,
+                    "line_id": "LINE_03",
+                    "line_name": "Tailgate Production",
+                    "role": "component",
+                    "zone": "AREA_03",
+                    "produced_units": 360.0,
+                    "finished_products": 0.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 36
+                  },
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "simulation_day": 4,
+                    "day_name": "Thursday",
+                    "is_weekend": false,
+                    "line_id": "ASSEMBLY_01",
+                    "line_name": "Final Assembly",
+                    "role": "assembly",
+                    "zone": "ASSEMBLY",
+                    "produced_units": 360.0,
+                    "finished_products": 360.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 0
+                  },
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "simulation_day": 4,
+                    "day_name": "Thursday",
+                    "is_weekend": false,
+                    "line_id": "LINE_01",
+                    "line_name": "Hood Production",
+                    "role": "component",
+                    "zone": "AREA_01",
+                    "produced_units": 360.0,
+                    "finished_products": 0.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 36
+                  },
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "simulation_day": 4,
+                    "day_name": "Thursday",
+                    "is_weekend": false,
+                    "line_id": "LINE_02",
+                    "line_name": "Door Production",
+                    "role": "component",
+                    "zone": "AREA_02",
+                    "produced_units": 1440.0,
+                    "finished_products": 0.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 54
+                  },
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "simulation_day": 4,
+                    "day_name": "Thursday",
+                    "is_weekend": false,
+                    "line_id": "LINE_03",
+                    "line_name": "Tailgate Production",
+                    "role": "component",
+                    "zone": "AREA_03",
+                    "produced_units": 360.0,
+                    "finished_products": 0.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 36
+                  },
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "simulation_day": 5,
+                    "day_name": "Friday",
+                    "is_weekend": false,
+                    "line_id": "ASSEMBLY_01",
+                    "line_name": "Final Assembly",
+                    "role": "assembly",
+                    "zone": "ASSEMBLY",
+                    "produced_units": 360.0,
+                    "finished_products": 360.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 0
+                  },
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "simulation_day": 5,
+                    "day_name": "Friday",
+                    "is_weekend": false,
+                    "line_id": "LINE_01",
+                    "line_name": "Hood Production",
+                    "role": "component",
+                    "zone": "AREA_01",
+                    "produced_units": 360.0,
+                    "finished_products": 0.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 36
+                  },
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "simulation_day": 5,
+                    "day_name": "Friday",
+                    "is_weekend": false,
+                    "line_id": "LINE_02",
+                    "line_name": "Door Production",
+                    "role": "component",
+                    "zone": "AREA_02",
+                    "produced_units": 1440.0,
+                    "finished_products": 0.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 54
+                  },
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "simulation_day": 5,
+                    "day_name": "Friday",
+                    "is_weekend": false,
+                    "line_id": "LINE_03",
+                    "line_name": "Tailgate Production",
+                    "role": "component",
+                    "zone": "AREA_03",
+                    "produced_units": 360.0,
+                    "finished_products": 0.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 36
+                  },
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "simulation_day": 6,
+                    "day_name": "Saturday",
+                    "is_weekend": true,
+                    "line_id": "ASSEMBLY_01",
+                    "line_name": "Final Assembly",
+                    "role": "assembly",
+                    "zone": "ASSEMBLY",
+                    "produced_units": 0.0,
+                    "finished_products": 0.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 0
+                  },
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "simulation_day": 6,
+                    "day_name": "Saturday",
+                    "is_weekend": true,
+                    "line_id": "LINE_01",
+                    "line_name": "Hood Production",
+                    "role": "component",
+                    "zone": "AREA_01",
+                    "produced_units": 0.0,
+                    "finished_products": 0.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 0
+                  },
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "simulation_day": 6,
+                    "day_name": "Saturday",
+                    "is_weekend": true,
+                    "line_id": "LINE_02",
+                    "line_name": "Door Production",
+                    "role": "component",
+                    "zone": "AREA_02",
+                    "produced_units": 0.0,
+                    "finished_products": 0.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 0
+                  },
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "simulation_day": 6,
+                    "day_name": "Saturday",
+                    "is_weekend": true,
+                    "line_id": "LINE_03",
+                    "line_name": "Tailgate Production",
+                    "role": "component",
+                    "zone": "AREA_03",
+                    "produced_units": 0.0,
+                    "finished_products": 0.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 0
+                  },
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "simulation_day": 7,
+                    "day_name": "Sunday",
+                    "is_weekend": true,
+                    "line_id": "ASSEMBLY_01",
+                    "line_name": "Final Assembly",
+                    "role": "assembly",
+                    "zone": "ASSEMBLY",
+                    "produced_units": 0.0,
+                    "finished_products": 0.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 0
+                  },
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "simulation_day": 7,
+                    "day_name": "Sunday",
+                    "is_weekend": true,
+                    "line_id": "LINE_01",
+                    "line_name": "Hood Production",
+                    "role": "component",
+                    "zone": "AREA_01",
+                    "produced_units": 0.0,
+                    "finished_products": 0.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 0
+                  },
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "simulation_day": 7,
+                    "day_name": "Sunday",
+                    "is_weekend": true,
+                    "line_id": "LINE_02",
+                    "line_name": "Door Production",
+                    "role": "component",
+                    "zone": "AREA_02",
+                    "produced_units": 0.0,
+                    "finished_products": 0.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 0
+                  },
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "simulation_day": 7,
+                    "day_name": "Sunday",
+                    "is_weekend": true,
+                    "line_id": "LINE_03",
+                    "line_name": "Tailgate Production",
+                    "role": "component",
+                    "zone": "AREA_03",
+                    "produced_units": 0.0,
+                    "finished_products": 0.0,
+                    "material_shortage_events": 0,
+                    "output_blocked_events": 0
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\": \"partial\", \"truncated\": true, \"message\": \"Tool result exceeded the agent context limit. The preview is incomplete.\", \"preview\": \"{\\\"status\\\": \\\"success\\\", \\\"tool\\\": \\\"get_daily_production\\\", \\\"arguments\\\": {\\\"run_id\\\": \\\"c448902124bd48059b30aa7102d9af9f\\\"}, \\\"result\\\": {\\\"returned_rows\\\": 28, \\\"truncated\\\": false, \\\"rows\\\": [{\\\"run_id\\\": \\\"c448902124bd48059b30aa7102d9af9f\\\", \\\"simulation_day\\\": 1, \\\"day_name\\\": \\\"Monday\\\", \\\"is_weekend\\\": false, \\\"line_id\\\": \\\"ASSEMBLY_01\\\", \\\"line_name\\\": \\\"Final Assembly\\\", \\\"role\\\": \\\"assembly\\\", \\\"zone\\\": \\\"ASSEMBLY\\\", \\\"produced_units\\\": 360.0, \\\"finished_products\\\": 360.0, \\\"material_shortage_events\\\": 0, \\\"output_blocked_events\\\": 0}, {\\\"run_id\\\": \\\"c448902124bd48059b30aa7102d9af9f\\\", \\\"simulation_day\\\": 1, \\\"day_name\\\": \\\"Monday\\\", \\\"is_weekend\\\": false, \\\"line_id\\\": \\\"LINE_01\\\", \\\"line_name\\\": \\\"Hood Production\\\", \\\"role\\\": \\\"component\\\", \\\"zone\\\": \\\"AREA_01\\\", \\\"produced_units\\\": 400.0, \\\"finished_products\\\": 0.0, \\\"material_shortage_events\\\": 0, \\\"output_blocked_events\\\": 24}, {\\\"run_id\\\": \\\"c448902124bd48059b30aa7102d9af9f\\\", \\\"simulation_day\\\": 1, \\\"day_name\\\": \\\"Monday\\\", \\\"is_weekend\\\": false, \\\"line_id\\\": \\\"LINE_02\\\", \\\"line_name\\\": \\\"Door Production\\\", \\\"role\\\": \\\"component\\\", \\\"zone\\\": \\\"AREA_02\\\", \\\"produced_units\\\": 1560.0, \\\"finished_products\\\": 0.0, \\\"material_shortage_events\\\": 0, \\\"output_blocked_events\\\": 42}, {\\\"run_id\\\": \\\"c448902124bd48059b30aa7102d9af9f\\\", \\\"simulation_day\\\": 1, \\\"day_name\\\": \\\"Monday\\\", \\\"is_weekend\\\": false, \\\"line_i\"}"
+          }
+        ],
+        "model_errors": [
+          {
+            "model_call": 2,
+            "error_code": "tool_use_failed",
+            "finalization_attempt": true
+          }
+        ]
+      },
+      "status": "correct"
+    }
+  ],
+  "summary": {
+    "completed_cases": 1,
+    "structured_cases": 1,
+    "correct_answers": 1,
+    "accuracy_pct": 100.0,
+    "correct_with_successful_tools": 1,
+    "status_counts": {
+      "correct": 1
+    },
+    "input_tokens": 2720,
+    "output_tokens": 184,
+    "estimated_cost_usd": 0.001028,
+    "usage_complete": false
+  },
+  "updated_at_utc": "2026-12-21T19:54:34.455678+00:00"
+}

@@ -1,0 +1,11 @@
+currency: SEK
+
+material_cost_per_raw_unit: 400
+
+default_conversion_cost_per_unit: 200
+
+conversion_cost_by_line:
+  LINE_01: 180
+  LINE_02: 220
+
+transport_cost_per_completed_trip: 30

@@ -1,0 +1,16 @@
+{
+  "reference_run_id": "58b0450506fd452aa5532efb5385e03b",
+  "alternative_run_id": "d7d3fda24a5045c089599af89347db81",
+  "total_cases": 30,
+  "benchmark_sha256": "f10474b81811ce01c386334e631de13fc675bae0cb7b0e715e6c56d66ae269d7",
+  "categories": {
+    "scenario_kpis": 8,
+    "daily_production": 2,
+    "production_lines": 4,
+    "truck_performance": 2,
+    "scenario_comparison": 6,
+    "root_cause": 4,
+    "simulation": 2,
+    "optimization": 2
+  }
+}

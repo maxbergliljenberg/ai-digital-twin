@@ -1,0 +1,452 @@
+{
+  "calendar": {
+    "saturday_hours": 0,
+    "sunday_hours": 0
+  },
+  "customers": [
+    {
+      "customer_id": "CUSTOMER_01",
+      "order_interval_minutes": 480,
+      "order_quantity": 120,
+      "source": "FINISHED_CARS"
+    }
+  ],
+  "dispatch": {
+    "allow_cross_area_support": true,
+    "minimum_wait_before_help_minutes": 3,
+    "prefer_home_zone": true
+  },
+  "disruptions": {
+    "line_stops": [],
+    "truck_stops": []
+  },
+  "factory": {
+    "factory_id": "FACTORY_01",
+    "name": "Automotive Factory"
+  },
+  "locations": {
+    "ASSEMBLY_DOORS": {
+      "capacity_units": 160,
+      "initial_units": 80,
+      "material_id": "DOOR",
+      "zone": "ASSEMBLY"
+    },
+    "ASSEMBLY_HOODS": {
+      "capacity_units": 40,
+      "initial_units": 20,
+      "material_id": "HOOD",
+      "zone": "ASSEMBLY"
+    },
+    "ASSEMBLY_TAILGATES": {
+      "capacity_units": 40,
+      "initial_units": 20,
+      "material_id": "TAILGATE",
+      "zone": "ASSEMBLY"
+    },
+    "FINISHED_CARS": {
+      "capacity_units": null,
+      "initial_units": 20,
+      "material_id": "CAR",
+      "zone": "ASSEMBLY"
+    },
+    "LINE_01_INPUT_A": {
+      "capacity_units": 120,
+      "initial_units": 80,
+      "material_id": "RAW_A",
+      "zone": "AREA_01"
+    },
+    "LINE_01_INPUT_B": {
+      "capacity_units": 60,
+      "initial_units": 40,
+      "material_id": "RAW_B",
+      "zone": "AREA_01"
+    },
+    "LINE_01_OUTPUT": {
+      "capacity_units": 30,
+      "initial_units": 0,
+      "material_id": "HOOD",
+      "zone": "AREA_01"
+    },
+    "LINE_02_INPUT": {
+      "capacity_units": 240,
+      "initial_units": 160,
+      "material_id": "RAW_C",
+      "zone": "AREA_02"
+    },
+    "LINE_02_OUTPUT": {
+      "capacity_units": 60,
+      "initial_units": 0,
+      "material_id": "DOOR",
+      "zone": "AREA_02"
+    },
+    "LINE_03_INPUT": {
+      "capacity_units": 60,
+      "initial_units": 40,
+      "material_id": "RAW_D",
+      "zone": "AREA_03"
+    },
+    "LINE_03_OUTPUT": {
+      "capacity_units": 30,
+      "initial_units": 0,
+      "material_id": "TAILGATE",
+      "zone": "AREA_03"
+    },
+    "WAREHOUSE_A": {
+      "capacity_units": null,
+      "initial_units": 600,
+      "material_id": "RAW_A",
+      "zone": "WAREHOUSE"
+    },
+    "WAREHOUSE_B": {
+      "capacity_units": null,
+      "initial_units": 300,
+      "material_id": "RAW_B",
+      "zone": "WAREHOUSE"
+    },
+    "WAREHOUSE_C": {
+      "capacity_units": null,
+      "initial_units": 1000,
+      "material_id": "RAW_C",
+      "zone": "WAREHOUSE"
+    },
+    "WAREHOUSE_D": {
+      "capacity_units": null,
+      "initial_units": 300,
+      "material_id": "RAW_D",
+      "zone": "WAREHOUSE"
+    }
+  },
+  "materials": {
+    "CAR": {
+      "name": "Finished car",
+      "units_per_rack": 1
+    },
+    "DOOR": {
+      "name": "Door",
+      "units_per_rack": 20
+    },
+    "HOOD": {
+      "name": "Hood",
+      "units_per_rack": 10
+    },
+    "RAW_A": {
+      "name": "Raw material A",
+      "units_per_rack": 40
+    },
+    "RAW_B": {
+      "name": "Raw material B",
+      "units_per_rack": 20
+    },
+    "RAW_C": {
+      "name": "Raw material C",
+      "units_per_rack": 80
+    },
+    "RAW_D": {
+      "name": "Raw material D",
+      "units_per_rack": 20
+    },
+    "TAILGATE": {
+      "name": "Tailgate",
+      "units_per_rack": 10
+    }
+  },
+  "production_lines": [
+    {
+      "cycle_time_seconds": 180,
+      "inputs": [
+        {
+          "location_id": "LINE_01_INPUT_A",
+          "units_per_cycle": 2
+        },
+        {
+          "location_id": "LINE_01_INPUT_B",
+          "units_per_cycle": 1
+        }
+      ],
+      "line_id": "LINE_01",
+      "name": "Hood Production",
+      "outputs": [
+        {
+          "location_id": "LINE_01_OUTPUT",
+          "units_per_cycle": 1
+        }
+      ],
+      "role": "component",
+      "zone": "AREA_01"
+    },
+    {
+      "cycle_time_seconds": 45,
+      "inputs": [
+        {
+          "location_id": "LINE_02_INPUT",
+          "units_per_cycle": 1
+        }
+      ],
+      "line_id": "LINE_02",
+      "name": "Door Production",
+      "outputs": [
+        {
+          "location_id": "LINE_02_OUTPUT",
+          "units_per_cycle": 1
+        }
+      ],
+      "role": "component",
+      "zone": "AREA_02"
+    },
+    {
+      "cycle_time_seconds": 180,
+      "inputs": [
+        {
+          "location_id": "LINE_03_INPUT",
+          "units_per_cycle": 1
+        }
+      ],
+      "line_id": "LINE_03",
+      "name": "Tailgate Production",
+      "outputs": [
+        {
+          "location_id": "LINE_03_OUTPUT",
+          "units_per_cycle": 1
+        }
+      ],
+      "role": "component",
+      "zone": "AREA_03"
+    },
+    {
+      "cycle_time_seconds": 270,
+      "inputs": [
+        {
+          "location_id": "ASSEMBLY_HOODS",
+          "units_per_cycle": 1
+        },
+        {
+          "location_id": "ASSEMBLY_DOORS",
+          "units_per_cycle": 4
+        },
+        {
+          "location_id": "ASSEMBLY_TAILGATES",
+          "units_per_cycle": 1
+        }
+      ],
+      "line_id": "ASSEMBLY_01",
+      "name": "Final Assembly",
+      "outputs": [
+        {
+          "location_id": "FINISHED_CARS",
+          "units_per_cycle": 1
+        }
+      ],
+      "role": "assembly",
+      "zone": "ASSEMBLY"
+    }
+  ],
+  "schema_version": 3,
+  "simulation": {
+    "minutes_per_day": 1440,
+    "operating_days": 7,
+    "random_seed": 42
+  },
+  "suppliers": [
+    {
+      "cancelled_deliveries": [],
+      "delivery_interval_minutes": 480,
+      "delivery_quantity": 400,
+      "destination": "WAREHOUSE_A",
+      "supplier_id": "SUPPLIER_01"
+    },
+    {
+      "cancelled_deliveries": [],
+      "delivery_interval_minutes": 480,
+      "delivery_quantity": 200,
+      "destination": "WAREHOUSE_B",
+      "supplier_id": "SUPPLIER_02"
+    },
+    {
+      "cancelled_deliveries": [],
+      "delivery_interval_minutes": 480,
+      "delivery_quantity": 640,
+      "destination": "WAREHOUSE_C",
+      "supplier_id": "SUPPLIER_03"
+    },
+    {
+      "cancelled_deliveries": [],
+      "delivery_interval_minutes": 480,
+      "delivery_quantity": 200,
+      "destination": "WAREHOUSE_D",
+      "supplier_id": "SUPPLIER_04"
+    }
+  ],
+  "transport_defaults": {
+    "loading_minutes": 0.5,
+    "local_pickup_minutes": 0.5,
+    "racks_per_job": 1,
+    "ready_minutes": 0.5,
+    "unloading_minutes": 0.5
+  },
+  "transport_routes": [
+    {
+      "destination": "LINE_01_INPUT_A",
+      "loaded_travel_minutes": 2,
+      "priority": 1,
+      "route_id": "ROUTE_01",
+      "service_zone": "AREA_01",
+      "source": "WAREHOUSE_A",
+      "trigger": {
+        "threshold_units": 60,
+        "type": "reorder_point"
+      },
+      "type": "inbound"
+    },
+    {
+      "destination": "LINE_01_INPUT_B",
+      "loaded_travel_minutes": 2,
+      "priority": 1,
+      "route_id": "ROUTE_02",
+      "service_zone": "AREA_01",
+      "source": "WAREHOUSE_B",
+      "trigger": {
+        "threshold_units": 30,
+        "type": "reorder_point"
+      },
+      "type": "inbound"
+    },
+    {
+      "destination": "ASSEMBLY_HOODS",
+      "loaded_travel_minutes": 3,
+      "priority": 2,
+      "route_id": "ROUTE_03",
+      "service_zone": "AREA_01",
+      "source": "LINE_01_OUTPUT",
+      "trigger": {
+        "type": "full_rack"
+      },
+      "type": "outbound"
+    },
+    {
+      "destination": "LINE_02_INPUT",
+      "loaded_travel_minutes": 3,
+      "priority": 1,
+      "route_id": "ROUTE_04",
+      "service_zone": "AREA_02",
+      "source": "WAREHOUSE_C",
+      "trigger": {
+        "threshold_units": 120,
+        "type": "reorder_point"
+      },
+      "type": "inbound"
+    },
+    {
+      "destination": "ASSEMBLY_DOORS",
+      "loaded_travel_minutes": 3,
+      "priority": 2,
+      "route_id": "ROUTE_05",
+      "service_zone": "AREA_02",
+      "source": "LINE_02_OUTPUT",
+      "trigger": {
+        "type": "full_rack"
+      },
+      "type": "outbound"
+    },
+    {
+      "destination": "LINE_03_INPUT",
+      "loaded_travel_minutes": 4,
+      "priority": 1,
+      "route_id": "ROUTE_06",
+      "service_zone": "AREA_03",
+      "source": "WAREHOUSE_D",
+      "trigger": {
+        "threshold_units": 30,
+        "type": "reorder_point"
+      },
+      "type": "inbound"
+    },
+    {
+      "destination": "ASSEMBLY_TAILGATES",
+      "loaded_travel_minutes": 2,
+      "priority": 2,
+      "route_id": "ROUTE_07",
+      "service_zone": "AREA_03",
+      "source": "LINE_03_OUTPUT",
+      "trigger": {
+        "type": "full_rack"
+      },
+      "type": "outbound"
+    }
+  ],
+  "trucks": [
+    {
+      "allowed_service_zones": [
+        "AREA_01",
+        "AREA_02",
+        "AREA_03"
+      ],
+      "capacity_racks": 1,
+      "home_zone": "AREA_01",
+      "truck_id": "TRUCK_01"
+    },
+    {
+      "allowed_service_zones": [
+        "AREA_01",
+        "AREA_02",
+        "AREA_03"
+      ],
+      "capacity_racks": 1,
+      "home_zone": "AREA_02",
+      "truck_id": "TRUCK_02"
+    },
+    {
+      "allowed_service_zones": [
+        "AREA_01",
+        "AREA_02",
+        "AREA_03"
+      ],
+      "capacity_racks": 1,
+      "home_zone": "AREA_03",
+      "truck_id": "TRUCK_03"
+    }
+  ],
+  "zone_travel_minutes": {
+    "AREA_01": {
+      "AREA_01": 0,
+      "AREA_02": 2,
+      "AREA_03": 4,
+      "ASSEMBLY": 3,
+      "WAREHOUSE": 2
+    },
+    "AREA_02": {
+      "AREA_01": 2,
+      "AREA_02": 0,
+      "AREA_03": 2,
+      "ASSEMBLY": 3,
+      "WAREHOUSE": 3
+    },
+    "AREA_03": {
+      "AREA_01": 4,
+      "AREA_02": 2,
+      "AREA_03": 0,
+      "ASSEMBLY": 2,
+      "WAREHOUSE": 4
+    },
+    "ASSEMBLY": {
+      "AREA_01": 3,
+      "AREA_02": 3,
+      "AREA_03": 2,
+      "ASSEMBLY": 0,
+      "WAREHOUSE": 5
+    },
+    "WAREHOUSE": {
+      "AREA_01": 2,
+      "AREA_02": 3,
+      "AREA_03": 4,
+      "ASSEMBLY": 5,
+      "WAREHOUSE": 0
+    }
+  },
+  "zones": [
+    "WAREHOUSE",
+    "AREA_01",
+    "AREA_02",
+    "AREA_03",
+    "ASSEMBLY"
+  ]
+}

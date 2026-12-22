@@ -1,0 +1,7 @@
+currency: SEK
+
+selling_price_per_unit: 1500
+
+standard_material_cost_per_unit: 400
+standard_production_cost_per_unit: 400
+standard_logistics_cost_per_unit: 100

@@ -1,0 +1,11 @@
+{
+  "config_hash": "b7991201259b42f8be6ac1df3a788d2cb24bf37b7e5d2e7385c03496418e85d9",
+  "created_at_utc": "2026-12-21T14:34:55.318011+00:00",
+  "data_source": "synthetic_simulation",
+  "duration_minutes": 10080,
+  "event_count": 18673,
+  "export_schema_version": 1,
+  "factory_schema_version": 3,
+  "run_id": "a08259213588453280da04dfd1f8c197",
+  "scenario_id": "disruption_test"
+}

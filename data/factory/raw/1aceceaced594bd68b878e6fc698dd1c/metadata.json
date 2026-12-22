@@ -1,0 +1,11 @@
+{
+  "config_hash": "8996f5573fedd9a628bf65001fc168c5fcb205f0a7f161d73b39a8e2d99b19e6",
+  "created_at_utc": "2026-12-21T13:48:31.511499+00:00",
+  "data_source": "synthetic_simulation",
+  "duration_minutes": 10080,
+  "event_count": 19524,
+  "export_schema_version": 1,
+  "factory_schema_version": 3,
+  "run_id": "1aceceaced594bd68b878e6fc698dd1c",
+  "scenario_id": "reference"
+}

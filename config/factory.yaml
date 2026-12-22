@@ -1,0 +1,401 @@
+schema_version: 3
+
+factory:
+  factory_id: FACTORY_01
+  name: Automotive Factory
+
+simulation:
+  operating_days: 7
+  minutes_per_day: 1440
+  random_seed: 42
+
+calendar:
+  saturday_hours: 0
+  sunday_hours: 0
+
+zones:
+  - WAREHOUSE
+  - AREA_01
+  - AREA_02
+  - AREA_03
+  - ASSEMBLY
+
+zone_travel_minutes:
+  WAREHOUSE:
+    WAREHOUSE: 0
+    AREA_01: 2
+    AREA_02: 3
+    AREA_03: 4
+    ASSEMBLY: 5
+
+  AREA_01:
+    WAREHOUSE: 2
+    AREA_01: 0
+    AREA_02: 2
+    AREA_03: 4
+    ASSEMBLY: 3
+
+  AREA_02:
+    WAREHOUSE: 3
+    AREA_01: 2
+    AREA_02: 0
+    AREA_03: 2
+    ASSEMBLY: 3
+
+  AREA_03:
+    WAREHOUSE: 4
+    AREA_01: 4
+    AREA_02: 2
+    AREA_03: 0
+    ASSEMBLY: 2
+
+  ASSEMBLY:
+    WAREHOUSE: 5
+    AREA_01: 3
+    AREA_02: 3
+    AREA_03: 2
+    ASSEMBLY: 0
+
+materials:
+
+  RAW_A:
+    name: Raw material A
+    units_per_rack: 40
+
+  RAW_B:
+    name: Raw material B
+    units_per_rack: 20
+
+  RAW_C:
+    name: Raw material C
+    units_per_rack: 80
+
+  RAW_D:
+    name: Raw material D
+    units_per_rack: 20
+
+  HOOD:
+    name: Hood
+    units_per_rack: 10
+
+  DOOR:
+    name: Door
+    units_per_rack: 20
+
+  TAILGATE:
+    name: Tailgate
+    units_per_rack: 10
+
+  CAR:
+    name: Finished car
+    units_per_rack: 1
+
+locations:
+
+  WAREHOUSE_A:
+    zone: WAREHOUSE
+    material_id: RAW_A
+    initial_units: 600
+    capacity_units: null
+
+  WAREHOUSE_B:
+    zone: WAREHOUSE
+    material_id: RAW_B
+    initial_units: 300
+    capacity_units: null
+
+  WAREHOUSE_C:
+    zone: WAREHOUSE
+    material_id: RAW_C
+    initial_units: 1000
+    capacity_units: null
+
+  WAREHOUSE_D:
+    zone: WAREHOUSE
+    material_id: RAW_D
+    initial_units: 300
+    capacity_units: null
+
+  LINE_01_INPUT_A:
+    zone: AREA_01
+    material_id: RAW_A
+    initial_units: 80
+    capacity_units: 120
+
+  LINE_01_INPUT_B:
+    zone: AREA_01
+    material_id: RAW_B
+    initial_units: 40
+    capacity_units: 60
+
+  LINE_01_OUTPUT:
+    zone: AREA_01
+    material_id: HOOD
+    initial_units: 0
+    capacity_units: 30
+
+  LINE_02_INPUT:
+    zone: AREA_02
+    material_id: RAW_C
+    initial_units: 160
+    capacity_units: 240
+
+  LINE_02_OUTPUT:
+    zone: AREA_02
+    material_id: DOOR
+    initial_units: 0
+    capacity_units: 60
+
+  LINE_03_INPUT:
+    zone: AREA_03
+    material_id: RAW_D
+    initial_units: 40
+    capacity_units: 60
+
+  LINE_03_OUTPUT:
+    zone: AREA_03
+    material_id: TAILGATE
+    initial_units: 0
+    capacity_units: 30
+
+  ASSEMBLY_HOODS:
+    zone: ASSEMBLY
+    material_id: HOOD
+    initial_units: 20
+    capacity_units: 40
+
+  ASSEMBLY_DOORS:
+    zone: ASSEMBLY
+    material_id: DOOR
+    initial_units: 80
+    capacity_units: 160
+
+  ASSEMBLY_TAILGATES:
+    zone: ASSEMBLY
+    material_id: TAILGATE
+    initial_units: 20
+    capacity_units: 40
+
+  FINISHED_CARS:
+    zone: ASSEMBLY
+    material_id: CAR
+    initial_units: 20
+    capacity_units: null
+
+production_lines:
+
+  - line_id: LINE_01
+    name: Hood Production
+    role: component
+    zone: AREA_01
+    cycle_time_seconds: 180
+
+    inputs:
+      - location_id: LINE_01_INPUT_A
+        units_per_cycle: 2
+
+      - location_id: LINE_01_INPUT_B
+        units_per_cycle: 1
+
+    outputs:
+      - location_id: LINE_01_OUTPUT
+        units_per_cycle: 1
+
+  - line_id: LINE_02
+    name: Door Production
+    role: component
+    zone: AREA_02
+    cycle_time_seconds: 45
+
+    inputs:
+      - location_id: LINE_02_INPUT
+        units_per_cycle: 1
+
+    outputs:
+      - location_id: LINE_02_OUTPUT
+        units_per_cycle: 1
+
+  - line_id: LINE_03
+    name: Tailgate Production
+    role: component
+    zone: AREA_03
+    cycle_time_seconds: 180
+
+    inputs:
+      - location_id: LINE_03_INPUT
+        units_per_cycle: 1
+
+    outputs:
+      - location_id: LINE_03_OUTPUT
+        units_per_cycle: 1
+
+  - line_id: ASSEMBLY_01
+    name: Final Assembly
+    role: assembly
+    zone: ASSEMBLY
+    cycle_time_seconds: 240
+
+    inputs:
+      - location_id: ASSEMBLY_HOODS
+        units_per_cycle: 1
+
+      - location_id: ASSEMBLY_DOORS
+        units_per_cycle: 4
+
+      - location_id: ASSEMBLY_TAILGATES
+        units_per_cycle: 1
+
+    outputs:
+      - location_id: FINISHED_CARS
+        units_per_cycle: 1
+
+trucks:
+
+  - truck_id: TRUCK_01
+    home_zone: AREA_01
+    capacity_racks: 1
+    allowed_service_zones:
+      - AREA_01
+      - AREA_02
+      - AREA_03
+
+  - truck_id: TRUCK_02
+    home_zone: AREA_02
+    capacity_racks: 1
+    allowed_service_zones:
+      - AREA_01
+      - AREA_02
+      - AREA_03
+
+  - truck_id: TRUCK_03
+    home_zone: AREA_03
+    capacity_racks: 1
+    allowed_service_zones:
+      - AREA_01
+      - AREA_02
+      - AREA_03
+
+dispatch:
+  allow_cross_area_support: true
+  prefer_home_zone: true
+  minimum_wait_before_help_minutes: 3
+
+transport_defaults:
+  racks_per_job: 1
+  local_pickup_minutes: 0.5
+  loading_minutes: 0.5
+  unloading_minutes: 0.5
+  ready_minutes: 0.5
+
+transport_routes:
+
+  - route_id: ROUTE_01
+    type: inbound
+    service_zone: AREA_01
+    source: WAREHOUSE_A
+    destination: LINE_01_INPUT_A
+    loaded_travel_minutes: 2
+    priority: 1
+    trigger:
+      type: reorder_point
+      threshold_units: 60
+
+  - route_id: ROUTE_02
+    type: inbound
+    service_zone: AREA_01
+    source: WAREHOUSE_B
+    destination: LINE_01_INPUT_B
+    loaded_travel_minutes: 2
+    priority: 1
+    trigger:
+      type: reorder_point
+      threshold_units: 30
+
+  - route_id: ROUTE_03
+    type: outbound
+    service_zone: AREA_01
+    source: LINE_01_OUTPUT
+    destination: ASSEMBLY_HOODS
+    loaded_travel_minutes: 3
+    priority: 2
+    trigger:
+      type: full_rack
+
+  - route_id: ROUTE_04
+    type: inbound
+    service_zone: AREA_02
+    source: WAREHOUSE_C
+    destination: LINE_02_INPUT
+    loaded_travel_minutes: 3
+    priority: 1
+    trigger:
+      type: reorder_point
+      threshold_units: 120
+
+  - route_id: ROUTE_05
+    type: outbound
+    service_zone: AREA_02
+    source: LINE_02_OUTPUT
+    destination: ASSEMBLY_DOORS
+    loaded_travel_minutes: 3
+    priority: 2
+    trigger:
+      type: full_rack
+
+  - route_id: ROUTE_06
+    type: inbound
+    service_zone: AREA_03
+    source: WAREHOUSE_D
+    destination: LINE_03_INPUT
+    loaded_travel_minutes: 4
+    priority: 1
+    trigger:
+      type: reorder_point
+      threshold_units: 30
+
+  - route_id: ROUTE_07
+    type: outbound
+    service_zone: AREA_03
+    source: LINE_03_OUTPUT
+    destination: ASSEMBLY_TAILGATES
+    loaded_travel_minutes: 2
+    priority: 2
+    trigger:
+      type: full_rack
+
+suppliers:
+
+  - supplier_id: SUPPLIER_01
+    destination: WAREHOUSE_A
+    delivery_quantity: 400
+    delivery_interval_minutes: 480
+    cancelled_deliveries: []
+
+  - supplier_id: SUPPLIER_02
+    destination: WAREHOUSE_B
+    delivery_quantity: 200
+    delivery_interval_minutes: 480
+    cancelled_deliveries: []
+
+  - supplier_id: SUPPLIER_03
+    destination: WAREHOUSE_C
+    delivery_quantity: 640
+    delivery_interval_minutes: 480
+    cancelled_deliveries: []
+
+  - supplier_id: SUPPLIER_04
+    destination: WAREHOUSE_D
+    delivery_quantity: 200
+    delivery_interval_minutes: 480
+    cancelled_deliveries: []
+
+customers:
+
+  - customer_id: CUSTOMER_01
+    source: FINISHED_CARS
+    order_quantity: 120
+    order_interval_minutes: 480
+
+disruptions:
+  line_stops: []
+  truck_stops: []

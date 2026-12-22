@@ -1,0 +1,61 @@
+{
+  "base_config_hash": "33ee71316de226222ddaad9204998dc04660cd41c9f4625eae7adedf1ca3c727",
+  "baseline_test_metrics": {
+    "mae": 63.28333333333333,
+    "r2": -0.04020914663533404,
+    "rmse": 77.56534879270082
+  },
+  "cross_validation": [
+    {
+      "cv_mae": 0.15698184523807868,
+      "cv_mae_std": 0.020519258903697803,
+      "cv_r2": 0.9999817170165229,
+      "cv_rmse": 0.30673230917193905,
+      "model": "random_forest"
+    },
+    {
+      "cv_mae": 0.39656126661369717,
+      "cv_mae_std": 0.06662561188553975,
+      "cv_r2": 0.999941060945372,
+      "cv_rmse": 0.5483243536596721,
+      "model": "gradient_boosting"
+    },
+    {
+      "cv_mae": 10.302904185780266,
+      "cv_mae_std": 0.35216936346160566,
+      "cv_r2": 0.9733082700485941,
+      "cv_rmse": 11.692046459804367,
+      "model": "linear_regression"
+    },
+    {
+      "cv_mae": 58.24166666666666,
+      "cv_mae_std": 5.9655492435967545,
+      "cv_r2": -0.030298757478521045,
+      "cv_rmse": 73.62356764863686,
+      "model": "dummy_median"
+    }
+  ],
+  "cv_folds": 5,
+  "features": [
+    "demand_multiplier",
+    "door_cycle_multiplier",
+    "loaded_transport_multiplier",
+    "line_stop_minutes",
+    "truck_stop_minutes",
+    "saturday_hours"
+  ],
+  "random_seed": 42,
+  "selected_model": "random_forest",
+  "selected_test_metrics": {
+    "mae": 0.11845195105818221,
+    "r2": 0.9999913613061717,
+    "rmse": 0.22352775518179094
+  },
+  "selection_metric": "cv_mae",
+  "sklearn_version": "1.10.0",
+  "target": "finished_products",
+  "test_data_hash": "1a06760ef53876e6d4334b45f989eff5daa1a81293d816d1528c1e270c4f8ab0",
+  "test_rows": 60,
+  "training_data_hash": "d1c869efec7cd8ca724368c6d68fef81c24ed5e0a689ae11c06b976e3ce534cc",
+  "training_rows": 240
+}

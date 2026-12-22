@@ -1,0 +1,120 @@
+{
+  "achieved_production_targets": 184,
+  "experiments": 300,
+  "feature_coverage": {
+    "demand_multiplier": {
+      "missing_values": [],
+      "observed_levels": 3,
+      "observed_values": [
+        0.8,
+        1.0,
+        1.2
+      ],
+      "possible_levels": 3
+    },
+    "door_cycle_multiplier": {
+      "missing_values": [],
+      "observed_levels": 3,
+      "observed_values": [
+        0.85,
+        1.0,
+        1.15
+      ],
+      "possible_levels": 3
+    },
+    "line_stop_minutes": {
+      "missing_values": [],
+      "observed_levels": 5,
+      "observed_values": [
+        0,
+        120,
+        240,
+        480,
+        720
+      ],
+      "possible_levels": 5
+    },
+    "loaded_transport_multiplier": {
+      "missing_values": [],
+      "observed_levels": 3,
+      "observed_values": [
+        0.8,
+        1.0,
+        1.2
+      ],
+      "possible_levels": 3
+    },
+    "saturday_hours": {
+      "missing_values": [],
+      "observed_levels": 3,
+      "observed_values": [
+        0,
+        4,
+        8
+      ],
+      "possible_levels": 3
+    },
+    "truck_stop_minutes": {
+      "missing_values": [],
+      "observed_levels": 4,
+      "observed_values": [
+        0,
+        120,
+        240,
+        480
+      ],
+      "possible_levels": 4
+    }
+  },
+  "missed_production_targets": 116,
+  "pearson_correlations_with_production": {
+    "demand_multiplier": 0.048756070849871526,
+    "door_cycle_multiplier": 0.03468659196870166,
+    "line_stop_minutes": -0.7221815003660964,
+    "loaded_transport_multiplier": -0.03680302712475307,
+    "saturday_hours": 0.6951964447801963,
+    "truck_stop_minutes": 0.05659339149590301
+  },
+  "status": "success",
+  "target_miss_rate_pct": 38.666666666666664,
+  "target_summary": {
+    "completed_transports": {
+      "max": 1164.0,
+      "mean": 1099.5066666666667,
+      "median": 1092.0,
+      "min": 1012.0
+    },
+    "fill_rate_pct": {
+      "max": 100.0,
+      "mean": 93.76256172839506,
+      "median": 100.0,
+      "min": 77.96296296296296
+    },
+    "finished_products": {
+      "max": 1920.0,
+      "mean": 1811.1033333333332,
+      "median": 1800.0,
+      "min": 1663.0
+    },
+    "material_shortage_events": {
+      "max": 1.0,
+      "mean": 0.5766666666666667,
+      "median": 1.0,
+      "min": 0.0
+    },
+    "output_blocked_events": {
+      "max": 718.0,
+      "mean": 602.3366666666667,
+      "median": 600.5,
+      "min": 519.0
+    },
+    "production_gap": {
+      "max": 137.0,
+      "mean": 24.073333333333334,
+      "median": 0.0,
+      "min": 0.0
+    }
+  },
+  "unique_configurations": 300,
+  "warnings": []
+}

@@ -1,0 +1,655 @@
+{
+  "run_name": "scoped_tools_diagnostic_v3",
+  "benchmark_hash": "f76ff01af01bf298598c96a5d64f7ee5d19ca1a572ddbc9fd85470dcd87f44d9",
+  "protocol_hash": "a17a0e9096498f1ff75428be7972828458fe3a2be5f7d77b7fceb44743409997",
+  "database_hash": "84db9fa25a1568a9eafcb75c816adef3d77eecd584a98a2b7c9449e6eec41e59",
+  "api_gateway": "openrouter",
+  "provider": "Groq",
+  "model": "openai/gpt-oss-120b",
+  "price_per_million_input_usd": 0.33,
+  "price_per_million_output_usd": 0.71,
+  "price_basis": "Estimated list price without cache discounts",
+  "records": [
+    {
+      "case_id": "AI_013",
+      "category": "daily_production",
+      "question": "Hur många färdiga produkter producerades dag 1 i körningen c448902124bd48059b30aa7102d9af9f?",
+      "expected": {
+        "finished_products": 360
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "finished_products",
+          "expected": 360,
+          "actual": 360,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "finished_products": 360
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "get_daily_production"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"finished_products\": 360\n  },\n  \"explanation\": \"Data från simuleringen visar att 360 färdiga produkter producerades dag 1.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 2738,
+        "output_tokens": 126,
+        "usage_complete": true,
+        "response_time_seconds": 0.839,
+        "trace": [
+          {
+            "tool": "get_daily_production",
+            "arguments": {
+              "aggregation": "day",
+              "run_id": "c448902124bd48059b30aa7102d9af9f",
+              "simulation_day": 1
+            },
+            "result": {
+              "status": "success",
+              "tool": "get_daily_production",
+              "arguments": {
+                "aggregation": "day",
+                "run_id": "c448902124bd48059b30aa7102d9af9f",
+                "simulation_day": 1
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "simulation_day": 1,
+                    "day_name": "Monday",
+                    "is_weekend": false,
+                    "finished_products": 360.0,
+                    "material_shortage_events": 0.0,
+                    "output_blocked_events": 90.0
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"get_daily_production\",\"arguments\":{\"aggregation\":\"day\",\"run_id\":\"c448902124bd48059b30aa7102d9af9f\",\"simulation_day\":1},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"run_id\":\"c448902124bd48059b30aa7102d9af9f\",\"simulation_day\":1,\"day_name\":\"Monday\",\"is_weekend\":false,\"finished_products\":360.0,\"material_shortage_events\":0.0,\"output_blocked_events\":90.0}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "AI_014",
+      "category": "daily_production",
+      "question": "Hur många färdiga produkter producerades dag 2 i körningen c448902124bd48059b30aa7102d9af9f?",
+      "expected": {
+        "finished_products": 360
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "finished_products",
+          "expected": 360,
+          "actual": 360,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "finished_products": 360
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "get_daily_production"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"finished_products\": 360\n  },\n  \"explanation\": \"Data från get_daily_production för dag 2 visar 360 färdiga produkter.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 2738,
+        "output_tokens": 133,
+        "usage_complete": true,
+        "response_time_seconds": 0.47,
+        "trace": [
+          {
+            "tool": "get_daily_production",
+            "arguments": {
+              "aggregation": "day",
+              "run_id": "c448902124bd48059b30aa7102d9af9f",
+              "simulation_day": 2
+            },
+            "result": {
+              "status": "success",
+              "tool": "get_daily_production",
+              "arguments": {
+                "aggregation": "day",
+                "run_id": "c448902124bd48059b30aa7102d9af9f",
+                "simulation_day": 2
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "simulation_day": 2,
+                    "day_name": "Tuesday",
+                    "is_weekend": false,
+                    "finished_products": 360.0,
+                    "material_shortage_events": 0.0,
+                    "output_blocked_events": 126.0
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"get_daily_production\",\"arguments\":{\"aggregation\":\"day\",\"run_id\":\"c448902124bd48059b30aa7102d9af9f\",\"simulation_day\":2},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"run_id\":\"c448902124bd48059b30aa7102d9af9f\",\"simulation_day\":2,\"day_name\":\"Tuesday\",\"is_weekend\":false,\"finished_products\":360.0,\"material_shortage_events\":0.0,\"output_blocked_events\":126.0}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "AI_020",
+      "category": "production_lines",
+      "question": "Hur många enheter producerade ASSEMBLY_01 totalt i c448902124bd48059b30aa7102d9af9f?",
+      "expected": {
+        "produced_units": 1800
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "produced_units",
+          "expected": 1800,
+          "actual": 1800,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "produced_units": 1800
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "get_daily_production"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"produced_units\": 1800\n  },\n  \"explanation\": \"Data från get_daily_production med aggregation='line' visar att linjen ASSEMBLY_01 producerade totalt 1800 enheter i den angivna simuleringen.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 2764,
+        "output_tokens": 139,
+        "usage_complete": true,
+        "response_time_seconds": 0.502,
+        "trace": [
+          {
+            "tool": "get_daily_production",
+            "arguments": {
+              "aggregation": "line",
+              "line_id": "ASSEMBLY_01",
+              "run_id": "c448902124bd48059b30aa7102d9af9f"
+            },
+            "result": {
+              "status": "success",
+              "tool": "get_daily_production",
+              "arguments": {
+                "aggregation": "line",
+                "line_id": "ASSEMBLY_01",
+                "run_id": "c448902124bd48059b30aa7102d9af9f"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "line_id": "ASSEMBLY_01",
+                    "line_name": "Final Assembly",
+                    "role": "assembly",
+                    "zone": "ASSEMBLY",
+                    "produced_units": 1800.0,
+                    "finished_products": 1800.0,
+                    "material_shortage_events": 0.0,
+                    "output_blocked_events": 0.0
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"get_daily_production\",\"arguments\":{\"aggregation\":\"line\",\"line_id\":\"ASSEMBLY_01\",\"run_id\":\"c448902124bd48059b30aa7102d9af9f\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"run_id\":\"c448902124bd48059b30aa7102d9af9f\",\"line_id\":\"ASSEMBLY_01\",\"line_name\":\"Final Assembly\",\"role\":\"assembly\",\"zone\":\"ASSEMBLY\",\"produced_units\":1800.0,\"finished_products\":1800.0,\"material_shortage_events\":0.0,\"output_blocked_events\":0.0}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "AI_023",
+      "category": "production_lines",
+      "question": "Hur många output-blockeringar registrerades för LINE_01 i c448902124bd48059b30aa7102d9af9f?",
+      "expected": {
+        "output_blocked_events": 168
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "output_blocked_events",
+          "expected": 168,
+          "actual": 168,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "output_blocked_events": 168
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "get_daily_production"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"output_blocked_events\": 168\n  },\n  \"explanation\": \"Data från get_daily_production med aggregation='line' visar 168 output-blockeringar för LINE_01 i den angivna simuleringen.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 2764,
+        "output_tokens": 168,
+        "usage_complete": true,
+        "response_time_seconds": 0.514,
+        "trace": [
+          {
+            "tool": "get_daily_production",
+            "arguments": {
+              "aggregation": "line",
+              "line_id": "LINE_01",
+              "run_id": "c448902124bd48059b30aa7102d9af9f"
+            },
+            "result": {
+              "status": "success",
+              "tool": "get_daily_production",
+              "arguments": {
+                "aggregation": "line",
+                "line_id": "LINE_01",
+                "run_id": "c448902124bd48059b30aa7102d9af9f"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "line_id": "LINE_01",
+                    "line_name": "Hood Production",
+                    "role": "component",
+                    "zone": "AREA_01",
+                    "produced_units": 1840.0,
+                    "finished_products": 0.0,
+                    "material_shortage_events": 0.0,
+                    "output_blocked_events": 168.0
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"get_daily_production\",\"arguments\":{\"aggregation\":\"line\",\"line_id\":\"LINE_01\",\"run_id\":\"c448902124bd48059b30aa7102d9af9f\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"run_id\":\"c448902124bd48059b30aa7102d9af9f\",\"line_id\":\"LINE_01\",\"line_name\":\"Hood Production\",\"role\":\"component\",\"zone\":\"AREA_01\",\"produced_units\":1840.0,\"finished_products\":0.0,\"material_shortage_events\":0.0,\"output_blocked_events\":168.0}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "AI_025",
+      "category": "production_lines",
+      "question": "Hur många output-blockeringar registrerades för LINE_02 i c448902124bd48059b30aa7102d9af9f?",
+      "expected": {
+        "output_blocked_events": 258
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "output_blocked_events",
+          "expected": 258,
+          "actual": 258,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "output_blocked_events": 258
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "get_daily_production"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"output_blocked_events\": 258\n  },\n  \"explanation\": \"Data från get_daily_production med aggregation='line' visar 258 output‑blockeringar för LINE_02 i den angivna simuleringen.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 2763,
+        "output_tokens": 139,
+        "usage_complete": true,
+        "response_time_seconds": 0.562,
+        "trace": [
+          {
+            "tool": "get_daily_production",
+            "arguments": {
+              "aggregation": "line",
+              "line_id": "LINE_02",
+              "run_id": "c448902124bd48059b30aa7102d9af9f"
+            },
+            "result": {
+              "status": "success",
+              "tool": "get_daily_production",
+              "arguments": {
+                "aggregation": "line",
+                "line_id": "LINE_02",
+                "run_id": "c448902124bd48059b30aa7102d9af9f"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "line_id": "LINE_02",
+                    "line_name": "Door Production",
+                    "role": "component",
+                    "zone": "AREA_02",
+                    "produced_units": 7320.0,
+                    "finished_products": 0.0,
+                    "material_shortage_events": 0.0,
+                    "output_blocked_events": 258.0
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"get_daily_production\",\"arguments\":{\"aggregation\":\"line\",\"line_id\":\"LINE_02\",\"run_id\":\"c448902124bd48059b30aa7102d9af9f\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"run_id\":\"c448902124bd48059b30aa7102d9af9f\",\"line_id\":\"LINE_02\",\"line_name\":\"Door Production\",\"role\":\"component\",\"zone\":\"AREA_02\",\"produced_units\":7320.0,\"finished_products\":0.0,\"material_shortage_events\":0.0,\"output_blocked_events\":258.0}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "AI_028",
+      "category": "truck_performance",
+      "question": "Hur många transportjobb slutförde TRUCK_01 i c448902124bd48059b30aa7102d9af9f?",
+      "expected": {
+        "completed_jobs": 280
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "completed_jobs",
+          "expected": 280,
+          "actual": 280,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "completed_jobs": 280
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "get_truck_performance"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"completed_jobs\": 280\n  },\n  \"explanation\": \"Truck TRUCK_01 har i den angivna simuleringen 280 slutförda transportjobb enligt get_truck_performance‑resultatet.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 2798,
+        "output_tokens": 125,
+        "usage_complete": true,
+        "response_time_seconds": 0.502,
+        "trace": [
+          {
+            "tool": "get_truck_performance",
+            "arguments": {
+              "run_id": "c448902124bd48059b30aa7102d9af9f",
+              "truck_id": "TRUCK_01"
+            },
+            "result": {
+              "status": "success",
+              "tool": "get_truck_performance",
+              "arguments": {
+                "run_id": "c448902124bd48059b30aa7102d9af9f",
+                "truck_id": "TRUCK_01"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "run_id": "c448902124bd48059b30aa7102d9af9f",
+                    "truck_id": "TRUCK_01",
+                    "home_zone": "AREA_01",
+                    "capacity_racks": 1,
+                    "started_jobs": 280,
+                    "completed_jobs": 280,
+                    "ready_jobs": 280,
+                    "inbound_jobs": 98,
+                    "outbound_jobs": 182,
+                    "cross_area_jobs": 1,
+                    "recorded_busy_minutes": 2041.0,
+                    "avg_queue_wait_minutes": 0.382142857142857,
+                    "avg_delivery_duration_minutes": 6.789285714285715,
+                    "avg_job_duration_minutes": 7.289285714285715
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"get_truck_performance\",\"arguments\":{\"run_id\":\"c448902124bd48059b30aa7102d9af9f\",\"truck_id\":\"TRUCK_01\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"run_id\":\"c448902124bd48059b30aa7102d9af9f\",\"truck_id\":\"TRUCK_01\",\"home_zone\":\"AREA_01\",\"capacity_racks\":1,\"started_jobs\":280,\"completed_jobs\":280,\"ready_jobs\":280,\"inbound_jobs\":98,\"outbound_jobs\":182,\"cross_area_jobs\":1,\"recorded_busy_minutes\":2041.0,\"avg_queue_wait_minutes\":0.382142857142857,\"avg_delivery_duration_minutes\":6.789285714285715,\"avg_job_duration_minutes\":7.289285714285715}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "AI_053",
+      "category": "production_lines",
+      "question": "Hur många enheter producerade ASSEMBLY_01 totalt i 846724cf85d54a768ef93e6b34db7ad1?",
+      "expected": {
+        "produced_units": 1724
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "produced_units",
+          "expected": 1724,
+          "actual": 1724,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "produced_units": 1724
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "get_daily_production"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"produced_units\": 1724\n  },\n  \"explanation\": \"Data hämtades för linjen ASSEMBLY_01 i den angivna simuleringen och visar totalt 1724 producerade enheter.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 2771,
+        "output_tokens": 150,
+        "usage_complete": true,
+        "response_time_seconds": 0.546,
+        "trace": [
+          {
+            "tool": "get_daily_production",
+            "arguments": {
+              "aggregation": "line",
+              "line_id": "ASSEMBLY_01",
+              "run_id": "846724cf85d54a768ef93e6b34db7ad1"
+            },
+            "result": {
+              "status": "success",
+              "tool": "get_daily_production",
+              "arguments": {
+                "aggregation": "line",
+                "line_id": "ASSEMBLY_01",
+                "run_id": "846724cf85d54a768ef93e6b34db7ad1"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "run_id": "846724cf85d54a768ef93e6b34db7ad1",
+                    "line_id": "ASSEMBLY_01",
+                    "line_name": "Final Assembly",
+                    "role": "assembly",
+                    "zone": "ASSEMBLY",
+                    "produced_units": 1724.0,
+                    "finished_products": 1724.0,
+                    "material_shortage_events": 1.0,
+                    "output_blocked_events": 0.0
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"get_daily_production\",\"arguments\":{\"aggregation\":\"line\",\"line_id\":\"ASSEMBLY_01\",\"run_id\":\"846724cf85d54a768ef93e6b34db7ad1\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"run_id\":\"846724cf85d54a768ef93e6b34db7ad1\",\"line_id\":\"ASSEMBLY_01\",\"line_name\":\"Final Assembly\",\"role\":\"assembly\",\"zone\":\"ASSEMBLY\",\"produced_units\":1724.0,\"finished_products\":1724.0,\"material_shortage_events\":1.0,\"output_blocked_events\":0.0}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    },
+    {
+      "case_id": "AI_061",
+      "category": "truck_performance",
+      "question": "Hur många transportjobb slutförde TRUCK_01 i 846724cf85d54a768ef93e6b34db7ad1?",
+      "expected": {
+        "completed_jobs": 277
+      },
+      "rubric": null,
+      "checks": [
+        {
+          "field": "completed_jobs",
+          "expected": 277,
+          "actual": 277,
+          "present": true,
+          "correct": true
+        }
+      ],
+      "actual": {
+        "completed_jobs": 277
+      },
+      "answer_correct": true,
+      "successful_tools": [
+        "get_truck_performance"
+      ],
+      "preferred_tool_used": true,
+      "agent_result": {
+        "status": "success",
+        "answer": "{\n  \"answer\": {\n    \"completed_jobs\": 277\n  },\n  \"explanation\": \"Data från verktyget get_truck_performance visar att TRUCK_01 hade 277 slutförda transportjobb i den angivna simuleringen.\"\n}",
+        "model": "openai/gpt-oss-120b",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "successful_tool_calls": 1,
+        "advanced_calls": 0,
+        "input_tokens": 2805,
+        "output_tokens": 128,
+        "usage_complete": true,
+        "response_time_seconds": 0.476,
+        "trace": [
+          {
+            "tool": "get_truck_performance",
+            "arguments": {
+              "run_id": "846724cf85d54a768ef93e6b34db7ad1",
+              "truck_id": "TRUCK_01"
+            },
+            "result": {
+              "status": "success",
+              "tool": "get_truck_performance",
+              "arguments": {
+                "run_id": "846724cf85d54a768ef93e6b34db7ad1",
+                "truck_id": "TRUCK_01"
+              },
+              "result": {
+                "returned_rows": 1,
+                "truncated": false,
+                "rows": [
+                  {
+                    "run_id": "846724cf85d54a768ef93e6b34db7ad1",
+                    "truck_id": "TRUCK_01",
+                    "home_zone": "AREA_01",
+                    "capacity_racks": 1,
+                    "started_jobs": 277,
+                    "completed_jobs": 277,
+                    "ready_jobs": 277,
+                    "inbound_jobs": 97,
+                    "outbound_jobs": 180,
+                    "cross_area_jobs": 9,
+                    "recorded_busy_minutes": 2025.0,
+                    "avg_queue_wait_minutes": 0.575812274368231,
+                    "avg_delivery_duration_minutes": 6.810469314079422,
+                    "avg_job_duration_minutes": 7.310469314079422
+                  }
+                ]
+              }
+            },
+            "sent_to_model": "{\"status\":\"success\",\"tool\":\"get_truck_performance\",\"arguments\":{\"run_id\":\"846724cf85d54a768ef93e6b34db7ad1\",\"truck_id\":\"TRUCK_01\"},\"result\":{\"returned_rows\":1,\"truncated\":false,\"rows\":[{\"run_id\":\"846724cf85d54a768ef93e6b34db7ad1\",\"truck_id\":\"TRUCK_01\",\"home_zone\":\"AREA_01\",\"capacity_racks\":1,\"started_jobs\":277,\"completed_jobs\":277,\"ready_jobs\":277,\"inbound_jobs\":97,\"outbound_jobs\":180,\"cross_area_jobs\":9,\"recorded_busy_minutes\":2025.0,\"avg_queue_wait_minutes\":0.575812274368231,\"avg_delivery_duration_minutes\":6.810469314079422,\"avg_job_duration_minutes\":7.310469314079422}]}}"
+          }
+        ],
+        "model_errors": []
+      },
+      "status": "correct"
+    }
+  ],
+  "summary": {
+    "completed_cases": 8,
+    "structured_cases": 8,
+    "correct_answers": 8,
+    "accuracy_pct": 100.0,
+    "correct_with_successful_tools": 8,
+    "status_counts": {
+      "correct": 8
+    },
+    "input_tokens": 22141,
+    "output_tokens": 1108,
+    "estimated_cost_usd": 0.008093,
+    "usage_complete": true
+  },
+  "updated_at_utc": "2026-12-21T22:46:21.215628+00:00"
+}
